@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English lesson: Food, quantity and There is / There are</title>
+<style>
+:root{--ink:#1f2a44;--sun:#ffc93c;--sea:#12998f;--bg:#f6f4ee;--card:#fff;--ok:#1f9d55;--no:#d64545;--mute:#6b7488}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header b{font-size:20px}
+#dots{display:flex;gap:6px;flex-wrap:wrap}
+#dots span{width:12px;height:12px;border-radius:50%;background:#56628a;cursor:pointer}
+#dots span.on{background:var(--sun)}
+main{max-width:900px;margin:18px auto;padding:0 14px 40px}
+section{display:none;background:var(--card);border-radius:14px;padding:22px 24px;border:3px solid var(--ink)}
+section.on{display:block}
+h1,h2{margin:.1em 0 .4em;line-height:1.2}
+h2{font-size:28px}
+h3{margin:1em 0 .3em;color:var(--sea)}
+p{margin:.65em 0}
+.hint,i{color:var(--mute);font-size:15px}
+.box{background:#fff6d6;border-left:8px solid var(--sun);padding:11px 14px;border-radius:8px;margin:12px 0}
+.box.sea{background:#e2f5f3;border-color:var(--sea)}
+.box.pink{background:#fff0f0;border-color:#d77b7b}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.cell{border:2px solid var(--ink);border-radius:10px;padding:10px 12px;background:#fff}
+.cell big{font-size:25px;display:block}
+.pos{color:var(--ok);font-weight:bold}.neg{color:var(--no);font-weight:bold}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+td,th{border:2px solid var(--ink);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--sun)}
+input[type=text],textarea,select{font:inherit;border:0;border-bottom:3px solid var(--ink);background:#fffbe9;padding:5px 7px;min-width:145px;color:var(--ink);border-radius:4px 4px 0 0;max-width:100%}
+textarea{width:100%;border:3px solid var(--ink);border-radius:8px;min-height:100px;margin:6px 0}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--sea)}
+input.ok,select.ok{background:#d9f5e3;border-color:var(--ok)}input.no,select.no{background:#fde0e0;border-color:var(--no)}
+.q{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 0;border-bottom:1px dashed #cfd3df}
+.q .prompt{flex:1;min-width:230px}
+.fix{color:var(--no);font-size:15px}
+button{font:inherit;font-weight:bold;background:var(--sun);color:var(--ink);border:3px solid var(--ink);border-radius:10px;padding:8px 18px;cursor:pointer}
+button.alt{background:var(--sea);color:#fff}
+button:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.score{font-weight:bold;margin-left:10px}
+nav{position:sticky;top:0;z-index:5;background:var(--ink);padding:8px 10px 10px;display:flex;justify-content:center;gap:14px}
+.tag{display:inline-block;background:#e2f5f3;border-radius:8px;padding:3px 8px;margin:2px;font-weight:bold}
+.small{font-size:15px;color:var(--mute)}
+.phrase{background:#f1f3fa;border-radius:8px;padding:8px 10px;margin:5px 0}
+footer{color:var(--mute);font-size:13px;text-align:center;margin:14px}
+@media(max-width:600px){section{padding:17px 14px}body{font-size:16px}h2{font-size:24px}}
+.gold{background:#fff0f0;border:3px solid #d77b7b;border-left-width:10px;border-radius:8px;padding:10px 14px;margin:12px 0}
+.opts button{margin:2px 3px;padding:4px 12px}button.ok{background:#d9f5e3;border-color:var(--ok)}button.no{background:#fde0e0;border-color:var(--no)}
+.q{align-items:flex-start}.msg{flex-basis:100%;font-size:15px}.msg.g{color:var(--ok)}.msg.e{color:var(--no)}
+p.score{font-weight:bold;margin:8px 0}.rec{border:3px dashed var(--sea);border-radius:10px;padding:12px;margin:10px 0}
+.att{color:var(--mute);font-size:13px;margin-left:6px;white-space:nowrap}button:disabled{opacity:.55;cursor:default}
+.spk{padding:0 8px;margin-left:6px;font-size:14px;border-width:2px;border-radius:8px;vertical-align:middle;background:#e2f5f3}.ln{margin:3px 0}
+.bI{color:#7b3fc4;font-weight:bold}.bS{color:#c96a10;font-weight:bold}.bA{color:#12998f;font-weight:bold}
+.dot{display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid var(--ink);vertical-align:-2px;margin-right:6px}
+.cell.s{padding:7px 10px}.cell.s big{font-size:20px}
+.map .cell{border-left-width:10px}.map .m1{border-left-color:#7b3fc4}.map .m2{border-left-color:#c96a10}.map .m3{border-left-color:#12998f}
+svg{max-width:100%;height:auto}
+</style>
+</head>
+<body>
+<header><b>English lesson · Food, quantity, There is / are</b><div id="dots"></div></header>
+<nav><button id="prev">← Назад</button><button id="next">Далее →</button></nav>
+<main>
+
+<section>
+<h1>Food, quantity and There is / There are</h1>
+<p>Сегодня говорим о еде: <b>что можно посчитать, а что нельзя</b>, как сказать «много / мало / немного» и как описать, <b>что есть на столе и в холодильнике</b>. В конце — фразы для ресторана.</p>
+<div class="grid">
+<div class="cell">🍎 <b>Countable / Uncountable</b></div>
+<div class="cell">🥛 <b>a / an / some / any</b></div>
+<div class="cell">🔢 <b>much / many / a few / a little</b></div>
+<div class="cell">🍽️ <b>There is / There are</b></div>
+</div>
+<p>🔊 Везде, где есть значок, можно <b>послушать</b> английский.</p>
+<div class="box sea"><b>Как проверяются ответы:</b> оценок нет. На каждое задание <b>10 попыток</b>, рядом видно, какая попытка сейчас. Кнопок «Проверить» нет: пиши или выбирай, и ответ проверится сам. Подсказки приходят <b>по чуть-чуть</b>: сначала «Попробуй ещё раз», потом короткая подсказка, потом объяснение, потом первые буквы ответа. Если все 10 попыток закончились, покажем правильный ответ.</div>
+<p>Имя ученика: <input type="text" id="name" placeholder="Напиши своё имя"></p>
+</section>
+
+<section>
+<h2>1. Слова: еда и упаковки</h2>
+<h3>Пять групп еды</h3>
+<div class="grid">
+<div class="cell s"><b>Carbohydrates</b><br>🍞 bread · 🍝 pasta · 🍚 rice · 🥔 potato</div>
+<div class="cell s"><b>Fruit and vegetables</b><br>🍎 apple · 🍑 peach · 🍓 strawberry · 🍅 tomato · 🥒 cucumber · 🍄 mushroom · 🥬 lettuce · 🧅 onion</div>
+<div class="cell s"><b>Protein</b><br>🥚 egg · 🍗 chicken · 🥩 meat · 🐟 fish · 🍤 shrimp · beans</div>
+<div class="cell s"><b>Milk and dairy</b><br>🥛 milk · 🧀 cheese · 🧈 butter · yoghurt</div>
+<div class="cell s"><b>Fats and sugars</b><br>🍫 chocolate · 🍬 sweets · 🍯 honey · 🍰 cake · 🥧 pie</div>
+</div>
+<h3>Чем измеряем еду</h3>
+<div class="grid">
+<div class="cell s"><big>a carton of</big>milk, juice (пакет)</div>
+<div class="cell s"><big>a bottle of</big>water, oil</div>
+<div class="cell s"><big>a tin of</big>beans, tuna (банка)</div>
+<div class="cell s"><big>a bar of</big>chocolate (плитка)</div>
+<div class="cell s"><big>a piece of</big>pie, cake, bread (кусок)</div>
+<div class="cell s"><big>a packet of</big>rice, crisps (пачка)</div>
+</div>
+</section>
+
+<section>
+<h2>2. Countable и Uncountable</h2>
+<div class="gold"></div>
+<div class="grid map">
+<div class="cell m3"><b class="bA">COUNTABLE (C)</b><br>можно посчитать: <b>one apple, two apples</b><br>есть <b>a / an</b> и множественное число</div>
+<div class="cell m2"><b class="bS">UNCOUNTABLE (U)</b><br>нельзя посчитать: <b>milk, bread, rice</b><br>нет <b>a / an</b>, нет <b>-s</b></div>
+</div>
+<p>Неисчисляемое можно посчитать только через упаковку: <b>a carton of milk, two cartons of milk</b>.</p>
+<div class="box pink"><b>Ловушки:</b> <b>bread, cheese, meat, fish, chicken</b> — uncountable (a piece of bread). <b>Sweets, beans, mushrooms, peaches</b> — countable, всегда во мн. ч.</div>
+<h3>a / an / some / any</h3>
+<table>
+<tr><th></th><th>Countable (один)</th><th>Countable (много)</th><th>Uncountable</th></tr>
+<tr><td>(+)</td><td>I have <b>a</b> peach. / <b>an</b> apple</td><td>I have <b>some</b> peaches.</td><td>I have <b>some</b> milk.</td></tr>
+<tr><td>(−)</td><td>I don't have <b>a</b> peach.</td><td>I don't have <b>any</b> peaches.</td><td>I don't have <b>any</b> milk.</td></tr>
+<tr><td>(?)</td><td>Do you have <b>a</b> peach?</td><td>Do you have <b>any</b> peaches?</td><td>Do you have <b>any</b> milk?</td></tr>
+</table>
+<div class="box"><b>a</b> — перед согласным звуком (a bar), <b>an</b> — перед гласным (an egg). В <b>просьбах и предложениях</b> ставим <b>some</b>, даже в вопросе: Can I have <b>some</b> water? Would you like <b>some</b> tea?</div>
+</section>
+
+<section>
+<h2>3. much / many / a few / a little</h2>
+<div class="gold"></div>
+<table>
+<tr><th></th><th>Countable (C)</th><th>Uncountable (U)</th></tr>
+<tr><td>Вопрос</td><td><b>How many</b> eggs do you need?</td><td><b>How much</b> milk do you need?</td></tr>
+<tr><td>Отрицание</td><td>I don't have <b>many</b> eggs.</td><td>I don't have <b>much</b> milk.</td></tr>
+<tr><td>Много (+)</td><td>I have <b>a lot of</b> eggs.</td><td>I have <b>a lot of</b> milk.</td></tr>
+<tr><td>Несколько / немного (+)</td><td>I have <b>a few</b> eggs.</td><td>I have <b>a little</b> milk.</td></tr>
+</table>
+<div class="box"><b>a lot of</b> подходит и к C, и к U. В утверждении лучше <b>a lot of</b>, а <b>much / many</b> — в вопросах и отрицаниях. <b>a few</b> и <b>a little</b> значат «есть немного, и этого хватает».</div>
+</section>
+
+<section>
+<h2>4. There is / There are</h2>
+<p>Так мы говорим, <b>что где есть</b>. Форму выбирает <b>первое слово после there</b>.</p>
+<table>
+<tr><td>(+)</td><td>There <b class="bS">is</b> a carton of milk and some strawberries.</td></tr>
+<tr><td>(+)</td><td>There <b class="bA">are</b> some sweets on the table.</td></tr>
+<tr><td>(−)</td><td>There <b class="bS">isn't</b> any bread. · There <b class="bA">aren't</b> any apples.</td></tr>
+<tr><td>(?)</td><td><b class="bS">Is</b> there any water in the bottle? · <b class="bA">Are</b> there any eggs?</td></tr>
+<tr><td>Ответ</td><td>Yes, there <b class="bS">is</b>. / No, there <b class="bA">aren't</b>.</td></tr>
+</table>
+<div class="box sea"><b>Uncountable → всегда is:</b> There is some water. Предлоги места: <b>in</b> (внутри), <b>on</b> (на), <b>under</b> (под), <b>next to</b> (рядом), <b>between</b> (между).</div>
+<div class="phrase">There is a bottle of milk in the fridge.<br>There are some eggs next to the cheese.</div>
+</section>
+
+<section>
+<h2>5. В ресторане</h2>
+<div class="phrase">Are you ready to order?<br>I'll have the shrimp cocktail to start.<br>I'll have fish and chips as my main.<br>I'll have a green salad on the side.<br>What does it come with?<br>Can I take a look at the menu again?<br>Can I have a doggy bag, please?<br>Can I have the bill, please?</div>
+<table>
+<tr><td>to start</td><td>на закуску (starter)</td></tr>
+<tr><td>as my main</td><td>на основное блюдо (main course)</td></tr>
+<tr><td>on the side</td><td>отдельной порцией (гарнир)</td></tr>
+<tr><td>a doggy bag</td><td>пакет, чтобы забрать недоеденное домой</td></tr>
+</table>
+</section>
+
+<section>
+<h2>Practice 1: Слова</h2>
+<h3>C (countable) или U (uncountable)?</h3><div id="ex-cu"></div>
+<h3>Группа еды</h3><div id="ex-grp"></div>
+<h3>Упаковка</h3><div id="ex-cont"></div>
+</section>
+
+<section>
+<h2>Practice 2: a / an / some / any</h2>
+<div class="gold"></div>
+<h3>Выбери</h3><div id="ex-sa"></div>
+<h3>Что подходит?</h3><div id="ex-art"></div>
+</section>
+
+<section>
+<h2>Practice 3: much / many / a few / a little</h2>
+<h3>Выбери</h3><div id="ex-mm"></div>
+<h3>Впиши</h3><div id="ex-mm2"></div>
+</section>
+
+<section>
+<h2>Practice 4: There is / There are</h2>
+<h3>is или are?</h3><div id="ex-te"></div>
+<h3>Отрицание, вопрос, ответ</h3><div id="ex-ten"></div>
+<h3>Предлоги и порядок слов</h3><div id="ex-pr"></div>
+</section>
+
+<section>
+<h2>Practice 5: В ресторане</h2>
+<h3>Что это значит?</h3><div id="ex-rs"></div>
+<h3>Ответь официанту</h3><div id="ex-rw"></div>
+<h3>Впиши слово</h3><div id="ex-rg"></div>
+</section>
+
+<section>
+<h2>Writing ✍️</h2>
+<div class="box pink"><b>Проверь себя:</b> a / an / some / any стоят правильно; для неисчисляемых нет -s и a; there is / there are выбраны по первому слову.</div>
+<h3>1. Холодильник (5 предложений)</h3>
+<p>Use: <b>there is / there are, a / an / some, in / on / under / next to / between</b>. Пример: There is a bottle of milk in the fridge.</p>
+<textarea data-open="Холодильник" placeholder="There is ..."></textarea>
+<h3>2. Что ты ешь за день (5–7 предложений)</h3>
+<p>Use: <b>much / many, a lot of, a few, a little</b>. Пример: I eat sandwiches for breakfast. I need bread and a lot of cheese. I don't need much sauce.</p>
+<textarea data-open="Еда за день" placeholder="I eat ..."></textarea>
+<h3>3. В ресторане (4 фразы официанту)</h3>
+<p>Закажи закуску, основное блюдо, напиток и попроси счёт.</p>
+<textarea data-open="Ресторан" placeholder="I'll have ..."></textarea>
+<h3>Отправить учителю</h3>
+<p><button id="send">Отправить ответы учителю 📨</button> <button class="alt" id="copy">Скопировать ответы</button></p>
+<p id="status" class="small"></p>
+</section>
+
+</main>
+<footer>Ответы сохраняются на этом устройстве автоматически.</footer>
+<script>
+// ===== Teacher: VK settings =====
+const VK_TOKEN="vk1.a.tK6DmD3Qyhn1JVv2ZYrg3ximf65iPMjojvveQxeJyIksMAyKtxWuXtHKK7aty8JmBVzheAGRPAsrCQiMsT87GsbMelSpTowNBEriOaYGYBiYU0XD0evk8OgY8IgjDLmF-8V11GtA4F25Dg-nUtpbY-QWy_4pU6XEs0-jzCbLo-MFV0sfC5rIwDBTNUv0N-TCZGKjw_PeJnJolFrBOt1LaA";   // community access key with "messages" permission
+const VK_USER="267123155";            // your numeric VK id (digits only)
+function vk(m,p){return new Promise((ok,no)=>{const cb="vk"+Math.random().toString(36).slice(2),sc=document.createElement("script");
+ window[cb]=r=>{delete window[cb];sc.remove();ok(r)};sc.onerror=()=>{delete window[cb];sc.remove();no()};
+ sc.src="https://api.vk.com/method/"+m+"?"+new URLSearchParams({...p,access_token:VK_TOKEN,v:"5.199",callback:cb});document.head.append(sc)})}
+async function tg(method,o){ // sends to VK
+ if(VK_TOKEN.startsWith("PASTE"))return{ok:false};
+ if(method=="sendMessage"){const r=await vk("messages.send",{peer_ids:VK_USER,random_id:Date.now()+Math.floor(Math.random()*1e6),message:o.text});
+  const x=r.response&&r.response[0];return x&&x.conversation_message_id?{ok:true,result:{message_id:x.conversation_message_id}}:{ok:false}}
+ const r=await vk("messages.edit",{peer_id:VK_USER,conversation_message_id:o.message_id,message:o.text});return{ok:!!r.response}}
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const norm=s=>String(s).toLowerCase().replace(/-/g," ").replace(/[’`]/g,"'").replace(/[.,!?]/g,"").replace(/\s+/g," ").trim();
+
+// ===== Rules: [short hint, long explanation] =====
+const R={
+w:["вспомни слайд со словами.","Группы: <b>bread, pasta, rice</b> — carbohydrates; <b>cheese, milk, butter</b> — milk and dairy; <b>chicken, eggs, fish, meat</b> — protein; <b>apple, cucumber</b> — fruit and vegetables; <b>honey, cake, sweets</b> — fats and sugars."],
+cu:["можно сказать «два …»? Тогда C.","Можно посчитать (two apples, two eggs) → <b>C</b>. Нельзя (two milks, two breads) → <b>U</b>. Bread, cheese, meat, honey, water, rice — всегда <b>U</b>."],
+cont:["вспомни слайд «Чем измеряем еду».","<b>a carton of milk</b>, <b>a tin of beans</b>, <b>a bottle of water</b>, <b>a bar of chocolate</b>, <b>a piece of pie</b>, <b>a packet of crisps</b>."],
+sa:["<b>a / an</b> — один предмет; <b>some</b> — много или U в (+); <b>any</b> — в (−) и (?).","<b>an</b> перед гласным (an egg), <b>a</b> перед согласным (a bar). В утверждении <b>some</b>, в отрицании и вопросе <b>any</b>. В просьбе и предложении всё равно <b>some</b>: Can I have some water?"],
+mm:["<b>many</b> — с C (eggs), <b>much</b> — с U (milk).","<b>How many</b> + C: How many eggs? <b>How much</b> + U: How much milk? <b>A few</b> + C (несколько), <b>a little</b> + U (немного), <b>a lot of</b> — с обоими."],
+te:["смотри на первое слово после there: один предмет или U → <b>is</b>, много → <b>are</b>.","There <b>is</b> a carton of milk and some strawberries: первое слово <b>a carton</b>, значит <b>is</b>. There <b>are</b> a lot of sweets: <b>sweets</b> во мн. ч. Uncountable (water, bread) → всегда <b>is</b>."],
+ten:["(−) isn't / aren't, (?) is / are на первом месте.","There <b>isn't</b> any bread. There <b>aren't</b> any apples. <b>Is</b> there any water? <b>Are</b> there any eggs? Ответ: Yes, there <b>is</b>. / No, there <b>aren't</b>."],
+pr:["<b>in</b> внутри, <b>on</b> на, <b>under</b> под, <b>next to</b> рядом, <b>between</b> между двумя.","Порядок: <b>There is / are + что + где</b>. There is a bottle of milk <b>in</b> the fridge."],
+r:["вспомни слайд «В ресторане».","<b>to start</b> — на закуску, <b>as my main</b> — на основное, <b>on the side</b> — отдельно, <b>doggy bag</b> — пакет, чтобы забрать недоеденное домой."]
+};
+const GOLD="<b>🔑 ЗОЛОТОЕ ПРАВИЛО:</b><br><b>Many</b> — для того, что <b>можно посчитать</b> (eggs). <b>Much</b> — для того, что <b>нельзя</b> (milk).<br><span class='pos'>ВЕРНО:</span> <b>How many eggs? How much milk?</b><br><span class='neg'>НЕВЕРНО:</span> <b>How much eggs?</b>";
+$$(".gold").forEach(g=>g.innerHTML=GOLD);
+
+// ===== Listening: browser voice reads English =====
+let VO=null;
+function pickVoice(){const v=speechSynthesis.getVoices();VO=v.find(x=>/^en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(x){if(!("speechSynthesis" in window)||!x)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.lang="en-US";if(VO)u.voice=VO;u.rate=.85;speechSynthesis.speak(u)}
+const fin=s=>s.replace(/\([^)]*\)/g,"").replace(/[^\x20-\x7E\u2019]/g," ").replace(/\//g,". ").replace(/\s+/g," ").trim();
+const enCut=s=>fin(s.replace(/<[^>]+>/g,"").split(/[\u0400-\u04FF]/)[0]);
+const enAll=s=>fin(s.replace(/<[^>]+>/g,"").replace(/[\u0400-\u04FF]+/g," ").replace(/__/g,","));
+function spk(key){const s=T[key],a=s.ans.split("/")[0];
+ if(/^(Исправь|Сделай|Скажи)/.test(s.t))return s.d?enAll(a):"";
+ if(/[\u0400-\u04FF]/.test(s.t.replace(/\([^)]*\)/g,"")))return s.d?enAll(a):"";
+ return enAll(s.t.replace("__",s.d?a:"__"))}
+function addSpk(el,txt){const x=enCut(txt);if(!/[A-Za-z]{3}/.test(x)||/НЕВЕРНО/.test(el.textContent))return;
+ const b=document.createElement("button");b.className="spk";b.textContent="🔊";b.title="Слушать";b.onclick=e=>{e.stopPropagation();say(x)};el.append(" ",b)}
+
+// ===== Engine: every item checks itself. 10 attempts, no grades; hints come little by little =====
+// item: [text with __, accepted answers split by /, rule, options (a|b|c = buttons, ~a|b|c = dropdown)]
+const T={},tm={};
+const MAX=10;
+function ex(id,items){
+ $("#ex-"+id).innerHTML=items.map((it,k)=>{
+  const [t,a,r,o]=it,key=id+"_"+k;T[key]={a:0,l:"",d:0,ok:0,ans:a,r,t,o:o||"",w:[]};let c;
+  if(o&&o[0]=="~")c=`<select data-k="${key}"><option value="">—</option>${o.slice(1).split("|").map(x=>`<option>${x}</option>`).join("")}</select>`;
+  else if(o)c=`<span class="opts">${o.split("|").map(x=>`<button data-k="${key}" data-v="${x}">${x}</button>`).join("")}</span>`;
+  else c=`<input type="text" data-k="${key}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">`;
+  return `<div class="q" id="q-${key}"><span class="prompt">${k+1}. <button class="spk" data-sp="${key}" title="Слушать" hidden>🔊</button> ${t.includes("__")?t.replace("__",c):t+" "+c}</span><div class="msg"></div></div>`}).join("")+`<p class="score" id="sc-${id}">Решено: 0 / ${items.length} · Попыток: 0</p>`;
+}
+const good=(s,v)=>s.ans.split("/").some(x=>norm(x)==norm(v));
+const mask=(a,f)=>a.split(" ").map(w=>{const L=[...w],k=Math.ceil(L.length*f);return L.map((ch,i)=>/[A-Za-z0-9]/.test(ch)?(i<k?ch:"_"):ch).join("")}).join("  ");
+function paint(key){
+ const s=T[key],q=$("#q-"+key),m=q.querySelector(".msg"),r=R[s.r]||["",""],n=s.a+s.ok,first=s.ans.split("/")[0],c=s.ok?"ok":s.a?"no":"";const L=[];
+ if(s.ok)L.push(s.a?`✅ Верно! Запомни: ${r[0]}`:"✅ Верно с первой попытки!");
+ else if(s.a>=MAX)L.push(`Все попытки закончились. Правильный ответ: <b>${first}</b>`,r[1],`<b>Запомни:</b> ${r[0]}`);
+ else if(s.a>=1){
+  if(s.o){ // choice items: wrong options get crossed out
+   L.push("Не то 🙂 Выбери другой вариант.");
+   L.push(`💡 Подсказка: ${r[0]}`);
+   if(s.a>=2)L.push(`📖 ${r[1]}`);
+  }else{
+   L.push(s.a<2?"Не совсем 🙂 Попробуй ещё раз.":"Пока не то. Перечитай задание и попробуй снова.");
+   if(s.a>=3)L.push(`💡 Подсказка: ${r[0]}`);
+   if(s.a>=5)L.push(`📖 ${r[1]}`);
+   if(s.a>=6)L.push(`Слов в ответе: ${first.split(" ").length}`);
+   if(s.a>=7)L.push(`Буквы ответа: <b>${mask(first,{7:.01,8:.4,9:.7}[s.a])}</b>`);
+  }
+ }
+ const cnt=(s.a||s.ok)?` <span class="att">Попытка ${n} из ${MAX}</span>`:"";
+ m.innerHTML=L.filter(Boolean).join("<br>")+(L.length?cnt:"");m.className="msg "+(s.ok?"g":s.a?"e":"");
+ const sb=q.querySelector(".spk");if(sb)sb.hidden=!/[A-Za-z]{2}/.test(spk(key));
+ q.querySelectorAll("[data-k]").forEach(e=>{
+  if(e.tagName=="BUTTON"){const v=e.dataset.v,bad=s.w.includes(v);e.className=(s.ok&&v==s.l)?"ok":bad?"no":(s.d&&!s.ok&&good(s,v))?"ok":"";e.disabled=bad}
+  else{if(s.l)e.value=s.l;e.className=c;e.disabled=!!s.d;
+   if(e.tagName=="SELECT")[...e.options].forEach(o=>{o.disabled=!!o.value&&s.w.includes(o.value)&&o.value!=s.l})}});
+ const id=key.split("_")[0],ks=Object.keys(T).filter(k=>k.split("_")[0]==id);
+ $("#sc-"+id).textContent="Решено: "+ks.filter(k=>T[k].ok).length+" / "+ks.length+" · Попыток: "+ks.reduce((x,k)=>x+T[k].a+T[k].ok,0);
+}
+function chk(key,v,auto){const s=T[key];if(s.d||!v||!v.trim()||v===s.l)return;
+ if(good(s,v)){s.l=v;s.ok=1;s.d=1}
+ else{
+  if(auto&&!s.o&&s.ans.split("/").some(x=>norm(x).startsWith(norm(v))))return; // still typing: don't count it
+  s.l=v;s.a++;if(s.o)s.w.push(v);if(s.a>=MAX)s.d=1}
+ paint(key);if(s.d)say(spk(key));save()}
+document.addEventListener("input",e=>{const t=e.target;
+ if(t.matches("textarea,#name"))save();
+ const k=t.dataset&&t.dataset.k;if(!k||t.tagName!="INPUT"||T[k].d)return;
+ t.classList.remove("no");clearTimeout(tm[k]);
+ if(good(T[k],t.value))chk(k,t.value);else tm[k]=setTimeout(()=>chk(k,t.value,true),2500)});
+document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k&&e.target.tagName!="BUTTON")chk(k,e.target.value)});
+document.addEventListener("click",e=>{const sp=e.target.closest&&e.target.closest(".spk[data-sp]");if(sp){say(spk(sp.dataset.sp));return}const b=e.target.closest&&e.target.closest("button[data-k]");if(b)chk(b.dataset.k,b.dataset.v)});
+document.addEventListener("keydown",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k&&e.key=="Enter"&&e.target.tagName=="INPUT")chk(k,e.target.value)});
+
+// ===== Exercises =====
+const CU="C|U",G="~carbohydrates|fruit and vegetables|protein|milk and dairy|fats and sugars";
+ex("cu",[["🍎 apple","C","cu",CU],["🥛 milk","U","cu",CU],["🥚 egg","C","cu",CU],["🍞 bread","U","cu",CU],["🍬 sweets","C","cu",CU],["🧀 cheese","U","cu",CU],["🍑 peach","C","cu",CU],["🍯 honey","U","cu",CU]]);
+ex("grp",[["🍞 bread →","carbohydrates","w",G],["🧀 cheese →","milk and dairy","w",G],["🍗 chicken →","protein","w",G],["🥒 cucumber →","fruit and vegetables","w",G],["🍯 honey →","fats and sugars","w",G],["🍚 rice →","carbohydrates","w",G],["🥚 eggs →","protein","w",G]]);
+const P="~bottle|carton|tin|bar|piece|packet";
+ex("cont",[["a __ of milk","carton","cont",P],["a __ of beans","tin","cont",P],["a __ of chocolate","bar","cont",P],["a __ of pie","piece","cont",P],["a __ of water","bottle","cont",P],["a __ of crisps","packet","cont",P]]);
+const A="a|an|some|any";
+ex("sa",[["I would like __ apple.","an","sa",A],["She has __ cucumbers.","some","sa",A],["He doesn't want __ mushrooms.","any","sa",A],["I want __ chocolate bar.","a","sa",A],["We need __ bread.","some","sa",A],["Is there __ milk in the fridge?","any","sa",A],["There is __ egg on the plate.","an","sa",A],["I don't have __ juice.","any","sa",A],["Can I have __ water, please?","some","sa",A]]);
+ex("art",[["I would take a __ .","chocolate bar","sa","~chocolate bar|chocolate"],["Do you need any __ ?","peaches","sa","~peach|peaches"],["He has some __ .","tomatoes","sa","~tomato|tomatoes"],["We don't have any __ .","bread","sa","~bread|breads"]]);
+const M="much|many";
+ex("mm",[["How __ tins of beans are in the cupboard?","many","mm",M],["How __ meat is in the fridge?","much","mm",M],["There isn't __ milk.","much","mm",M],["We don't have __ apples.","many","mm",M],["There are only __ eggs: two or three.","a few","mm","a few|a little"],["I need __ water: half a glass.","a little","mm","a few|a little"],["She eats __ vegetables: carrots, tomatoes, cucumbers, onions!","a lot of","mm","a lot of|a little|a few"],["— How many tins of beans are there? — __ .","a few","mm","a few|a little"]]);
+ex("mm2",[["How __ eggs do you need?","many","mm"],["How __ juice is there?","much","mm"],["I don't eat __ sugar.","much/a lot of","mm"],["She has a __ of friends.","lot","mm"],["Add a __ salt, please.","little","mm"]]);
+ex("te",[["There __ a carton of milk and some strawberries.","is","te","is|are"],["There __ a lot of sweets on the table.","are","te","is|are"],["There __ some fruit salad and a piece of pie.","is","te","is|are"],["There __ two eggs in the fridge.","are","te","is|are"],["There __ some water in the bottle.","is","te","is|are"]]);
+ex("ten",[["(−) There __ any bread.","isn't/is not","ten"],["(−) There __ any tomatoes.","aren't/are not","ten"],["(?) __ there any water in the bottle?","is","ten"],["(?) __ there any eggs?","are","ten"],["— Are there any apples? — No, there __ .","aren't/are not","ten"],["— Is there any milk? — Yes, there __ .","is","ten"]]);
+const PR="in|on|under|next to|between";
+ex("pr",[["Молоко внутри холодильника: The milk is __ the fridge.","in","pr",PR],["Тарелка на столе: The plate is __ the table.","on","pr",PR],["Кошка под столом: The cat is __ the table.","under","pr",PR],["Кафе рядом с домом: The café is __ my house.","next to","pr",PR],["Кафе между банком и магазином: The café is __ the bank and the shop.","between","pr",PR],["a pie / there / on the table / is →","there is a pie on the table","pr"],["are / some eggs / there / in the fridge →","there are some eggs in the fridge","pr"]]);
+const RS="~a bag for leftover food|as a starter|a small side dish|for my main course|Can I see the menu again?|What else comes on the plate?";
+ex("rs",[["Can I have a doggy bag? →","a bag for leftover food","r",RS],["I'll have the shrimp cocktail to start. →","as a starter","r",RS],["I'll have a green salad on the side. →","a small side dish","r",RS],["I'll have fish and chips as my main. →","for my main course","r",RS],["Can I take a look at the menu again? →","Can I see the menu again?","r",RS],["What does it come with? →","What else comes on the plate?","r",RS]]);
+ex("rw",[["Waiter: Are you ready to order? →","Yes, I'll have the soup to start.","r","~Yes, I'll have the soup to start.|No, I am a waiter.|It is on the table."],["Waiter: What would you like to drink? →","Sparkling water, please.","r","~Sparkling water, please.|I'm twenty.|At seven o'clock."],["Waiter: Would you like dessert? →","No, thank you. Can I have the bill, please?","r","~Yes, it is a fork.|No, thank you. Can I have the bill, please?|I am at home."]]);
+ex("rg",[["Can I __ the menu, please?","have","r"],["I'd __ a coffee, please.","like","r"],["I'll __ the pasta.","have","r"],["Can I have the __ , please? (счёт)","bill","r"]]);
+
+// ===== Autosave on this device =====
+const SK="lesson_food_v1",ta=()=>$$("textarea,#name");
+function save(){try{localStorage.setItem(SK,JSON.stringify({T:Object.fromEntries(Object.entries(T).map(([k,s])=>[k,[s.a,s.l,s.d,s.ok,s.t+"|"+s.ans,s.w]])),x:ta().map(e=>e.value)}))}catch(e){}}
+try{const d=JSON.parse(localStorage.getItem(SK)||"{}");Object.entries(d.T||{}).forEach(([k,v])=>{if(T[k]&&v[4]===T[k].t+"|"+T[k].ans){[T[k].a,T[k].l,T[k].d,T[k].ok]=v;T[k].w=v[5]||[];paint(k)}});(d.x||[]).forEach((v,i)=>{if(ta()[i])ta()[i].value=v})}catch(e){}
+
+// ===== Speaker buttons on all static English =====
+$$(".phrase").forEach(p=>{p.innerHTML=p.innerHTML.split(/<br\s*\/?>/).map(l=>`<div class="ln">${l}</div>`).join("")});
+$$(".ln,td,.cell").forEach(el=>{if(el.closest(".q")||el.querySelector("td,.cell"))return;addSpk(el,el.textContent)});
+
+// ===== Slides =====
+const S=$$("main section");let cur=0;
+S.forEach((_,i)=>{const d=document.createElement("span");d.onclick=()=>go(i);$("#dots").append(d)});
+function go(i){cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,k)=>s.classList.toggle("on",k==cur));
+ $$("#dots span").forEach((d,k)=>d.classList.toggle("on",k==cur));scrollTo(0,0)}
+$("#prev").onclick=()=>go(cur-1);$("#next").onclick=()=>go(cur+1);
+addEventListener("keydown",e=>{if(e.target.matches("input,textarea,select"))return;if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1)});go(0);
+
+// ===== Report: readable, with checked answers and mistakes =====
+function report(){
+ const ks=Object.values(T),okc=ks.filter(s=>s.ok).length,first=ks.filter(s=>s.ok&&!s.a).length;
+ const L=["📘 Lesson: Food, quantity and There is / There are","Student: "+($("#name").value||"(no name)"),`Итого: решено ${okc} из ${ks.length}, с первой попытки ${first}, всего попыток ${ks.reduce((x,s)=>x+s.a+s.ok,0)}`];
+ S.forEach(s=>{const rows=[];
+  s.querySelectorAll(".q").forEach(q=>{const t=T[q.id.slice(2)],v=t.l||"—",
+   p=(t.t.includes("__")?t.t.replace("__","["+v+"]"):t.t+" ["+v+"]").replace(/<[^>]+>/g,"");
+   rows.push((t.ok?(t.a?"🟡 ":"✅ "):t.d?"❌ ":"▫️ ")+p+(t.d&&!t.ok?" → верно: "+t.ans.split("/")[0]:"")+(t.a+t.ok?" (попыток: "+(t.a+t.ok)+")":""))});
+  s.querySelectorAll("textarea").forEach(t=>rows.push("✍️ "+(t.dataset.open||"Текст")+":\n"+(t.value||"—")));
+  if(rows.length)L.push("\n"+(s.querySelector("h2,h1")||{textContent:"Ответы"}).textContent,...rows)});
+ return L.join("\n");
+}
+$("#copy").onclick=()=>{navigator.clipboard.writeText(report()).then(()=>$("#status").textContent="Скопировано! ✅",()=>$("#status").textContent="Не удалось скопировать")};
+$("#send").onclick=async()=>{
+ if(!$("#name").value.trim()){$("#status").textContent="Пожалуйста, напиши своё имя на первой странице.";return}
+ if(!confirm("Отправить ответы учителю?"))return;
+ const txt=report();$("#status").textContent="Отправляем…";
+ try{for(let p=0;p<txt.length;p+=1000){if(!(await tg("sendMessage",{text:txt.slice(p,p+1000)})).ok)throw 0}
+  $("#status").textContent="Отправлено! ✅ Спасибо!"}catch(e){$("#status").textContent="Не удалось отправить ❌ Нажми «Скопировать ответы» и отправь их учителю."}};
+</script>
+</body>
+</html>
