@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English lesson: Conditionals and habits</title>
+<style>
+:root{--ink:#1f2a44;--sun:#ffc93c;--sea:#12998f;--bg:#f6f4ee;--card:#fff;--ok:#1f9d55;--no:#d64545;--mute:#6b7488}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header b{font-size:20px}
+#dots{display:flex;gap:6px;flex-wrap:wrap}
+#dots span{width:12px;height:12px;border-radius:50%;background:#56628a;cursor:pointer}
+#dots span.on{background:var(--sun)}
+main{max-width:900px;margin:18px auto;padding:0 14px 40px}
+section{display:none;background:var(--card);border-radius:14px;padding:22px 24px;border:3px solid var(--ink)}
+section.on{display:block}
+h1,h2{margin:.1em 0 .4em;line-height:1.2}
+h2{font-size:28px}
+h3{margin:1em 0 .3em;color:var(--sea)}
+p{margin:.65em 0}
+.hint,i{color:var(--mute);font-size:15px}
+.box{background:#fff6d6;border-left:8px solid var(--sun);padding:11px 14px;border-radius:8px;margin:12px 0}
+.box.sea{background:#e2f5f3;border-color:var(--sea)}
+.box.pink{background:#fff0f0;border-color:#d77b7b}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.cell{border:2px solid var(--ink);border-radius:10px;padding:10px 12px;background:#fff}
+.cell big{font-size:25px;display:block}
+.pos{color:var(--ok);font-weight:bold}.neg{color:var(--no);font-weight:bold}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+td,th{border:2px solid var(--ink);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--sun)}
+input[type=text],textarea,select{font:inherit;border:0;border-bottom:3px solid var(--ink);background:#fffbe9;padding:5px 7px;min-width:145px;color:var(--ink);border-radius:4px 4px 0 0;max-width:100%}
+textarea{width:100%;border:3px solid var(--ink);border-radius:8px;min-height:100px;margin:6px 0}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--sea)}
+input.ok,select.ok{background:#d9f5e3;border-color:var(--ok)}input.no,select.no{background:#fde0e0;border-color:var(--no)}
+.q{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 0;border-bottom:1px dashed #cfd3df}
+.q .prompt{flex:1;min-width:230px}
+.fix{color:var(--no);font-size:15px}
+button{font:inherit;font-weight:bold;background:var(--sun);color:var(--ink);border:3px solid var(--ink);border-radius:10px;padding:8px 18px;cursor:pointer}
+button.alt{background:var(--sea);color:#fff}
+button:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.score{font-weight:bold;margin-left:10px}
+nav{position:sticky;top:0;z-index:5;background:var(--ink);padding:8px 10px 10px;display:flex;justify-content:center;gap:14px}
+.tag{display:inline-block;background:#e2f5f3;border-radius:8px;padding:3px 8px;margin:2px;font-weight:bold}
+.small{font-size:15px;color:var(--mute)}
+.phrase{background:#f1f3fa;border-radius:8px;padding:8px 10px;margin:5px 0}
+footer{color:var(--mute);font-size:13px;text-align:center;margin:14px}
+@media(max-width:600px){section{padding:17px 14px}body{font-size:16px}h2{font-size:24px}}
+.gold{background:#fff0f0;border:3px solid #d77b7b;border-left-width:10px;border-radius:8px;padding:10px 14px;margin:12px 0}
+.opts button{margin:2px 3px;padding:4px 12px}button.ok{background:#d9f5e3;border-color:var(--ok)}button.no{background:#fde0e0;border-color:var(--no)}
+.q{align-items:flex-start}.msg{flex-basis:100%;font-size:15px}.msg.g{color:var(--ok)}.msg.e{color:var(--no)}
+p.score{font-weight:bold;margin:8px 0}.rec{border:3px dashed var(--sea);border-radius:10px;padding:12px;margin:10px 0}
+.att{color:var(--mute);font-size:13px;margin-left:6px;white-space:nowrap}button:disabled{opacity:.55;cursor:default}
+.spk{padding:0 8px;margin-left:6px;font-size:14px;border-width:2px;border-radius:8px;vertical-align:middle;background:#e2f5f3}.ln{margin:3px 0}
+.bI{color:#7b3fc4;font-weight:bold}.bS{color:#c96a10;font-weight:bold}.bA{color:#12998f;font-weight:bold}
+.dot{display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid var(--ink);vertical-align:-2px;margin-right:6px}
+.cell.s{padding:7px 10px}.cell.s big{font-size:20px}
+.map .cell{border-left-width:10px}.map .m1{border-left-color:#7b3fc4}.map .m2{border-left-color:#c96a10}.map .m3{border-left-color:#12998f}
+svg{max-width:100%;height:auto}
+.tl{text-align:center;margin:8px 0}.tl svg{width:100%;max-width:520px}.tl small{display:block;color:#6b7280}.c0{color:#6b7280;font-weight:700}.c1{color:#2f9d55;font-weight:700}.c2{color:#2f6fd0;font-weight:700}.c3{color:#d64545;font-weight:700}.cm{color:#9b4dca;font-weight:700}.fm{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0}.fm span{padding:9px 14px;border-radius:12px;color:#fff;font-weight:700}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}.ok{color:#2f9d55;font-weight:700}.no{color:#d64545;font-weight:700}
+</style>
+</head>
+<body>
+<header><b>English lesson · Conditionals and habits</b><div id="dots"></div></header>
+<nav><button id="prev">← Назад</button><button id="next">Далее →</button></nav>
+<main>
+
+<section>
+<h1>Conditionals and habits</h1>
+<p>Цель урока: <b>собрать все условные предложения в одну схему</b> (zero, first, second, third и два вида mixed) и немного поговорить о привычках и навязчивых желаниях.</p>
+<div class="grid">
+<div class="cell"><span class="c0">Zero</span> · <span class="c1">First</span></div>
+<div class="cell"><span class="c2">Second</span> · <span class="c3">Third</span></div>
+<div class="cell"><span class="cm">Mixed ×2</span></div>
+<div class="cell">🔁 <b>Habits and urges</b></div>
+</div>
+<p>🔊 Везде, где есть значок, можно <b>послушать</b> английский.</p>
+<div class="box sea"><b>How checking works:</b> there are no marks. You have <b>10 attempts</b> for each task, and the counter shows which attempt you are on. There is no «Check» button: type or choose, and the answer is checked automatically. Hints come <b>step by step</b>. If all 10 attempts are used, the correct answer is shown.</div>
+<p>Student name: <input type="text" id="name" placeholder="Write your name"></p>
+</section>
+
+<section>
+<h2>1. Карта всех условных</h2>
+<p class="small">Полный кружок — реальная ситуация, <b>пустой кружок — воображаемая</b>. Линия идёт из прошлого в будущее.</p>
+<div class="two">
+<div><b>Zero: всегда верно</b><div class="tl" id="k0"></div></div><div><b>First: реальное будущее</b><div class="tl" id="k1"></div></div><div><b>Second: нереальное сейчас</b><div class="tl" id="k2"></div></div><div><b>Third: нереальное прошлое</b><div class="tl" id="k3"></div></div><div><b>Mixed 1: прошлое → сейчас</b><div class="tl" id="km1"></div></div><div><b>Mixed 2: сейчас → прошлое</b><div class="tl" id="km2"></div></div>
+</div>
+</section>
+
+<section>
+<h2>2. Zero и First</h2>
+<div class="fm"><span style="background:#6b7280">if + present, present</span></div>
+<table>
+<tr><td><span class="c0">Zero</span></td><td>законы, факты, инструкции</td><td>If you <b>heat</b> butter, it <b>melts</b>. If the light <b>turns</b> red, stop.</td></tr>
+</table>
+<div class="fm"><span style="background:#2f9d55">if + present, will + V</span></div>
+<table>
+<tr><td><span class="c1">First</span></td><td>реальное условие в будущем: обещание, предупреждение, план</td><td>If the ferry <b>is</b> cancelled, we'<b>ll take</b> the train.</td></tr>
+</table>
+<div class="gold"></div>
+<h3>Другие слова вместо if</h3>
+<table>
+<tr><td><b>unless</b> = if not</td><td>We'll leave at six <b>unless</b> it snows.</td></tr>
+<tr><td><b>as long as / provided (that)</b> = только если</td><td>You can borrow it <b>as long as</b> you return it today.</td></tr>
+<tr><td><b>in case</b> = на случай, если</td><td>Take a jumper <b>in case</b> it gets cold.</td></tr>
+<tr><td><b>when / as soon as</b> (время, не условие)</td><td>I'll call you <b>as soon as</b> I land.</td></tr>
+</table>
+</section>
+
+<section>
+<h2>3. Second и Third</h2>
+<div class="fm"><span style="background:#2f6fd0">if + past simple, would + V</span></div>
+<table>
+<tr><td><span class="c2">Second</span></td><td>нереальное или маловероятное сейчас / в будущем; совет</td><td>If I <b>lived</b> in the mountains, I <b>would hike</b> every weekend.<br>If I <b>were</b> you, I <b>would ask</b> for a refund.</td></tr>
+</table>
+<p class="small"><b>were</b> для всех лиц считается более формальным: If she <b>were</b> here...; в разговоре часто <b>was</b>. В <b>If I were you</b> — всегда were.</p>
+<div class="fm"><span style="background:#d64545">if + past perfect, would have + V3</span></div>
+<table>
+<tr><td><span class="c3">Third</span></td><td>нереальное прошлое: сожаление, критика, «а если бы»</td><td>If we <b>had booked</b> earlier, we <b>would have got</b> better seats.</td></tr>
+</table>
+<div class="box">В главной части можно использовать <b>could</b> (мог бы) и <b>might</b> (возможно): If I had a car, I <b>could</b> drive you. If he had left, he <b>might have missed</b> it.</div>
+<div class="box sea"><b>Формальный стиль (инверсия):</b> <b>Were</b> I you, ... · <b>Had</b> we known, ... · <b>Should</b> you need help, ... (без if).</div>
+</section>
+
+<section>
+<h2>4. Mixed conditionals</h2>
+<div class="two">
+<div><b>Mixed 1: past → present</b><div class="tl" id="km1b"></div></div><div><b>Mixed 2: present → past</b><div class="tl" id="km2b"></div></div>
+</div>
+<div class="fm"><span style="background:#9b4dca">if + past perfect, would + V</span></div>
+<table><tr><td><span class="cm">Mixed 1</span></td><td>прошлое условие, <b>результат сейчас</b></td><td>If I <b>had learned</b> to swim as a child, I <b>wouldn't be</b> afraid of the sea now.</td></tr></table>
+<div class="fm"><span style="background:#9b4dca">if + past simple, would have + V3</span></div>
+<table><tr><td><span class="cm">Mixed 2</span></td><td>постоянное состояние сейчас, <b>результат в прошлом</b></td><td>If I <b>were</b> more outgoing, I <b>would have joined</b> the club last year.</td></tr></table>
+<div class="box"><b>Сигналы:</b> now, still, today, these days — результат в настоящем (Mixed 1). Характер, свойство, постоянное «я такой» — условие в настоящем (Mixed 2).</div>
+</section>
+
+<section>
+<h2>5. Привычки и навязчивые желания</h2>
+<div class="grid">
+<div class="cell"><b class="c1">will + V</b><br>типичное поведение<br><small>When I'm tired, I'<b>ll scroll</b> through photos for an hour.</small></div>
+<div class="cell"><b class="c2">tendency / urge / tend + to V</b><br>склонность, порыв<br><small>I have an <b>urge to tidy</b> up when I'm stressed. I <b>tend to forget</b> names.</small></div>
+<div class="cell"><b class="c3">habit of / keep / catch myself / can't stop myself (from) + V-ing</b><br>привычка, которую не контролируешь<br><small>I <b>keep losing</b> my keys. I can't stop myself <b>from checking</b> the news.</small></div>
+</div>
+<div class="box sea"><b>Связь с условными:</b> привычка часто стоит в if-части или в результате: <i>If I'm anxious, I'll bite my nails.</i> · <i>If I weren't so impatient, I wouldn't keep interrupting people.</i></div>
+</section>
+
+<section>
+<h2>Practice 1: Which conditional?</h2>
+<h3>Choose the type of conditional.</h3><div id="ex-a1"></div>
+<h3>Choose the correct form.</h3><div id="ex-a2"></div>
+<h3>Write the correct form of the verb in brackets.</h3><div id="ex-a3"></div>
+</section>
+
+<section>
+<h2>Practice 2: Mixed conditionals</h2>
+<div class="gold"></div>
+<h3>Is it Mixed 1 (past → present) or Mixed 2 (present → past)?</h3><div id="ex-b1"></div>
+<h3>Complete the main clause. Use the verb in brackets.</h3><div id="ex-b2"></div>
+<h3>Is the sentence correct or incorrect?</h3><div id="ex-b3"></div>
+</section>
+
+<section>
+<h2>Practice 3: Rewrite and link</h2>
+<h3>Complete the second sentence so that it means the same.</h3><div id="ex-c1"></div>
+<h3>Choose the best linking word.</h3><div id="ex-c2"></div>
+</section>
+
+<section>
+<h2>Practice 4: Habits and urges</h2>
+<h3>Choose the correct form.</h3><div id="ex-d1"></div>
+<h3>Write the correct form of the verb in brackets.</h3><div id="ex-d2"></div>
+</section>
+
+<section>
+<h2>Writing ✍️</h2>
+<div class="box pink"><b>Check yourself:</b> no will or would after if; the verb forms match the type; commas are in the right place; after urge and tend you have <b>to</b>, after keep and catch myself you have <b>-ing</b>.</div>
+<h3>1. Four conditionals about your life (4 sentences)</h3>
+<p>Write one <b>zero or first</b>, one <b>second</b>, one <b>third</b> and one <b>mixed</b> conditional about your life.</p>
+<textarea data-open="Four conditionals" placeholder="If I ..."></textarea>
+<h3>2. Habits and urges (4–5 sentences)</h3>
+<p>Describe three habits or urges you have. Use <b>will + infinitive</b>, <b>urge / tend to + infinitive</b> and <b>keep / catch myself + -ing</b>. Add one conditional sentence.</p>
+<textarea data-open="Habits and urges" placeholder="When I'm tired, I'll ..."></textarea>
+<h3>Send to your teacher</h3>
+<p><button id="send">Send answers to the teacher 📨</button> <button class="alt" id="copy">Copy answers</button></p>
+<p id="status" class="small"></p>
+</section>
+
+</main>
+<footer>Your answers are saved on this device automatically.</footer>
+<script>
+// ===== Teacher: VK settings =====
+const VK_TOKEN="vk1.a.tK6DmD3Qyhn1JVv2ZYrg3ximf65iPMjojvveQxeJyIksMAyKtxWuXtHKK7aty8JmBVzheAGRPAsrCQiMsT87GsbMelSpTowNBEriOaYGYBiYU0XD0evk8OgY8IgjDLmF-8V11GtA4F25Dg-nUtpbY-QWy_4pU6XEs0-jzCbLo-MFV0sfC5rIwDBTNUv0N-TCZGKjw_PeJnJolFrBOt1LaA";   // community access key with "messages" permission
+const VK_USER="267123155";            // your numeric VK id (digits only)
+function vk(m,p){return new Promise((ok,no)=>{const cb="vk"+Math.random().toString(36).slice(2),sc=document.createElement("script");
+ window[cb]=r=>{delete window[cb];sc.remove();ok(r)};sc.onerror=()=>{delete window[cb];sc.remove();no()};
+ sc.src="https://api.vk.com/method/"+m+"?"+new URLSearchParams({...p,access_token:VK_TOKEN,v:"5.199",callback:cb});document.head.append(sc)})}
+async function tg(method,o){ // sends to VK
+ if(VK_TOKEN.startsWith("PASTE"))return{ok:false};
+ if(method=="sendMessage"){const r=await vk("messages.send",{peer_ids:VK_USER,random_id:Date.now()+Math.floor(Math.random()*1e6),message:o.text});
+  const x=r.response&&r.response[0];return x&&x.conversation_message_id?{ok:true,result:{message_id:x.conversation_message_id}}:{ok:false}}
+ const r=await vk("messages.edit",{peer_id:VK_USER,conversation_message_id:o.message_id,message:o.text});return{ok:!!r.response}}
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const norm=s=>String(s).toLowerCase().replace(/-/g," ").replace(/[’`]/g,"'").replace(/[.,!?]/g,"").replace(/\s+/g," ").trim();
+
+// ===== Timelines =====
+function tl(o){const nx=o.now==null?304:o.now;let s=`<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#8a94a6"/></marker></defs><line x1="8" y1="70" x2="328" y2="70" stroke="#8a94a6" stroke-width="3" marker-end="url(#ar)"/>`;
+ (o.bars||[]).forEach(b=>{s+=`<rect x="${b.x1}" y="58" width="${b.x2-b.x1}" height="24" rx="12" fill="${b.c}" opacity=".35"/><text x="${(b.x1+b.x2)/2}" y="100" text-anchor="middle" font-size="11" fill="${b.c}" font-weight="700">${b.t}</text>`});
+ (o.dots||[]).forEach(d=>{s+=`<circle cx="${d.x}" cy="70" r="10" fill="${d.h?"#fff":d.c}" stroke="${d.c}" stroke-width="3"/><text x="${d.x}" y="${d.y||42}" text-anchor="middle" font-size="11" fill="${d.c}" font-weight="700">${d.t}</text>`});
+ s+=`<line x1="${nx}" y1="52" x2="${nx}" y2="88" stroke="#1f2a44" stroke-width="2" stroke-dasharray="3 3"/><text x="${nx}" y="108" text-anchor="middle" font-size="11" fill="#6b7280">NOW</text>`;
+ return `<svg viewBox="0 0 340 118">${s}</svg>`+(o.cap?`<small>${o.cap}</small>`:"")}
+const GY="#6b7280",GN="#2f9d55",BU="#2f6fd0",RE="#d64545",PU="#9b4dca";
+const put=(id,o)=>{const e=$("#"+id);if(e)e.innerHTML=tl(o)};
+put("k0",{now:200,bars:[{x1:20,x2:300,t:"always true",c:GY}],cap:"If you heat ice, it melts."});
+put("k1",{now:110,dots:[{x:160,t:"if it rains",c:GN},{x:265,t:"we'll stay in",c:GN}],cap:"If it rains, we'll stay in."});
+put("k2",{now:130,dots:[{x:150,t:"if I had time",c:BU,h:1},{x:265,t:"I'd travel",c:BU,h:1}],cap:"If I had time, I'd travel."});
+put("k3",{now:290,dots:[{x:70,t:"if I had left",c:RE,h:1},{x:175,t:"I'd have caught it",c:RE,h:1}],cap:"If I had left earlier, I'd have caught it."});
+const m1={now:215,dots:[{x:70,t:"if I had saved",c:PU,h:1},{x:215,t:"I'd be rich now",c:PU,h:1}],cap:"If I had saved, I'd be rich now."};
+const m2={now:255,dots:[{x:80,t:"I'd have asked",c:PU,h:1},{x:255,t:"if I were braver",c:PU,h:1}],cap:"If I were braver, I'd have asked."};
+put("km1",m1);put("km1b",m1);put("km2",m2);put("km2b",m2);
+
+// ===== Rules: [short hint, long explanation] =====
+const R={
+id:["zero — факт; first — реальное будущее; second — нереальное сейчас; third — нереальное прошлое.","<b>Zero:</b> if + present, present. <b>First:</b> if + present, will. <b>Second:</b> if + past, would. <b>Third:</b> if + past perfect, would have + V3. <b>Mixed:</b> времена в двух частях не совпадают."],
+fo:["смотри на форму в if-части: она определяет тип.","<b>if + present → will</b>, <b>if + past → would</b>, <b>if + past perfect → would have</b>. В if-части не ставим will и would."],
+mx:["посмотри, где прошлое: в условии или в результате.","<b>Mixed 1:</b> if + past perfect, <b>would + V</b> (результат сейчас). <b>Mixed 2:</b> if + past simple, <b>would have + V3</b> (результат в прошлом)."],
+tr:["сохрани смысл: сделай тот же тип условия.","Реальный факт в прошлом → <b>third</b>: if + past perfect. Постоянное свойство сейчас → <b>were</b> / past simple. unless = if not."],
+al:["unless = если не; as long as = только если; in case = на случай.","<b>unless</b> = if not (I won't go unless you come = если ты не пойдёшь); <b>as long as</b> — условие «только при том, что»; <b>in case</b> — подготовка к возможной ситуации."],
+hb:["will + V: поведение; urge/tend + to V; keep/catch myself/habit of + V-ing.","<b>will</b> + инфинитив без to; <b>urge / tendency / tend</b> + to + инфинитив; <b>habit of / keep / catch myself / can't stop myself (from)</b> + -ing."]
+};
+const GOLD="<b>🔑 ЗОЛОТОЕ ПРАВИЛО:</b><br>В части с <b>if</b> не ставим <b>will</b> и <b>would</b>.<br><span class='pos'>ВЕРНО:</span> <b>If it rains, we'll stay in.</b><br><span class='neg'>НЕВЕРНО:</span> <b>If it will rain, we'll stay in.</b> · <b>If I would have known...</b>";
+$$(".gold").forEach(g=>g.innerHTML=GOLD);
+
+// ===== Listening: browser voice reads English =====
+let VO=null;
+function pickVoice(){const v=speechSynthesis.getVoices();VO=v.find(x=>/^en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(x){if(!("speechSynthesis" in window)||!x)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.lang="en-US";if(VO)u.voice=VO;u.rate=.85;speechSynthesis.speak(u)}
+const fin=s=>s.replace(/\([^)]*\)/g,"").replace(/[^\x20-\x7E\u2019]/g," ").replace(/\//g,". ").replace(/\s+/g," ").trim();
+const enCut=s=>fin(s.replace(/<[^>]+>/g,"").split(/[\u0400-\u04FF]/)[0]);
+const enAll=s=>fin(s.replace(/<[^>]+>/g,"").replace(/[\u0400-\u04FF]+/g," ").replace(/__/g,","));
+function spk(key){const s=T[key],a=s.ans.split("/")[0];
+ if(/^(Исправь|Сделай|Скажи)/.test(s.t))return s.d?enAll(a):"";
+ if(/[\u0400-\u04FF]/.test(s.t.replace(/\([^)]*\)/g,"")))return s.d?enAll(a):"";
+ return enAll(s.t.replace("__",s.d?a:"__"))}
+function addSpk(el,txt){const x=enCut(txt);if(!/[A-Za-z]{3}/.test(x)||/НЕВЕРНО/.test(el.textContent))return;
+ const b=document.createElement("button");b.className="spk";b.textContent="🔊";b.title="Слушать";b.onclick=e=>{e.stopPropagation();say(x)};el.append(" ",b)}
+
+// ===== Engine: every item checks itself. 10 attempts, no grades; hints come little by little =====
+// item: [text with __, accepted answers split by /, rule, options (a|b|c = buttons, ~a|b|c = dropdown)]
+const T={},tm={};
+const MAX=10;
+function ex(id,items){
+ $("#ex-"+id).innerHTML=items.map((it,k)=>{
+  const [t,a,r,o]=it,key=id+"_"+k;T[key]={a:0,l:"",d:0,ok:0,ans:a,r,t,o:o||"",w:[]};let c;
+  if(o&&o[0]=="~")c=`<select data-k="${key}"><option value="">—</option>${o.slice(1).split("|").map(x=>`<option>${x}</option>`).join("")}</select>`;
+  else if(o)c=`<span class="opts">${o.split("|").map(x=>`<button data-k="${key}" data-v="${x}">${x}</button>`).join("")}</span>`;
+  else c=`<input type="text" data-k="${key}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">`;
+  return `<div class="q" id="q-${key}"><span class="prompt">${k+1}. <button class="spk" data-sp="${key}" title="Слушать" hidden>🔊</button> ${t.includes("__")?t.replace("__",c):t+" "+c}</span><div class="msg"></div></div>`}).join("")+`<p class="score" id="sc-${id}">Решено: 0 / ${items.length} · Попыток: 0</p>`;
+}
+const good=(s,v)=>s.ans.split("/").some(x=>norm(x)==norm(v));
+const mask=(a,f)=>a.split(" ").map(w=>{const L=[...w],k=Math.ceil(L.length*f);return L.map((ch,i)=>/[A-Za-z0-9]/.test(ch)?(i<k?ch:"_"):ch).join("")}).join("  ");
+function paint(key){
+ const s=T[key],q=$("#q-"+key),m=q.querySelector(".msg"),r=R[s.r]||["",""],n=s.a+s.ok,first=s.ans.split("/")[0],c=s.ok?"ok":s.a?"no":"";const L=[];
+ if(s.ok)L.push(s.a?`✅ Верно! Запомни: ${r[0]}`:"✅ Верно с первой попытки!");
+ else if(s.a>=MAX)L.push(`Все попытки закончились. Правильный ответ: <b>${first}</b>`,r[1],`<b>Запомни:</b> ${r[0]}`);
+ else if(s.a>=1){
+  if(s.o){ // choice items: wrong options get crossed out
+   L.push("Не то 🙂 Выбери другой вариант.");
+   L.push(`💡 Подсказка: ${r[0]}`);
+   if(s.a>=2)L.push(`📖 ${r[1]}`);
+  }else{
+   L.push(s.a<2?"Не совсем 🙂 Попробуй ещё раз.":"Пока не то. Перечитай задание и попробуй снова.");
+   if(s.a>=3)L.push(`💡 Подсказка: ${r[0]}`);
+   if(s.a>=5)L.push(`📖 ${r[1]}`);
+   if(s.a>=6)L.push(`Слов в ответе: ${first.split(" ").length}`);
+   if(s.a>=7)L.push(`Буквы ответа: <b>${mask(first,{7:.01,8:.4,9:.7}[s.a])}</b>`);
+  }
+ }
+ const cnt=(s.a||s.ok)?` <span class="att">Попытка ${n} из ${MAX}</span>`:"";
+ m.innerHTML=L.filter(Boolean).join("<br>")+(L.length?cnt:"");m.className="msg "+(s.ok?"g":s.a?"e":"");
+ const sb=q.querySelector(".spk");if(sb)sb.hidden=!/[A-Za-z]{2}/.test(spk(key));
+ q.querySelectorAll("[data-k]").forEach(e=>{
+  if(e.tagName=="BUTTON"){const v=e.dataset.v,bad=s.w.includes(v);e.className=(s.ok&&v==s.l)?"ok":bad?"no":(s.d&&!s.ok&&good(s,v))?"ok":"";e.disabled=bad}
+  else{if(s.l)e.value=s.l;e.className=c;e.disabled=!!s.d;
+   if(e.tagName=="SELECT")[...e.options].forEach(o=>{o.disabled=!!o.value&&s.w.includes(o.value)&&o.value!=s.l})}});
+ const id=key.split("_")[0],ks=Object.keys(T).filter(k=>k.split("_")[0]==id);
+ $("#sc-"+id).textContent="Решено: "+ks.filter(k=>T[k].ok).length+" / "+ks.length+" · Попыток: "+ks.reduce((x,k)=>x+T[k].a+T[k].ok,0);
+}
+function chk(key,v,auto){const s=T[key];if(s.d||!v||!v.trim()||v===s.l)return;
+ if(good(s,v)){s.l=v;s.ok=1;s.d=1}
+ else{
+  if(auto&&!s.o&&s.ans.split("/").some(x=>norm(x).startsWith(norm(v))))return; // still typing: don't count it
+  s.l=v;s.a++;if(s.o)s.w.push(v);if(s.a>=MAX)s.d=1}
+ paint(key);if(s.d)say(spk(key));save()}
+document.addEventListener("input",e=>{const t=e.target;
+ if(t.matches("textarea,#name"))save();
+ const k=t.dataset&&t.dataset.k;if(!k||t.tagName!="INPUT"||T[k].d)return;
+ t.classList.remove("no");clearTimeout(tm[k]);
+ if(good(T[k],t.value))chk(k,t.value);else tm[k]=setTimeout(()=>chk(k,t.value,true),2500)});
+document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k&&e.target.tagName!="BUTTON")chk(k,e.target.value)});
+document.addEventListener("click",e=>{const sp=e.target.closest&&e.target.closest(".spk[data-sp]");if(sp){say(spk(sp.dataset.sp));return}const b=e.target.closest&&e.target.closest("button[data-k]");if(b)chk(b.dataset.k,b.dataset.v)});
+document.addEventListener("keydown",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k&&e.key=="Enter"&&e.target.tagName=="INPUT")chk(k,e.target.value)});
+
+// ===== Exercises =====
+const KT="zero|first|second|third|mixed";
+ex("a1",[["If you heat ice, it melts.","zero","id",KT],["If it rains tomorrow, we'll stay in.","first","id",KT],["If I lived by the sea, I'd swim every day.","second","id",KT],["If I had left earlier, I'd have caught the train.","third","id",KT],["If I had taken that job, I'd be living in Oslo now.","mixed","id",KT],["If you mix blue and yellow, you get green.","zero","id",KT],["Unless you hurry, you'll miss the bus.","first","id",KT],["If I were more patient, I wouldn't have shouted at him.","mixed","id",KT]]);
+ex("a2",[["If it __ tomorrow, we'll cancel the picnic.","rains","fo","rains|will rain|rained"],["If I __ you, I'd apologise.","were","fo","were|am|would be"],["If she had studied harder, she __ the exam.","would have passed","fo","would have passed|would pass|had passed"],["If water reaches 100°C, it __ .","boils","fo","boils|will boil|would boil"],["If I __ more money, I would buy a flat.","had","fo","had|have|would have"],["We'll go out unless it __ .","rains","fo","rains|will rain|rained"],["If he __ the alarm, he wouldn't have been late.","had heard","fo","had heard|heard|would hear"],["If I'd known, I __ you.","would have told","fo","would have told|would tell|had told"]]);
+ex("a3",[["If I (see) __ him, I'll tell him.","see","fo"],["If I (be) __ rich, I would travel the world.","were/was","fo"],["If they (leave) __ earlier, they would have arrived on time.","had left","fo"],["If it (rain) __ , the grass gets wet.","rains","fo"],["If you (not hurry) __ , you'll miss the train.","don't hurry/do not hurry","fo"],["I (help) __ you if I had time.","would help","fo"],["If we (take) __ a taxi, we would have been on time.","had taken","fo"],["She (call) __ you if she finds your number.","will call/'ll call","fo"]]);
+const MM="past → present|present → past";
+ex("b1",[["If I had studied medicine, I'd be a doctor now.","past → present","mx",MM],["If I weren't so shy, I would have introduced myself.","present → past","mx",MM],["If she had saved money, she wouldn't be in debt now.","past → present","mx",MM],["If I knew the answer, I would have raised my hand.","present → past","mx",MM],["If we hadn't missed the flight, we'd be on the beach now.","past → present","mx",MM],["If he were less stubborn, he would have accepted the offer.","present → past","mx",MM]]);
+ex("b2",[["If I had taken that job, I __ (live) in Oslo now.","would be living/would live/'d be living/'d live","mx"],["If I weren't afraid of flying, I __ (go) to Japan last year.","would have gone/'d have gone","mx"],["If he had listened to advice, he __ (not be) in trouble now.","wouldn't be/would not be","mx"],["If she were more organised, she __ (not miss) the deadline yesterday.","wouldn't have missed/would not have missed","mx"],["If I had learned Spanish at school, I __ (speak) it fluently now.","would speak/'d speak/could speak","mx"]]);
+const CI="correct|incorrect";
+ex("b3",[["If I would have known, I would have come.","incorrect","fo",CI],["If I had known, I would have come.","correct","fo",CI],["If it will rain, we'll stay at home.","incorrect","fo",CI],["If I were you, I'd leave now.","correct","fo",CI],["If he wouldn't have lied, he would still have his job.","incorrect","fo",CI],["Unless you don't hurry, you'll be late.","incorrect","fo",CI]]);
+ex("c1",[["I didn't study, so I failed. → If I __ , I wouldn't have failed.","had studied","tr"],["He doesn't speak German, so he didn't get the job. → If he __ German, he would have got the job.","spoke/could speak","tr"],["She is shy, so she didn't speak to him. → If she weren't shy, she __ to him.","would have spoken/'d have spoken","tr"],["Hurry or you'll be late. → Unless you __ , you'll be late.","hurry","tr"],["I'm not rich, so I can't buy it. → If I __ rich, I'd buy it.","were/was","tr"]]);
+ex("c2",[["__ you finish by six, we'll go to the cinema. (only on this condition)","As long as","al","As long as|Unless|In case"],["Take an umbrella __ it rains.","in case","al","in case|unless|as long as"],["I won't go __ you come with me.","unless","al","unless|in case|as long as"],["We'll leave at noon __ the weather gets worse.","unless","al","unless|as long as|in case"]]);
+ex("d1",[["When I'm nervous, I'll __ my nails without noticing.","bite","hb","bite|biting|to bite"],["I have a strong urge __ the shelves when I'm stressed.","to tidy","hb","to tidy|tidying|tidy"],["I keep __ my phone during meetings.","checking","hb","checking|to check|check"],["I can't stop myself from __ biscuits.","eating","hb","eating|to eat|eat"],["I tend __ late when I'm busy.","to work","hb","to work|working|work"],["I catch myself __ when I'm nervous.","humming","hb","humming|to hum|hum"],["I have a habit of __ the news at night.","reading","hb","reading|to read|read"]]);
+ex("d2",[["If I'm stressed, I'll __ (eat) chocolate.","eat","hb"],["If I weren't so impatient, I wouldn't keep __ (interrupt) people.","interrupting","hb"],["If I hadn't had the habit of __ (stay) up late, I wouldn't be so tired now.","staying","hb"],["I have this tendency __ (overthink) everything.","to overthink","hb"],["When I'm on a call, I'll often __ (doodle) on paper.","doodle","hb"]]);
+
+// ===== Autosave on this device =====
+const SK="lesson_conditionals_v1",ta=()=>$$("textarea,#name");
+function save(){try{localStorage.setItem(SK,JSON.stringify({T:Object.fromEntries(Object.entries(T).map(([k,s])=>[k,[s.a,s.l,s.d,s.ok,s.t+"|"+s.ans,s.w]])),x:ta().map(e=>e.value)}))}catch(e){}}
+try{const d=JSON.parse(localStorage.getItem(SK)||"{}");Object.entries(d.T||{}).forEach(([k,v])=>{if(T[k]&&v[4]===T[k].t+"|"+T[k].ans){[T[k].a,T[k].l,T[k].d,T[k].ok]=v;T[k].w=v[5]||[];paint(k)}});(d.x||[]).forEach((v,i)=>{if(ta()[i])ta()[i].value=v})}catch(e){}
+
+// ===== Speaker buttons on all static English =====
+$$(".phrase").forEach(p=>{p.innerHTML=p.innerHTML.split(/<br\s*\/?>/).map(l=>`<div class="ln">${l}</div>`).join("")});
+$$(".ln,td,.cell").forEach(el=>{if(el.closest(".q")||el.querySelector("td,.cell"))return;addSpk(el,el.textContent)});
+
+// ===== Slides =====
+const S=$$("main section");let cur=0;
+S.forEach((_,i)=>{const d=document.createElement("span");d.onclick=()=>go(i);$("#dots").append(d)});
+function go(i){cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,k)=>s.classList.toggle("on",k==cur));
+ $$("#dots span").forEach((d,k)=>d.classList.toggle("on",k==cur));scrollTo(0,0)}
+$("#prev").onclick=()=>go(cur-1);$("#next").onclick=()=>go(cur+1);
+addEventListener("keydown",e=>{if(e.target.matches("input,textarea,select"))return;if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1)});go(0);
+
+// ===== Report: readable, with checked answers and mistakes =====
+function report(){
+ const ks=Object.values(T),okc=ks.filter(s=>s.ok).length,first=ks.filter(s=>s.ok&&!s.a).length;
+ const L=["📘 Lesson: Conditionals and habits","Student: "+($("#name").value||"(no name)"),`Итого: решено ${okc} из ${ks.length}, с первой попытки ${first}, всего попыток ${ks.reduce((x,s)=>x+s.a+s.ok,0)}`];
+ S.forEach(s=>{const rows=[];
+  s.querySelectorAll(".q").forEach(q=>{const t=T[q.id.slice(2)],v=t.l||"—",
+   p=(t.t.includes("__")?t.t.replace("__","["+v+"]"):t.t+" ["+v+"]").replace(/<[^>]+>/g,"");
+   rows.push((t.ok?(t.a?"🟡 ":"✅ "):t.d?"❌ ":"▫️ ")+p+(t.d&&!t.ok?" → верно: "+t.ans.split("/")[0]:"")+(t.a+t.ok?" (попыток: "+(t.a+t.ok)+")":""))});
+  s.querySelectorAll("textarea").forEach(t=>rows.push("✍️ "+(t.dataset.open||"Текст")+":\n"+(t.value||"—")));
+  if(rows.length)L.push("\n"+(s.querySelector("h2,h1")||{textContent:"Ответы"}).textContent,...rows)});
+ return L.join("\n");
+}
+$("#copy").onclick=()=>{navigator.clipboard.writeText(report()).then(()=>$("#status").textContent="Скопировано! ✅",()=>$("#status").textContent="Не удалось скопировать")};
+$("#send").onclick=async()=>{
+ if(!$("#name").value.trim()){$("#status").textContent="Пожалуйста, напиши своё имя на первой странице.";return}
+ if(!confirm("Отправить ответы учителю?"))return;
+ const txt=report();$("#status").textContent="Отправляем…";
+ try{for(let p=0;p<txt.length;p+=1000){if(!(await tg("sendMessage",{text:txt.slice(p,p+1000)})).ok)throw 0}
+  $("#status").textContent="Отправлено! ✅ Спасибо!"}catch(e){$("#status").textContent="Не удалось отправить ❌ Нажми «Скопировать ответы» и отправь их учителю."}};
+</script>
+</body>
+</html>
