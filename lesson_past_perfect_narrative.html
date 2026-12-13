@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English lesson: Narrative tenses: Past Perfect</title>
+<style>
+:root{--ink:#1f2a44;--sun:#ffc93c;--sea:#12998f;--bg:#f6f4ee;--card:#fff;--ok:#1f9d55;--no:#d64545;--mute:#6b7488}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header b{font-size:20px}
+#dots{display:flex;gap:6px;flex-wrap:wrap}
+#dots span{width:12px;height:12px;border-radius:50%;background:#56628a;cursor:pointer}
+#dots span.on{background:var(--sun)}
+main{max-width:900px;margin:18px auto;padding:0 14px 40px}
+section{display:none;background:var(--card);border-radius:14px;padding:22px 24px;border:3px solid var(--ink)}
+section.on{display:block}
+h1,h2{margin:.1em 0 .4em;line-height:1.2}
+h2{font-size:28px}
+h3{margin:1em 0 .3em;color:var(--sea)}
+p{margin:.65em 0}
+.hint,i{color:var(--mute);font-size:15px}
+.box{background:#fff6d6;border-left:8px solid var(--sun);padding:11px 14px;border-radius:8px;margin:12px 0}
+.box.sea{background:#e2f5f3;border-color:var(--sea)}
+.box.pink{background:#fff0f0;border-color:#d77b7b}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.cell{border:2px solid var(--ink);border-radius:10px;padding:10px 12px;background:#fff}
+.cell big{font-size:25px;display:block}
+.pos{color:var(--ok);font-weight:bold}.neg{color:var(--no);font-weight:bold}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+td,th{border:2px solid var(--ink);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--sun)}
+input[type=text],textarea,select{font:inherit;border:0;border-bottom:3px solid var(--ink);background:#fffbe9;padding:5px 7px;min-width:145px;color:var(--ink);border-radius:4px 4px 0 0;max-width:100%}
+textarea{width:100%;border:3px solid var(--ink);border-radius:8px;min-height:100px;margin:6px 0}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--sea)}
+input.ok,select.ok{background:#d9f5e3;border-color:var(--ok)}input.no,select.no{background:#fde0e0;border-color:var(--no)}
+.q{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 0;border-bottom:1px dashed #cfd3df}
+.q .prompt{flex:1;min-width:230px}
+.fix{color:var(--no);font-size:15px}
+button{font:inherit;font-weight:bold;background:var(--sun);color:var(--ink);border:3px solid var(--ink);border-radius:10px;padding:8px 18px;cursor:pointer}
+button.alt{background:var(--sea);color:#fff}
+button:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.score{font-weight:bold;margin-left:10px}
+nav{position:sticky;top:0;z-index:5;background:var(--ink);padding:8px 10px 10px;display:flex;justify-content:center;gap:14px}
+.tag{display:inline-block;background:#e2f5f3;border-radius:8px;padding:3px 8px;margin:2px;font-weight:bold}
+.small{font-size:15px;color:var(--mute)}
+.phrase{background:#f1f3fa;border-radius:8px;padding:8px 10px;margin:5px 0}
+footer{color:var(--mute);font-size:13px;text-align:center;margin:14px}
+@media(max-width:600px){section{padding:17px 14px}body{font-size:16px}h2{font-size:24px}}
+.gold{background:#fff0f0;border:3px solid #d77b7b;border-left-width:10px;border-radius:8px;padding:10px 14px;margin:12px 0}
+.opts button{margin:2px 3px;padding:4px 12px}button.ok{background:#d9f5e3;border-color:var(--ok)}button.no{background:#fde0e0;border-color:var(--no)}
+.q{align-items:flex-start}.msg{flex-basis:100%;font-size:15px}.msg.g{color:var(--ok)}.msg.e{color:var(--no)}
+p.score{font-weight:bold;margin:8px 0}.rec{border:3px dashed var(--sea);border-radius:10px;padding:12px;margin:10px 0}
+.att{color:var(--mute);font-size:13px;margin-left:6px;white-space:nowrap}button:disabled{opacity:.55;cursor:default}
+.spk{padding:0 8px;margin-left:6px;font-size:14px;border-width:2px;border-radius:8px;vertical-align:middle;background:#e2f5f3}.ln{margin:3px 0}
+.bI{color:#7b3fc4;font-weight:bold}.bS{color:#c96a10;font-weight:bold}.bA{color:#12998f;font-weight:bold}
+.dot{display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid var(--ink);vertical-align:-2px;margin-right:6px}
+.cell.s{padding:7px 10px}.cell.s big{font-size:20px}
+.map .cell{border-left-width:10px}.map .m1{border-left-color:#7b3fc4}.map .m2{border-left-color:#c96a10}.map .m3{border-left-color:#12998f}
+svg{max-width:100%;height:auto}
+.tl{text-align:center;margin:8px 0}.tl svg{width:100%;max-width:520px}.tl small{display:block;color:#6b7280}.pp{color:#d64545;font-weight:700}.ps{color:#2f6fd0;font-weight:700}.pc{color:#2f9d55;font-weight:700}.fm{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0}.fm span{padding:10px 16px;border-radius:12px;color:#fff;font-weight:700;font-size:1.1em}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+</style>
+</head>
+<body>
+<header><b>English lesson · Past Perfect and narrative tenses</b><div id="dots"></div></header>
+<nav><button id="prev">← Назад</button><button id="next">Далее →</button></nav>
+<main>
+
+<section>
+<h1>Past Perfect and narrative tenses</h1>
+<p>Цель урока: <b>рассказывать истории</b> и показывать, <b>что случилось раньше</b>. Три времени работают вместе:</p>
+<div class="grid">
+<div class="cell"><span class="ps">Past Simple</span><br>главные события</div>
+<div class="cell"><span class="pc">Past Continuous</span><br>фон и процесс</div>
+<div class="cell"><span class="pp">Past Perfect</span><br>что было раньше</div>
+</div>
+<p>🔊 Везде, где есть значок, можно <b>послушать</b> английский.</p>
+<div class="box sea"><b>Как проверяются ответы:</b> оценок нет. На каждое задание <b>10 попыток</b>, рядом видно, какая попытка сейчас. Кнопок «Проверить» нет: пиши или выбирай, и ответ проверится сам. Подсказки приходят <b>по чуть-чуть</b>. Если все 10 попыток закончились, покажем правильный ответ.</div>
+<p>Имя ученика: <input type="text" id="name" placeholder="Напиши своё имя"></p>
+</section>
+
+<section>
+<h2>1. История Анны</h2>
+<div class="phrase">Anna <span class="pp">had graduated</span> from university in 2015.<br>In 2016 she <span class="pc">was travelling</span> around Italy when she <span class="ps">met</span> Marco in a café.<br>They <span class="ps">fell</span> in love. She <span class="pp">had never been</span> so happy.<br>When she <span class="ps">returned</span> home, she <span class="pp">had made</span> a decision: she <span class="ps">decided</span> to go back.<br>Marco <span class="pc">was decorating</span> a flat when she <span class="ps">arrived</span>. He <span class="pp">had found</span> it a week before.</div>
+<div class="tl" id="t5"></div>
+<div class="box"><span class="pp">красный</span> — раньше всего · <span class="pc">зелёный</span> — длится, как фон · <span class="ps">синий</span> — главные события по порядку.</div>
+</section>
+
+<section>
+<h2>2. Слова: 11 глаголов</h2>
+<div class="grid">
+<div class="cell s"><big>go – went – gone</big>идти, ехать</div>
+<div class="cell s"><big>fall in love – fell – fallen</big>влюбиться (<b>in</b> love <b>with</b> someone)</div>
+<div class="cell s"><big>graduate – graduated</big>окончить (<b>from</b> university)</div>
+<div class="cell s"><big>be – was/were – been</big>быть</div>
+<div class="cell s"><big>decorate – decorated</big>украшать, делать ремонт</div>
+<div class="cell s"><big>decide – decided</big>решить (decide <b>to</b> go)</div>
+<div class="cell s"><big>make – made – made</big>делать (make a decision)</div>
+<div class="cell s"><big>travel – travelled</big>путешествовать (США: traveled)</div>
+<div class="cell s"><big>return – returned</big>вернуться (return home, без to)</div>
+<div class="cell s"><big>meet – met – met</big>встретить</div>
+<div class="cell s"><big>find – found – found</big>найти</div>
+</div>
+<div class="box">Правильные глаголы: <b>-ed</b> (graduated, decided, returned). Неправильные учим тройками: <b>V1 – V2 – V3</b>. Для Past Perfect нужна <b>третья форма (V3)</b>.</div>
+</section>
+
+<section>
+<h2>3. Past Perfect</h2>
+<div class="fm"><span style="background:#d64545">had</span><span style="background:#6b7280">+</span><span style="background:#2f6fd0">V3</span></div>
+<p style="text-align:center"><b>had</b> одинаково для всех: I, you, he, she, we, they. Сокращение: <b>'d</b>.</p>
+<div class="tl" id="t1"></div>
+<table>
+<tr><td>(+)</td><td>She <b>had graduated</b> before she moved. · She<b>'d</b> graduated.</td></tr>
+<tr><td>(−)</td><td>I <b>hadn't met</b> him before.</td></tr>
+<tr><td>(?)</td><td><b>Had</b> they <b>found</b> a flat?</td></tr>
+<tr><td>Ответ</td><td>Yes, they <b>had</b>. / No, they <b>hadn't</b>.</td></tr>
+</table>
+<div class="box sea"><b>Слова-помощники:</b> before, after, already, by the time, never ... before, when.</div>
+</section>
+
+<section>
+<h2>4. Past Simple или Past Perfect?</h2>
+<div class="gold"></div>
+<div class="two"><div class="tl" id="t4a"></div><div class="tl" id="t4b"></div></div>
+<table>
+<tr><td><span class="pp">had started</span></td><td>фильм начался <b>до</b> моего прихода: я пришёл, а он уже идёт.</td></tr>
+<tr><td><span class="ps">started</span></td><td>фильм начался <b>после</b> моего прихода: сначала я пришёл, потом он начался.</td></tr>
+</table>
+<div class="box">Если события идут <b>по порядку</b>, хватает Past Simple: <i>She finished work and went home.</i> Past Perfect нужен, когда мы <b>возвращаемся назад</b>.</div>
+</section>
+
+<section>
+<h2>5. Past Continuous или Past Simple?</h2>
+<div class="tl" id="t3"></div>
+<table>
+<tr><td><span class="pc">was / were + V-ing</span></td><td>действие <b>длилось</b>, шло в тот момент (фон): I <b>was travelling</b>.</td></tr>
+<tr><td><span class="ps">V2</span></td><td>действие <b>случилось</b> и прервало фон: she <b>met</b> Marco.</td></tr>
+</table>
+<div class="box sea"><b>when</b> — обычно перед коротким событием, <b>while</b> — перед длинным: <i>While I was travelling, I met Marco.</i></div>
+</section>
+
+<section>
+<h2>6. Вместе: как строится рассказ</h2>
+<div class="grid">
+<div class="cell"><big>⏪</big><span class="pp">Past Perfect</span><br>что было ещё раньше</div>
+<div class="cell"><big>🎞️</big><span class="pc">Past Continuous</span><br>что шло вокруг (фон)</div>
+<div class="cell"><big>➡️</big><span class="ps">Past Simple</span><br>что случилось (сюжет)</div>
+</div>
+<div class="phrase">It was raining and people <span class="pc">were hurrying</span> home. I <span class="ps">found</span> a wallet on the street. Someone <span class="pp">had lost</span> it, but there was no name.</div>
+</section>
+
+<section>
+<h2>Practice 1: Глаголы</h2>
+<h3>Что значит?</h3><div id="ex-v1"></div>
+<h3>Формы</h3><div id="ex-v2"></div>
+<h3>Предлоги и выражения</h3><div id="ex-v3"></div>
+</section>
+
+<section>
+<h2>Practice 2: Past Perfect</h2>
+<h3>Впиши форму</h3><div id="ex-pp1"></div>
+<h3>Вопрос и ответ</h3><div id="ex-pp2"></div>
+<h3>Что было раньше?</h3><div id="ex-or"></div>
+</section>
+
+<section>
+<h2>Practice 3: Выбери время</h2>
+<div class="gold"></div>
+<h3>Past Simple или Past Perfect</h3><div id="ex-sp"></div>
+<h3>Past Continuous или Past Simple</h3><div id="ex-cs"></div>
+<h3>История Анны</h3><div id="ex-mx"></div>
+<h3>Впиши сам</h3><div id="ex-ty"></div>
+</section>
+
+<section>
+<h2>Writing ✍️</h2>
+<div class="box pink"><b>Проверь себя:</b> had + V3 для «раньше»; was / were + -ing для фона; V2 для главных событий.</div>
+<h3>1. Продолжи историю (5 предложений)</h3>
+<p><i>Last summer I was walking in the park when I found ...</i> Используй все три времени.</p>
+<textarea data-open="Продолжи историю" placeholder="Last summer I was walking in the park when I found ..."></textarea>
+<h3>2. Твоя история (4–5 предложений)</h3>
+<p>Используй 4 глагола из урока: graduate, fall in love, decide, travel, return, meet, find ... и хотя бы один раз <b>had + V3</b>.</p>
+<textarea data-open="Моя история" placeholder="I had graduated ..."></textarea>
+<h3>Отправить учителю</h3>
+<p><button id="send">Отправить ответы учителю 📨</button> <button class="alt" id="copy">Скопировать ответы</button></p>
+<p id="status" class="small"></p>
+</section>
+
+</main>
+<footer>Ответы сохраняются на этом устройстве автоматически.</footer>
+<script>
+// ===== Teacher: VK settings =====
+const VK_TOKEN="vk1.a.tK6DmD3Qyhn1JVv2ZYrg3ximf65iPMjojvveQxeJyIksMAyKtxWuXtHKK7aty8JmBVzheAGRPAsrCQiMsT87GsbMelSpTowNBEriOaYGYBiYU0XD0evk8OgY8IgjDLmF-8V11GtA4F25Dg-nUtpbY-QWy_4pU6XEs0-jzCbLo-MFV0sfC5rIwDBTNUv0N-TCZGKjw_PeJnJolFrBOt1LaA";   // community access key with "messages" permission
+const VK_USER="267123155";            // your numeric VK id (digits only)
+function vk(m,p){return new Promise((ok,no)=>{const cb="vk"+Math.random().toString(36).slice(2),sc=document.createElement("script");
+ window[cb]=r=>{delete window[cb];sc.remove();ok(r)};sc.onerror=()=>{delete window[cb];sc.remove();no()};
+ sc.src="https://api.vk.com/method/"+m+"?"+new URLSearchParams({...p,access_token:VK_TOKEN,v:"5.199",callback:cb});document.head.append(sc)})}
+async function tg(method,o){ // sends to VK
+ if(VK_TOKEN.startsWith("PASTE"))return{ok:false};
+ if(method=="sendMessage"){const r=await vk("messages.send",{peer_ids:VK_USER,random_id:Date.now()+Math.floor(Math.random()*1e6),message:o.text});
+  const x=r.response&&r.response[0];return x&&x.conversation_message_id?{ok:true,result:{message_id:x.conversation_message_id}}:{ok:false}}
+ const r=await vk("messages.edit",{peer_id:VK_USER,conversation_message_id:o.message_id,message:o.text});return{ok:!!r.response}}
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const norm=s=>String(s).toLowerCase().replace(/-/g," ").replace(/[’`]/g,"'").replace(/[.,!?]/g,"").replace(/\s+/g," ").trim();
+
+// ===== Timelines =====
+function tl(o){let s=`<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#8a94a6"/></marker></defs><line x1="8" y1="70" x2="328" y2="70" stroke="#8a94a6" stroke-width="3" marker-end="url(#ar)"/>`;
+ (o.bars||[]).forEach(b=>{s+=`<rect x="${b.x1}" y="58" width="${b.x2-b.x1}" height="24" rx="12" fill="${b.c}" opacity=".35"/><text x="${(b.x1+b.x2)/2}" y="100" text-anchor="middle" font-size="12" fill="${b.c}" font-weight="700">${b.t}</text>`});
+ (o.dots||[]).forEach(d=>{s+=`<circle cx="${d.x}" cy="70" r="11" fill="${d.c}"/>`+(d.n?`<text x="${d.x}" y="75" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">${d.n}</text>`:"")+`<text x="${d.x}" y="42" text-anchor="middle" font-size="12" fill="${d.c}" font-weight="700">${d.t}</text>`});
+ s+=`<line x1="304" y1="52" x2="304" y2="88" stroke="#1f2a44" stroke-width="2" stroke-dasharray="3 3"/><text x="304" y="108" text-anchor="middle" font-size="11" fill="#6b7280">NOW</text>`;
+ return `<svg viewBox="0 0 340 118">${s}</svg>`+(o.cap?`<small>${o.cap}</small>`:"")}
+const RD="#d64545",BL="#2f6fd0",GR="#2f9d55";
+const put=(id,o)=>{const e=$("#"+id);if(e)e.innerHTML=tl(o)};
+put("t1",{dots:[{x:80,n:1,t:"had graduated",c:RD},{x:210,n:2,t:"got a job",c:BL}],cap:"Сначала 1 (Past Perfect), потом 2 (Past Simple)"});
+put("t4a",{dots:[{x:90,n:1,t:"film started",c:RD},{x:210,n:2,t:"I arrived",c:BL}],cap:"When I arrived, the film <b>had started</b>."});
+put("t4b",{dots:[{x:90,n:1,t:"I arrived",c:BL},{x:210,n:2,t:"film started",c:BL}],cap:"When I arrived, the film <b>started</b>."});
+put("t3",{bars:[{x1:50,x2:250,t:"was travelling",c:GR}],dots:[{x:150,t:"met Marco",c:BL}],cap:"Фон длился, и в середине случилось событие"});
+put("t5",{dots:[{x:62,t:"had graduated",c:RD},{x:195,t:"met Marco",c:BL}],bars:[{x1:125,x2:265,t:"was travelling",c:GR}],cap:"2015 → 2016 → сейчас"});
+
+// ===== Rules: [short hint, long explanation] =====
+const R={
+v:["вспомни слайд со словами.","<b>go – went – gone</b>, <b>fall – fell – fallen</b>, <b>be – was/were – been</b>, <b>make – made – made</b>, <b>meet – met – met</b>, <b>find – found – found</b>. Правильные: graduated, decorated, decided, travelled, returned."],
+col:["вспомни слайд со словами: после глагола стоит свой предлог.","fall <b>in</b> love, graduate <b>from</b> university, decide <b>to</b> + глагол, make a <b>decision</b>, return home (без to)."],
+pp:["Past Perfect = <b>had + V3</b>, одинаково для всех лиц.","<b>She had graduated</b>, <b>they had decided</b>, <b>I hadn't met</b>. Вопрос: <b>Had</b> they found ...? Ответ: Yes, they <b>had</b>. / No, they <b>hadn't</b>."],
+or:["что произошло раньше, то и стоит в Past Perfect.","<b>When I arrived, the film had started</b>: сначала фильм, потом я. Часть с <b>had</b> — это более раннее событие."],
+sp:["раньше → had + V3; по порядку → V2.","<b>By the time</b> и <b>before</b> показывают «уже было». Если событие началось после, это Past Simple: <i>When I got home, she started cooking</i>."],
+cs:["длилось → was / were + V-ing; случилось → V2.","<b>I was sleeping</b> when the phone <b>rang</b>. Длинное действие идёт, короткое его прерывает. <b>While</b> + длинное."],
+mx:["фон — was/were + -ing, раньше — had + V3, сюжет — V2.","Смотри на подсказку в скобках: «уже было» — Past Perfect, «ещё шло» — Past Continuous, «случилось» — Past Simple."]
+};
+const GOLD="<b>🔑 ЗОЛОТОЕ ПРАВИЛО:</b><br>Рассказ идёт по порядку в <span class='ps'>Past Simple</span>. Если нужно <b>вернуться назад</b>, ставим <span class='pp'>had + V3</span>. Фон — <span class='pc'>was / were + V-ing</span>.<br><span class='pos'>ВЕРНО:</span> <b>When I arrived, she had left.</b> (она уже ушла)<br><span class='neg'>НЕВЕРНО:</span> <b>When I arrived, she left.</b> (она ушла, когда я пришёл)";
+$$(".gold").forEach(g=>g.innerHTML=GOLD);
+
+// ===== Listening: browser voice reads English =====
+let VO=null;
+function pickVoice(){const v=speechSynthesis.getVoices();VO=v.find(x=>/^en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(x){if(!("speechSynthesis" in window)||!x)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.lang="en-US";if(VO)u.voice=VO;u.rate=.85;speechSynthesis.speak(u)}
+const fin=s=>s.replace(/\([^)]*\)/g,"").replace(/[^\x20-\x7E\u2019]/g," ").replace(/\//g,". ").replace(/\s+/g," ").trim();
+const enCut=s=>fin(s.replace(/<[^>]+>/g,"").split(/[\u0400-\u04FF]/)[0]);
+const enAll=s=>fin(s.replace(/<[^>]+>/g,"").replace(/[\u0400-\u04FF]+/g," ").replace(/__/g,","));
+function spk(key){const s=T[key],a=s.ans.split("/")[0];
+ if(/^(Исправь|Сделай|Скажи)/.test(s.t))return s.d?enAll(a):"";
+ if(/[\u0400-\u04FF]/.test(s.t.replace(/\([^)]*\)/g,"")))return s.d?enAll(a):"";
+ return enAll(s.t.replace("__",s.d?a:"__"))}
+function addSpk(el,txt){const x=enCut(txt);if(!/[A-Za-z]{3}/.test(x)||/НЕВЕРНО/.test(el.textContent))return;
+ const b=document.createElement("button");b.className="spk";b.textContent="🔊";b.title="Слушать";b.onclick=e=>{e.stopPropagation();say(x)};el.append(" ",b)}
+
+// ===== Engine: every item checks itself. 10 attempts, no grades; hints come little by little =====
+// item: [text with __, accepted answers split by /, rule, options (a|b|c = buttons, ~a|b|c = dropdown)]
+const T={},tm={};
+const MAX=10;
+function ex(id,items){
+ $("#ex-"+id).innerHTML=items.map((it,k)=>{
+  const [t,a,r,o]=it,key=id+"_"+k;T[key]={a:0,l:"",d:0,ok:0,ans:a,r,t,o:o||"",w:[]};let c;
+  if(o&&o[0]=="~")c=`<select data-k="${key}"><option value="">—</option>${o.slice(1).split("|").map(x=>`<option>${x}</option>`).join("")}</select>`;
+  else if(o)c=`<span class="opts">${o.split("|").map(x=>`<button data-k="${key}" data-v="${x}">${x}</button>`).join("")}</span>`;
+  else c=`<input type="text" data-k="${key}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">`;
+  return `<div class="q" id="q-${key}"><span class="prompt">${k+1}. <button class="spk" data-sp="${key}" title="Слушать" hidden>🔊</button> ${t.includes("__")?t.replace("__",c):t+" "+c}</span><div class="msg"></div></div>`}).join("")+`<p class="score" id="sc-${id}">Решено: 0 / ${items.length} · Попыток: 0</p>`;
+}
+const good=(s,v)=>s.ans.split("/").some(x=>norm(x)==norm(v));
+const mask=(a,f)=>a.split(" ").map(w=>{const L=[...w],k=Math.ceil(L.length*f);return L.map((ch,i)=>/[A-Za-z0-9]/.test(ch)?(i<k?ch:"_"):ch).join("")}).join("  ");
+function paint(key){
+ const s=T[key],q=$("#q-"+key),m=q.querySelector(".msg"),r=R[s.r]||["",""],n=s.a+s.ok,first=s.ans.split("/")[0],c=s.ok?"ok":s.a?"no":"";const L=[];
+ if(s.ok)L.push(s.a?`✅ Верно! Запомни: ${r[0]}`:"✅ Верно с первой попытки!");
+ else if(s.a>=MAX)L.push(`Все попытки закончились. Правильный ответ: <b>${first}</b>`,r[1],`<b>Запомни:</b> ${r[0]}`);
+ else if(s.a>=1){
+  if(s.o){ // choice items: wrong options get crossed out
+   L.push("Не то 🙂 Выбери другой вариант.");
+   L.push(`💡 Подсказка: ${r[0]}`);
+   if(s.a>=2)L.push(`📖 ${r[1]}`);
+  }else{
+   L.push(s.a<2?"Не совсем 🙂 Попробуй ещё раз.":"Пока не то. Перечитай задание и попробуй снова.");
+   if(s.a>=3)L.push(`💡 Подсказка: ${r[0]}`);
+   if(s.a>=5)L.push(`📖 ${r[1]}`);
+   if(s.a>=6)L.push(`Слов в ответе: ${first.split(" ").length}`);
+   if(s.a>=7)L.push(`Буквы ответа: <b>${mask(first,{7:.01,8:.4,9:.7}[s.a])}</b>`);
+  }
+ }
+ const cnt=(s.a||s.ok)?` <span class="att">Попытка ${n} из ${MAX}</span>`:"";
+ m.innerHTML=L.filter(Boolean).join("<br>")+(L.length?cnt:"");m.className="msg "+(s.ok?"g":s.a?"e":"");
+ const sb=q.querySelector(".spk");if(sb)sb.hidden=!/[A-Za-z]{2}/.test(spk(key));
+ q.querySelectorAll("[data-k]").forEach(e=>{
+  if(e.tagName=="BUTTON"){const v=e.dataset.v,bad=s.w.includes(v);e.className=(s.ok&&v==s.l)?"ok":bad?"no":(s.d&&!s.ok&&good(s,v))?"ok":"";e.disabled=bad}
+  else{if(s.l)e.value=s.l;e.className=c;e.disabled=!!s.d;
+   if(e.tagName=="SELECT")[...e.options].forEach(o=>{o.disabled=!!o.value&&s.w.includes(o.value)&&o.value!=s.l})}});
+ const id=key.split("_")[0],ks=Object.keys(T).filter(k=>k.split("_")[0]==id);
+ $("#sc-"+id).textContent="Решено: "+ks.filter(k=>T[k].ok).length+" / "+ks.length+" · Попыток: "+ks.reduce((x,k)=>x+T[k].a+T[k].ok,0);
+}
+function chk(key,v,auto){const s=T[key];if(s.d||!v||!v.trim()||v===s.l)return;
+ if(good(s,v)){s.l=v;s.ok=1;s.d=1}
+ else{
+  if(auto&&!s.o&&s.ans.split("/").some(x=>norm(x).startsWith(norm(v))))return; // still typing: don't count it
+  s.l=v;s.a++;if(s.o)s.w.push(v);if(s.a>=MAX)s.d=1}
+ paint(key);if(s.d)say(spk(key));save()}
+document.addEventListener("input",e=>{const t=e.target;
+ if(t.matches("textarea,#name"))save();
+ const k=t.dataset&&t.dataset.k;if(!k||t.tagName!="INPUT"||T[k].d)return;
+ t.classList.remove("no");clearTimeout(tm[k]);
+ if(good(T[k],t.value))chk(k,t.value);else tm[k]=setTimeout(()=>chk(k,t.value,true),2500)});
+document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k&&e.target.tagName!="BUTTON")chk(k,e.target.value)});
+document.addEventListener("click",e=>{const sp=e.target.closest&&e.target.closest(".spk[data-sp]");if(sp){say(spk(sp.dataset.sp));return}const b=e.target.closest&&e.target.closest("button[data-k]");if(b)chk(b.dataset.k,b.dataset.v)});
+document.addEventListener("keydown",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k&&e.key=="Enter"&&e.target.tagName=="INPUT")chk(k,e.target.value)});
+
+// ===== Exercises =====
+const M="~окончить университет|влюбиться|решить|украшать|вернуться|найти|путешествовать|встретить";
+ex("v1",[["graduate →","окончить университет","v",M],["fall in love →","влюбиться","v",M],["decide →","решить","v",M],["decorate →","украшать","v",M],["return →","вернуться","v",M],["find →","найти","v",M],["travel →","путешествовать","v",M],["meet →","встретить","v",M]]);
+ex("v2",[["go – __ – gone","went","v"],["fall – __ – fallen","fell","v"],["be – was/were – __","been","v"],["make – made – __","made","v"],["meet – __ – met","met","v"],["find – found – __","found","v"],["go – went – __","gone","v"],["fall – fell – __","fallen","v"],["travel (V2) → __","travelled/traveled","v"]]);
+ex("v3",[["fall __ love","in","col","in|on|at"],["graduate __ university","from","col","from|of|at"],["She decided __ abroad.","to travel","col","to travel|travelling|travel"],["He made a __ .","decision","col","decision|decide|decided"],["She returned __ yesterday.","home","col","home|to home|at home"],["I __ my keys under the sofa.","found","col","found|finded|find"]]);
+ex("pp1",[["She __ (graduate) before she moved to Rome.","had graduated/'d graduated","pp"],["They __ (decide) to travel before I called.","had decided/'d decided","pp"],["He __ (make) a cake before the guests came.","had made/'d made","pp"],["I __ (not meet) her before that day.","hadn't met/had not met","pp"],["By six o'clock everyone __ (go) home.","had gone/'d gone","pp"],["She __ (never be) to Italy before.","had never been/'d never been","pp"]]);
+ex("pp2",[["(?) __ she met him before?","had","pp"],["— Had they found a flat? — Yes, they __ .","had","pp"],["— Had he gone? — No, he __ .","hadn't/had not","pp"],["(?) __ you graduated before 2020?","had","pp"]]);
+ex("or",[["When I arrived, the film had started. Сначала: __","film started","or","film started|I arrived"],["When she called, I had finished dinner. Сначала: __","I finished dinner","or","she called|I finished dinner"],["After he had graduated, he found a job. Сначала: __","he graduated","or","he graduated|he found a job"],["She had already decided when I told her. Сначала: __","she decided","or","she decided|I told her"],["When we got to the station, the train left. Сначала: __","we got to the station","or","we got to the station|the train left"]]);
+ex("sp",[["When I got home, my sister __ dinner. (Ужин уже был готов.)","had cooked","sp","had cooked|cooked"],["When I got home, my sister __ dinner. (Она начала готовить, когда я пришёл.)","cooked","sp","had cooked|cooked"],["He was happy because he __ a new flat.","had found","sp","had found|found"],["She opened the door and __ inside.","went","sp","had gone|went"],["By the time the guests arrived, they __ the room.","had decorated","sp","had decorated|decorated"],["Tom __ in a hot country before. (Раньше не жил.)","hadn't been","sp","hadn't been|wasn't"]]);
+ex("cs",[["I __ when the phone rang.","was sleeping","cs","was sleeping|slept"],["While she __ in Italy, she met Marco.","was travelling","cs","was travelling|travelled"],["He __ the wall when he fell off the ladder.","was decorating","cs","was decorating|decorated"],["They __ in love at first sight.","fell","cs","fell|were falling"],["At eight o'clock yesterday I __ dinner.","was making","cs","was making|made"],["She __ a wallet while she was walking.","found","cs","found|was finding"]]);
+const F3="had graduated|graduated|was graduating";
+ex("mx",[["In 2015 Anna __ from university.","graduated","mx","graduated|had graduated|was graduating"],["A year later she __ around Italy when she met Marco.","was travelling","mx","was travelling|travelled|had travelled"],["They __ in love very fast.","fell","mx","fell|had fallen|were falling"],["Before that she __ so happy. (Никогда раньше.)","had never been","mx","had never been|never was|was never being"],["When she returned home, she __ a decision. (Решение уже принято.)","had made","mx","had made|was making|makes"],["Marco __ the flat when she arrived. (Он ещё красил.)","was decorating","mx","was decorating|had decorated|decorated"]]);
+ex("ty",[["I __ (travel) when I lost my passport.","was travelling/was traveling","cs"],["When we arrived, the concert __ (already / start).","had already started/'d already started","sp"],["She __ (meet) Tom at a party last year.","met","cs"],["He __ (not find) a job before he returned.","hadn't found/had not found","pp"]]);
+
+// ===== Autosave on this device =====
+const SK="lesson_narrative_v1",ta=()=>$$("textarea,#name");
+function save(){try{localStorage.setItem(SK,JSON.stringify({T:Object.fromEntries(Object.entries(T).map(([k,s])=>[k,[s.a,s.l,s.d,s.ok,s.t+"|"+s.ans,s.w]])),x:ta().map(e=>e.value)}))}catch(e){}}
+try{const d=JSON.parse(localStorage.getItem(SK)||"{}");Object.entries(d.T||{}).forEach(([k,v])=>{if(T[k]&&v[4]===T[k].t+"|"+T[k].ans){[T[k].a,T[k].l,T[k].d,T[k].ok]=v;T[k].w=v[5]||[];paint(k)}});(d.x||[]).forEach((v,i)=>{if(ta()[i])ta()[i].value=v})}catch(e){}
+
+// ===== Speaker buttons on all static English =====
+$$(".phrase").forEach(p=>{p.innerHTML=p.innerHTML.split(/<br\s*\/?>/).map(l=>`<div class="ln">${l}</div>`).join("")});
+$$(".ln,td,.cell").forEach(el=>{if(el.closest(".q")||el.querySelector("td,.cell"))return;addSpk(el,el.textContent)});
+
+// ===== Slides =====
+const S=$$("main section");let cur=0;
+S.forEach((_,i)=>{const d=document.createElement("span");d.onclick=()=>go(i);$("#dots").append(d)});
+function go(i){cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,k)=>s.classList.toggle("on",k==cur));
+ $$("#dots span").forEach((d,k)=>d.classList.toggle("on",k==cur));scrollTo(0,0)}
+$("#prev").onclick=()=>go(cur-1);$("#next").onclick=()=>go(cur+1);
+addEventListener("keydown",e=>{if(e.target.matches("input,textarea,select"))return;if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1)});go(0);
+
+// ===== Report: readable, with checked answers and mistakes =====
+function report(){
+ const ks=Object.values(T),okc=ks.filter(s=>s.ok).length,first=ks.filter(s=>s.ok&&!s.a).length;
+ const L=["📘 Lesson: Narrative tenses: Past Perfect","Student: "+($("#name").value||"(no name)"),`Итого: решено ${okc} из ${ks.length}, с первой попытки ${first}, всего попыток ${ks.reduce((x,s)=>x+s.a+s.ok,0)}`];
+ S.forEach(s=>{const rows=[];
+  s.querySelectorAll(".q").forEach(q=>{const t=T[q.id.slice(2)],v=t.l||"—",
+   p=(t.t.includes("__")?t.t.replace("__","["+v+"]"):t.t+" ["+v+"]").replace(/<[^>]+>/g,"");
+   rows.push((t.ok?(t.a?"🟡 ":"✅ "):t.d?"❌ ":"▫️ ")+p+(t.d&&!t.ok?" → верно: "+t.ans.split("/")[0]:"")+(t.a+t.ok?" (попыток: "+(t.a+t.ok)+")":""))});
+  s.querySelectorAll("textarea").forEach(t=>rows.push("✍️ "+(t.dataset.open||"Текст")+":\n"+(t.value||"—")));
+  if(rows.length)L.push("\n"+(s.querySelector("h2,h1")||{textContent:"Ответы"}).textContent,...rows)});
+ return L.join("\n");
+}
+$("#copy").onclick=()=>{navigator.clipboard.writeText(report()).then(()=>$("#status").textContent="Скопировано! ✅",()=>$("#status").textContent="Не удалось скопировать")};
+$("#send").onclick=async()=>{
+ if(!$("#name").value.trim()){$("#status").textContent="Пожалуйста, напиши своё имя на первой странице.";return}
+ if(!confirm("Отправить ответы учителю?"))return;
+ const txt=report();$("#status").textContent="Отправляем…";
+ try{for(let p=0;p<txt.length;p+=1000){if(!(await tg("sendMessage",{text:txt.slice(p,p+1000)})).ok)throw 0}
+  $("#status").textContent="Отправлено! ✅ Спасибо!"}catch(e){$("#status").textContent="Не удалось отправить ❌ Нажми «Скопировать ответы» и отправь их учителю."}};
+</script>
+</body>
+</html>
