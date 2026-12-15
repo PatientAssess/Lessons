@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English lesson: cause/effect vocabulary</title>
+<style>
+:root{--ink:#1f2a44;--sun:#ffc93c;--sea:#12998f;--bg:#f6f4ee;--card:#fff;--ok:#1f9d55;--no:#d64545;--mute:#6b7488}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header b{font-size:20px}
+#dots{display:flex;gap:6px;flex-wrap:wrap}
+#dots span{width:12px;height:12px;border-radius:50%;background:#56628a;cursor:pointer}
+#dots span.on{background:var(--sun)}
+main{max-width:900px;margin:18px auto;padding:0 14px 40px}
+section{display:none;background:var(--card);border-radius:14px;padding:22px 24px;border:3px solid var(--ink)}
+section.on{display:block}
+h1,h2{margin:.1em 0 .4em;line-height:1.2}
+h2{font-size:28px}
+h3{margin:1em 0 .3em;color:var(--sea)}
+p{margin:.65em 0}
+.hint,i{color:var(--mute);font-size:15px}
+.box{background:#fff6d6;border-left:8px solid var(--sun);padding:11px 14px;border-radius:8px;margin:12px 0}
+.box.sea{background:#e2f5f3;border-color:var(--sea)}
+.box.pink{background:#fff0f0;border-color:#d77b7b}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.cell{border:2px solid var(--ink);border-radius:10px;padding:10px 12px;background:#fff}
+.cell big{font-size:25px;display:block}
+.pos{color:var(--ok);font-weight:bold}.neg{color:var(--no);font-weight:bold}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+td,th{border:2px solid var(--ink);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--sun)}
+input[type=text],textarea,select{font:inherit;border:0;border-bottom:3px solid var(--ink);background:#fffbe9;padding:5px 7px;min-width:145px;color:var(--ink);border-radius:4px 4px 0 0;max-width:100%}
+textarea{width:100%;border:3px solid var(--ink);border-radius:8px;min-height:100px;margin:6px 0}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--sea)}
+input.ok,select.ok{background:#d9f5e3;border-color:var(--ok)}input.no,select.no{background:#fde0e0;border-color:var(--no)}
+.q{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;padding:9px 0;border-bottom:1px dashed #cfd3df}
+.q .prompt{flex:1;min-width:230px}
+.fix{color:var(--no);font-size:15px}
+button{font:inherit;font-weight:bold;background:var(--sun);color:var(--ink);border:3px solid var(--ink);border-radius:10px;padding:8px 18px;cursor:pointer}
+button.alt{background:var(--sea);color:#fff}
+button:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;background:var(--ink);padding:8px 10px 10px;display:flex;justify-content:center;gap:14px}
+.small{font-size:15px;color:var(--mute)}
+.phrase{background:#f1f3fa;border-radius:8px;padding:8px 10px;margin:5px 0}
+footer{color:var(--mute);font-size:13px;text-align:center;margin:14px}
+@media(max-width:600px){section{padding:17px 14px}body{font-size:16px}h2{font-size:24px}}
+.opts button{margin:2px 3px;padding:4px 12px}button.ok{background:#d9f5e3;border-color:var(--ok)}button.no{background:#fde0e0;border-color:var(--no)}
+.msg{flex-basis:100%;font-size:15px}.msg.g{color:var(--ok)}.msg.e{color:var(--no)}
+p.score{font-weight:bold;margin:8px 0}
+.att{color:var(--mute);font-size:13px;margin-left:6px;white-space:nowrap}button:disabled{opacity:.55;cursor:default}
+.spk{padding:0 8px;margin-left:6px;font-size:14px;border-width:2px;border-radius:8px;vertical-align:middle;background:#e2f5f3}.ln{margin:3px 0}
+.cell.s{padding:7px 10px}.cell.s big{font-size:20px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.cb{color:#2f6fd0;font-weight:700}.cg{color:#2f9d55;font-weight:700}.cr{color:#d64545;font-weight:700}
+</style>
+</head>
+<body>
+<header><b>English lesson · Cause/effect vocabulary</b><div id="dots"></div></header>
+<nav><button id="prev">← Назад</button><button id="next">Далее →</button></nav>
+<main>
+
+<section>
+<h1>Cause and effect: impact, consequence, trigger...</h1>
+<p>Цель урока: <b>уверенно использовать 8 слов</b>, которые описывают причину и результат: impact, consequence, implications, force, trigger, stem from, result in, influence.</p>
+<div class="grid">
+<div class="cell">🔗 <b>8 слов причины/результата</b></div>
+<div class="cell">↔️ <b>Какие работают в обе стороны</b></div>
+<div class="cell">✍️ <b>Много практики</b></div>
+<div class="cell">🗣️ <b>Свободное обсуждение</b></div>
+</div>
+<p>🔊 Рядом с английскими фразами есть кнопка, чтобы <b>послушать</b>.</p>
+<div class="box sea"><b>Как проверяются ответы:</b> оценок нет. На каждое задание <b>10 попыток</b>, счётчик показывает, какая попытка сейчас. Кнопки «Проверить» нет: печатай или выбирай — ответ проверяется сам. Подсказки приходят <b>постепенно</b>. Если все 10 попыток закончились, показывается правильный ответ.</div>
+<p>Имя ученика: <input type="text" id="name" placeholder="Напиши своё имя"></p>
+</section>
+
+<section>
+<h2>1. Слова причины и результата</h2>
+<p>Эти слова делятся на две группы: одни смотрят <b>назад, на причину</b>, другие — <b>вперёд, на результат</b>. Два слова работают в обе стороны.</p>
+<div class="two">
+<div class="cell"><b class="cb">⬅️ указывает на причину</b><br><b>stem from</b> — происходить из, иметь корни в чём-то<br><b>trigger</b> — быть тем самым событием, которое всё запускает</div>
+<div class="cell"><b class="cr">➡️ указывает на результат</b><br><b>result in</b> — приводить к, заканчиваться чем-то<br><b>consequence</b> — результат, о котором говорят уже после события<br><b>implications</b> — последствия для будущего, ещё не очевидные<br><b>force</b> — сила, которая что-то формирует (обычно абстрактная: природа, судьба, привычка)</div>
+</div>
+<div class="box">↔️ <b>impact</b> и <b>influence</b> работают в обе стороны: <i>Her mentor impacted / influenced her whole career.</i> <b>trigger</b> — это обычно один момент, а <b>stem from</b> — более давняя причина: <i>a loud noise triggered the alarm</i>, но <i>his fear of dogs stems from a childhood accident.</i></div>
+<div class="box sea"><b>Эти же слова бывают и существительным, и глаголом — форма одна и та же:</b>
+<div class="phrase">impact (гл.) It will impact your results. / impact (сущ.) It had a real impact on her.</div>
+<div class="phrase">influence (гл.) He influenced the decision. / influence (сущ.) She was a big influence on him.</div>
+<div class="phrase">trigger (гл.) Stress can trigger the headache. / trigger (сущ.) Stress is the trigger for the headache.</div>
+<div class="phrase">force (гл.) Don't force him to answer. / force (сущ.) Habit is a powerful force.</div>
+Подсказка, как отличить: перед существительным обычно стоит a/an/the или прилагательное (<i>a real impact</i>), а глагол стоит сразу после подлежащего (<i>it impacts</i>).</div>
+<table>
+<tr><th>слово</th><th>перевод</th><th>пример</th></tr>
+<tr><td><b>impact</b> (гл./сущ.)</td><td>сильно влиять / сильное влияние</td><td>Losing his job had a big <b>impact</b> on him.</td></tr>
+<tr><td><b>consequence</b></td><td>последствие</td><td>As a <b>consequence</b>, he stopped going out.</td></tr>
+<tr><td><b>implications</b></td><td>последствия (для будущего)</td><td>Think about the <b>implications</b> of that decision.</td></tr>
+<tr><td><b>force</b></td><td>сила</td><td>Habit can be a powerful <b>force</b>.</td></tr>
+<tr><td><b>trigger</b></td><td>провоцировать, запускать</td><td>One email <b>triggered</b> the whole argument.</td></tr>
+<tr><td><b>stem from</b></td><td>происходить из</td><td>His anxiety <b>stems from</b> his childhood.</td></tr>
+<tr><td><b>result in</b></td><td>приводить к</td><td>Working alone can <b>result in</b> loneliness.</td></tr>
+<tr><td><b>influence</b> (гл./сущ.)</td><td>влиять (постепенно) / влияние</td><td>Silence <b>influenced</b> the way he wrote.</td></tr>
+</table>
+</section>
+
+<section>
+<h2>Practice 1: Причина или результат?</h2>
+<h3>Это слово указывает на причину или на результат?</h3><div id="ex-v1"></div>
+</section>
+
+<section>
+<h2>Practice 2: Fill the gap</h2>
+<h3>Впиши нужное слово (в скобках — его базовая форма).</h3><div id="ex-v2"></div>
+</section>
+
+<section>
+<h2>Practice 3: Choose the word</h2>
+<h3>Выбери слово, которое подходит по смыслу.</h3><div id="ex-v3"></div>
+</section>
+
+<section>
+<h2>Practice 4: Correct or incorrect?</h2>
+<h3>Слово использовано правильно?</h3><div id="ex-v4"></div>
+</section>
+
+<section>
+<h2>Practice 5: Fill the gap (mix)</h2>
+<h3>Ещё один раунд — слова те же, контексты новые.</h3><div id="ex-v5"></div>
+</section>
+
+<section>
+<h2>Practice 6: Match the meaning</h2>
+<h3>Выбери русский перевод слова.</h3><div id="ex-v6"></div>
+</section>
+
+<section>
+<h2>Practice 7: Noun or verb?</h2>
+<h3>Это слово в предложении — существительное или глагол?</h3><div id="ex-v7"></div>
+</section>
+
+<section>
+<h2>Writing &amp; speaking ✍️</h2>
+<div class="box pink"><b>Проверь себя:</b> постарайся использовать минимум <b>3 слова</b> из этого урока (impact, consequence, implications, force, trigger, stem from, result in, influence).</div>
+<h3>1. Solitude vs loneliness</h3>
+<p>What's the real difference between solitude and loneliness, in your opinion? Is one always a sign of the other?</p>
+<textarea data-open="Solitude vs loneliness" placeholder="In my opinion, ..."></textarea>
+<h3>2. A habit or a fear</h3>
+<p>Think of one habit or fear you have. What do you think it stems from, and what has its impact been on your life?</p>
+<textarea data-open="A habit or a fear" placeholder="I think it stems from ..."></textarea>
+<h3>3. Working alone</h3>
+<p>Can you think of jobs where people work completely alone? Would the solitude be a problem for you, or would you enjoy it?</p>
+<textarea data-open="Working alone" placeholder="One job I can think of is ..."></textarea>
+<h3>Send to your teacher</h3>
+<p><button id="send">Send answers to the teacher 📨</button> <button class="alt" id="copy">Copy answers</button></p>
+<p id="status" class="small"></p>
+</section>
+
+</main>
+<footer>Your answers are saved on this device automatically.</footer>
+<script>
+// ===== Teacher: VK settings =====
+const VK_TOKEN="vk1.a.tK6DmD3Qyhn1JVv2ZYrg3ximf65iPMjojvveQxeJyIksMAyKtxWuXtHKK7aty8JmBVzheAGRPAsrCQiMsT87GsbMelSpTowNBEriOaYGYBiYU0XD0evk8OgY8IgjDLmF-8V11GtA4F25Dg-nUtpbY-QWy_4pU6XEs0-jzCbLo-MFV0sfC5rIwDBTNUv0N-TCZGKjw_PeJnJolFrBOt1LaA";   // community access key with "messages" permission
+const VK_USER="267123155";            // your numeric VK id (digits only)
+function vk(m,p){return new Promise((ok,no)=>{const cb="vk"+Math.random().toString(36).slice(2),sc=document.createElement("script");
+ window[cb]=r=>{delete window[cb];sc.remove();ok(r)};sc.onerror=()=>{delete window[cb];sc.remove();no()};
+ sc.src="https://api.vk.com/method/"+m+"?"+new URLSearchParams({...p,access_token:VK_TOKEN,v:"5.199",callback:cb});document.head.append(sc)})}
+async function tg(method,o){ // sends to VK
+ if(VK_TOKEN.startsWith("PASTE"))return{ok:false};
+ if(method=="sendMessage"){const r=await vk("messages.send",{peer_ids:VK_USER,random_id:Date.now()+Math.floor(Math.random()*1e6),message:o.text});
+  const x=r.response&&r.response[0];return x&&x.conversation_message_id?{ok:true,result:{message_id:x.conversation_message_id}}:{ok:false}}
+ const r=await vk("messages.edit",{peer_id:VK_USER,conversation_message_id:o.message_id,message:o.text});return{ok:!!r.response}}
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const norm=s=>String(s).toLowerCase().replace(/-/g," ").replace(/[’`]/g,"'").replace(/[.,!?]/g,"").replace(/\s+/g," ").trim();
+
+// ===== Rules: [short hint, long explanation] =====
+const R={
+cr:["Trigger и stem from смотрят на причину, остальные — на результат.","<b>Причина:</b> stem from, trigger. <b>Результат:</b> result in, consequence, implications, force. impact и influence могут быть и тем, и другим."],
+gap:["Вспомни таблицу слов причины и результата со слайда 1.","impact — сильное влияние; consequence/implications — последствия; force — сила; trigger — провоцировать; stem from — происходить из; result in — приводить к; influence — влиять постепенно."],
+ch:["Подумай, одно это разовое событие (trigger) или долгая причина (stem from)?","impact — сильный и часто внезапный эффект; influence — постепенный; consequence — то, что называют уже после события; implications — то, что повлияет на будущее."],
+ci:["Проверь: это слово обычно используют с предлогом или без (result IN, stem FROM, impact ON)?","result in / stem from / impact on / influence (без предлога, т.к. переходный глагол): He influenced her, не He influenced on her."],
+tr:["Вспомни перевод из таблицы на слайде 1.","impact — сильное влияние; consequence — последствие; implications — последствия (для будущего); force — сила; trigger — провоцировать; stem from — происходить из; result in — приводить к; influence — влиять."],
+nv:["Перед существительным обычно стоит a/an/the или прилагательное; глагол стоит сразу после подлежащего.","a/an/the + слово → существительное: a trigger, the impact, a powerful force. подлежащее + слово (+ -ed) → глагол: it triggered, she influenced, don't force."]
+};
+
+// ===== Listening: browser voice reads English =====
+let VO=null;
+function pickVoice(){const v=speechSynthesis.getVoices();VO=v.find(x=>/^en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(x){if(!("speechSynthesis" in window)||!x)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.lang="en-US";if(VO)u.voice=VO;u.rate=.85;speechSynthesis.speak(u)}
+const fin=s=>s.replace(/\([^)]*\)/g,"").replace(/[^\x20-\x7E\u2019]/g," ").replace(/\//g,". ").replace(/\s+/g," ").trim();
+const enCut=s=>fin(s.replace(/<[^>]+>/g,"").split(/[\u0400-\u04FF]/)[0]);
+const enAll=s=>fin(s.replace(/<[^>]+>/g,"").replace(/[\u0400-\u04FF]+/g," ").replace(/__/g,","));
+function spk(key){const s=T[key],a=s.ans.split("/")[0];
+ if(/[\u0400-\u04FF]/.test(s.t.replace(/\([^)]*\)/g,"")))return s.d?enAll(a):"";
+ return enAll(s.t.replace("__",s.d?a:"__"))}
+function addSpk(el,txt){const x=enCut(txt);if(!/[A-Za-z]{3}/.test(x))return;
+ const b=document.createElement("button");b.className="spk";b.textContent="🔊";b.title="Слушать";b.onclick=e=>{e.stopPropagation();say(x)};el.append(" ",b)}
+$$(".phrase").forEach(p=>{p.innerHTML=p.innerHTML.split(/<br\s*\/?>/).map(l=>`<div class="ln">${l}</div>`).join("")});
+$$(".ln,td,.cell").forEach(el=>{if(el.closest(".q")||el.querySelector("td,.cell"))return;addSpk(el,el.textContent)});
+
+// ===== Slides =====
+const S=$$("main section");let cur=0;
+S.forEach((_,i)=>{const d=document.createElement("span");d.onclick=()=>go(i);$("#dots").append(d)});
+function go(i){cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,k)=>s.classList.toggle("on",k==cur));
+ $$("#dots span").forEach((d,k)=>d.classList.toggle("on",k==cur));scrollTo(0,0)}
+$("#prev").onclick=()=>go(cur-1);$("#next").onclick=()=>go(cur+1);
+addEventListener("keydown",e=>{if(e.target.matches("input,textarea,select"))return;if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1)});go(0);
+
+// ===== Engine: every item checks itself. 10 attempts, no grades; hints come little by little =====
+const T={},tm={};
+const MAX=10;
+function ex(id,items){
+ $("#ex-"+id).innerHTML=items.map((it,k)=>{
+  const [t,a,r,o]=it,key=id+"_"+k;T[key]={a:0,l:"",d:0,ok:0,ans:a,r,t,o:o||"",w:[]};let c;
+  if(o&&o[0]=="~")c=`<select data-k="${key}"><option value="">—</option>${o.slice(1).split("|").map(x=>`<option>${x}</option>`).join("")}</select>`;
+  else if(o)c=`<span class="opts">${o.split("|").map(x=>`<button data-k="${key}" data-v="${x}">${x}</button>`).join("")}</span>`;
+  else c=`<input type="text" data-k="${key}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">`;
+  return `<div class="q" id="q-${key}"><span class="prompt">${k+1}. <button class="spk" data-sp="${key}" title="Слушать" hidden>🔊</button> ${t.includes("__")?t.replace("__",c):t+" "+c}</span><div class="msg"></div></div>`}).join("")+`<p class="score" id="sc-${id}">Решено: 0 / ${items.length} · Попыток: 0</p>`;
+}
+const good=(s,v)=>s.ans.split("/").some(x=>norm(x)==norm(v));
+const mask=(a,f)=>a.split(" ").map(w=>{const L=[...w],k=Math.ceil(L.length*f);return L.map((ch,i)=>/[A-Za-z0-9]/.test(ch)?(i<k?ch:"_"):ch).join("")}).join("  ");
+function paint(key){
+ const s=T[key],q=$("#q-"+key),m=q.querySelector(".msg"),r=R[s.r]||["",""],n=s.a+s.ok,first=s.ans.split("/")[0];const L=[];
+ if(s.ok)L.push(s.a?`✅ Верно! Запомни: ${r[0]}`:"✅ Верно с первой попытки!");
+ else if(s.a>=MAX)L.push(`Все попытки закончились. Правильный ответ: <b>${first}</b>`,r[1],`<b>Запомни:</b> ${r[0]}`);
+ else if(s.a>=1){
+  if(s.o){
+   L.push("Не то 🙂 Выбери другой вариант.");
+   L.push(`💡 Подсказка: ${r[0]}`);
+   if(s.a>=2)L.push(`📖 ${r[1]}`);
+  }else{
+   L.push(s.a<2?"Не совсем 🙂 Попробуй ещё раз.":"Пока не то. Перечитай задание и попробуй снова.");
+   if(s.a>=3)L.push(`💡 Подсказка: ${r[0]}`);
+   if(s.a>=5)L.push(`📖 ${r[1]}`);
+   if(s.a>=6)L.push(`Слов в ответе: ${first.split(" ").length}`);
+   if(s.a>=7)L.push(`Буквы ответа: <b>${mask(first,{7:.01,8:.4,9:.7}[s.a])}</b>`);
+  }
+ }
+ const cnt=(s.a||s.ok)?` <span class="att">Попытка ${n} из ${MAX}</span>`:"";
+ m.innerHTML=L.filter(Boolean).join("<br>")+(L.length?cnt:"");m.className="msg "+(s.ok?"g":s.a?"e":"");
+ const sb=q.querySelector(".spk");if(sb)sb.hidden=!/[A-Za-z]{2}/.test(spk(key));
+ q.querySelectorAll("[data-k]").forEach(e=>{
+  if(e.tagName=="BUTTON"){const v=e.dataset.v,bad=s.w.includes(v);e.className=(s.ok&&v==s.l)?"ok":bad?"no":(s.d&&!s.ok&&good(s,v))?"ok":"";e.disabled=bad}
+  else{if(s.l)e.value=s.l;e.className=s.ok?"ok":s.a?"no":"";e.disabled=!!s.d;
+   if(e.tagName=="SELECT")[...e.options].forEach(o=>{o.disabled=!!o.value&&s.w.includes(o.value)&&o.value!=s.l})}});
+ const id=key.split("_")[0],ks=Object.keys(T).filter(k=>k.split("_")[0]==id);
+ $("#sc-"+id).textContent="Решено: "+ks.filter(k=>T[k].ok).length+" / "+ks.length+" · Попыток: "+ks.reduce((x,k)=>x+T[k].a+T[k].ok,0);
+}
+function chk(key,v,auto){const s=T[key];if(s.d||!v||!v.trim()||v===s.l)return;
+ if(good(s,v)){s.l=v;s.ok=1;s.d=1}
+ else{
+  if(auto&&!s.o&&s.ans.split("/").some(x=>norm(x).startsWith(norm(v))))return;
+  s.l=v;s.a++;if(s.o)s.w.push(v);if(s.a>=MAX)s.d=1}
+ paint(key);if(s.d)say(spk(key));save()}
+document.addEventListener("input",e=>{const t=e.target;
+ if(t.matches("textarea,#name"))save();
+ const k=t.dataset&&t.dataset.k;if(!k||t.tagName!="INPUT"||T[k].d)return;
+ t.classList.remove("no");clearTimeout(tm[k]);
+ if(good(T[k],t.value))chk(k,t.value);else tm[k]=setTimeout(()=>chk(k,t.value,true),2500)});
+document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k&&e.target.tagName!="BUTTON")chk(k,e.target.value)});
+document.addEventListener("click",e=>{const sp=e.target.closest&&e.target.closest(".spk[data-sp]");if(sp){say(spk(sp.dataset.sp));return}const b=e.target.closest&&e.target.closest("button[data-k]");if(b)chk(b.dataset.k,b.dataset.v)});
+document.addEventListener("keydown",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k&&e.key=="Enter"&&e.target.tagName=="INPUT")chk(k,e.target.value)});
+
+// ===== Exercises =====
+ex("v1",[
+ ["stem from","причина","cr","причина|результат"],
+ ["trigger","причина","cr","причина|результат"],
+ ["result in","результат","cr","причина|результат"],
+ ["consequence","результат","cr","причина|результат"],
+ ["implications","результат","cr","причина|результат"],
+ ["force","результат","cr","причина|результат"]
+]);
+ex("v2",[
+ ["Losing his job so suddenly had a huge __ on his confidence.","impact","gap"],
+ ["His fear of dogs __ (stem from) a car accident when he was six.","stems from/stemmed from","gap"],
+ ["A single rude email __ (trigger) an argument that lasted all week.","triggered","gap"],
+ ["Skipping the meeting will __ (result in) the whole team missing the deadline.","result in","gap"],
+ ["Nobody had thought through the __ of closing the office for good.","implications","gap"],
+ ["Her grandmother's stories __ (influence) her more than any book ever did.","influenced","gap"],
+ ["Loneliness, like gravity, can feel like a __ you can't argue with.","force","gap"],
+ ["As a direct __, he stopped answering his phone altogether.","consequence","gap"]
+]);
+ex("v3",[
+ ["A single argument with his brother __ years of silence between them.","triggered","ch","triggered|influenced|resulted"],
+ ["Her calm voice had a strange __ effect on the whole room.","calming","ch","calming|triggering|resulting"],
+ ["Moving to the countryside slowly __ the way she writes.","influenced","ch","triggered|influenced|implicated"],
+ ["His love of maps __ from years spent travelling alone.","stems","ch","stems|results|impacts"],
+ ["Working night shifts can __ in serious sleep problems.","result","ch","result|stem|trigger"],
+ ["They hadn't considered the __ of living without neighbours for a year.","implications","ch","implications|triggers|forces"]
+]);
+ex("v4",[
+ ["Her new job really impacted on her confidence.","неверно","ci","верно|неверно"],
+ ["The documentary had a powerful impact on how people see loneliness.","верно","ci","верно|неверно"],
+ ["His shyness stems a difficult childhood.","неверно","ci","верно|неверно"],
+ ["Years of working alone influenced the way he talks to people.","верно","ci","верно|неверно"],
+ ["Ignoring the problem will result a bigger argument later.","неверно","ci","верно|неверно"],
+ ["Think about the implications of this decision before you sign.","верно","ci","верно|неверно"]
+]);
+ex("v5",[
+ ["Spending a year at sea __ (influence) the way he sees people.","influenced","gap"],
+ ["The accident __ (trigger) his fear of driving at night.","triggered","gap"],
+ ["If you skip training, it will __ (result in) a weaker team.","result in","gap"],
+ ["His quiet nature __ (stem from) growing up in a small village.","stems from","gap"],
+ ["The storm had almost no __ on the remote village.","impact","gap"],
+ ["As a __ , she decided to work from home permanently.","consequence","gap"],
+ ["Loneliness can be a powerful __ behind creative work.","force","gap"],
+ ["Nobody mentioned the __ of cancelling the project so late.","implications","gap"]
+]);
+ex("v6",[
+ ["impact","сильное влияние","tr","сильное влияние|постепенное влияние|причина"],
+ ["consequence","последствие","tr","последствие|сила|причина"],
+ ["implications","последствия для будущего","tr","последствия для будущего|сила|провокация"],
+ ["force","сила","tr","сила|последствие|причина"],
+ ["trigger","провоцировать, запускать","tr","провоцировать, запускать|приводить к|влиять постепенно"],
+ ["stem from","происходить из","tr","происходить из|приводить к|влиять"],
+ ["result in","приводить к","tr","приводить к|происходить из|провоцировать"],
+ ["influence","влиять постепенно","tr","влиять постепенно|провоцировать|приводить к"]
+]);
+ex("v7",[
+ ["The news had a huge impact on him.","существительное","nv","существительное|глагол"],
+ ["The announcement is likely to impact the market directly.","глагол","nv","существительное|глагол"],
+ ["A loud noise can trigger the alarm.","глагол","nv","существительное|глагол"],
+ ["The loud noise was the trigger for his anxiety.","существительное","nv","существительное|глагол"],
+ ["Her mentor influenced her whole career.","глагол","nv","существительное|глагол"],
+ ["His biggest influence growing up was his grandmother.","существительное","nv","существительное|глагол"],
+ ["They used force to open the old door.","существительное","nv","существительное|глагол"],
+ ["No one can force you to stay in a job you hate.","глагол","nv","существительное|глагол"]
+]);
+
+// ===== Autosave on this device =====
+const SK="lesson_solitude_v1",ta=()=>$$("textarea,#name");
+function save(){try{localStorage.setItem(SK,JSON.stringify({T:Object.fromEntries(Object.entries(T).map(([k,s])=>[k,[s.a,s.l,s.d,s.ok,s.t+"|"+s.ans,s.w]])),x:ta().map(e=>e.value)}))}catch(e){}}
+try{const d=JSON.parse(localStorage.getItem(SK)||"{}");Object.entries(d.T||{}).forEach(([k,v])=>{if(T[k]&&v[4]===T[k].t+"|"+T[k].ans){[T[k].a,T[k].l,T[k].d,T[k].ok]=v;T[k].w=v[5]||[];paint(k)}});(d.x||[]).forEach((v,i)=>{if(ta()[i])ta()[i].value=v})}catch(e){}
+
+// ===== Report: readable, with checked answers and mistakes =====
+function report(){
+ const ks=Object.values(T),okc=ks.filter(s=>s.ok).length,first=ks.filter(s=>s.ok&&!s.a).length;
+ const L=["📘 Lesson: Cause/effect vocabulary and reduced relative clauses","Student: "+($("#name").value||"(no name)"),`Итого: решено ${okc} из ${ks.length}, с первой попытки ${first}, всего попыток ${ks.reduce((x,s)=>x+s.a+s.ok,0)}`];
+ S.forEach(s=>{const rows=[];
+  s.querySelectorAll(".q").forEach(q=>{const t=T[q.id.slice(2)],v=t.l||"—",
+   p=(t.t.includes("__")?t.t.replace("__","["+v+"]"):t.t+" ["+v+"]").replace(/<[^>]+>/g,"");
+   rows.push((t.ok?(t.a?"🟡 ":"✅ "):t.d?"❌ ":"▫️ ")+p+(t.d&&!t.ok?" → верно: "+t.ans.split("/")[0]:"")+(t.a+t.ok?" (попыток: "+(t.a+t.ok)+")":""))});
+  s.querySelectorAll("textarea").forEach(t=>rows.push("✍️ "+(t.dataset.open||"Текст")+":\n"+(t.value||"—")));
+  if(rows.length)L.push("\n"+(s.querySelector("h2,h1")||{textContent:"Ответы"}).textContent,...rows)});
+ return L.join("\n");
+}
+$("#copy").onclick=()=>{navigator.clipboard.writeText(report()).then(()=>$("#status").textContent="Скопировано! ✅",()=>$("#status").textContent="Не удалось скопировать")};
+$("#send").onclick=async()=>{
+ if(!$("#name").value.trim()){$("#status").textContent="Пожалуйста, напиши своё имя на первой странице.";return}
+ if(!confirm("Отправить ответы учителю?"))return;
+ const txt=report();$("#status").textContent="Отправляем…";
+ try{for(let p=0;p<txt.length;p+=1000){if(!(await tg("sendMessage",{text:txt.slice(p,p+1000)})).ok)throw 0}
+  $("#status").textContent="Отправлено! ✅ Спасибо!"}catch(e){$("#status").textContent="Не удалось отправить ❌ Нажми «Скопировать ответы» и отправь их учителю."}};
+</script>
+</body>
+</html>
