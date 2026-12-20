@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English lesson: Passive voice in all tenses</title>
+<style>
+:root{--ink:#1f2a44;--sun:#ffc93c;--sea:#12998f;--bg:#f6f4ee;--card:#fff;--ok:#1f9d55;--no:#d64545;--mute:#6b7488}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header b{font-size:20px}
+#dots{display:flex;gap:6px;flex-wrap:wrap}
+#dots span{width:12px;height:12px;border-radius:50%;background:#56628a;cursor:pointer}
+#dots span.on{background:var(--sun)}
+main{max-width:900px;margin:18px auto;padding:0 14px 40px}
+section{display:none;background:var(--card);border-radius:14px;padding:22px 24px;border:3px solid var(--ink)}
+section.on{display:block}
+h1,h2{margin:.1em 0 .4em;line-height:1.2}
+h2{font-size:28px}
+h3{margin:1em 0 .3em;color:var(--sea)}
+p{margin:.65em 0}
+.hint,i{color:var(--mute);font-size:15px}
+.box{background:#fff6d6;border-left:8px solid var(--sun);padding:11px 14px;border-radius:8px;margin:12px 0}
+.box.sea{background:#e2f5f3;border-color:var(--sea)}
+.box.pink{background:#fff0f0;border-color:#d77b7b}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.cell{border:2px solid var(--ink);border-radius:10px;padding:10px 12px;background:#fff}
+.cell big{font-size:25px;display:block}
+.pos{color:var(--ok);font-weight:bold}.neg{color:var(--no);font-weight:bold}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+td,th{border:2px solid var(--ink);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--sun)}
+input[type=text],textarea,select{font:inherit;border:0;border-bottom:3px solid var(--ink);background:#fffbe9;padding:5px 7px;min-width:145px;color:var(--ink);border-radius:4px 4px 0 0;max-width:100%}
+textarea{width:100%;border:3px solid var(--ink);border-radius:8px;min-height:100px;margin:6px 0}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--sea)}
+input.ok,select.ok{background:#d9f5e3;border-color:var(--ok)}input.no,select.no{background:#fde0e0;border-color:var(--no)}
+.q{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 0;border-bottom:1px dashed #cfd3df}
+.q .prompt{flex:1;min-width:230px}
+.fix{color:var(--no);font-size:15px}
+button{font:inherit;font-weight:bold;background:var(--sun);color:var(--ink);border:3px solid var(--ink);border-radius:10px;padding:8px 18px;cursor:pointer}
+button.alt{background:var(--sea);color:#fff}
+button:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.score{font-weight:bold;margin-left:10px}
+nav{position:sticky;top:0;z-index:5;background:var(--ink);padding:8px 10px 10px;display:flex;justify-content:center;gap:14px}
+.tag{display:inline-block;background:#e2f5f3;border-radius:8px;padding:3px 8px;margin:2px;font-weight:bold}
+.small{font-size:15px;color:var(--mute)}
+.phrase{background:#f1f3fa;border-radius:8px;padding:8px 10px;margin:5px 0}
+footer{color:var(--mute);font-size:13px;text-align:center;margin:14px}
+@media(max-width:600px){section{padding:17px 14px}body{font-size:16px}h2{font-size:24px}}
+.gold{background:#fff0f0;border:3px solid #d77b7b;border-left-width:10px;border-radius:8px;padding:10px 14px;margin:12px 0}
+.opts button{margin:2px 3px;padding:4px 12px}button.ok{background:#d9f5e3;border-color:var(--ok)}button.no{background:#fde0e0;border-color:var(--no)}
+.q{align-items:flex-start}.msg{flex-basis:100%;font-size:15px}.msg.g{color:var(--ok)}.msg.e{color:var(--no)}
+p.score{font-weight:bold;margin:8px 0}.rec{border:3px dashed var(--sea);border-radius:10px;padding:12px;margin:10px 0}
+.att{color:var(--mute);font-size:13px;margin-left:6px;white-space:nowrap}button:disabled{opacity:.55;cursor:default}
+.spk{padding:0 8px;margin-left:6px;font-size:14px;border-width:2px;border-radius:8px;vertical-align:middle;background:#e2f5f3}.ln{margin:3px 0}
+.bI{color:#7b3fc4;font-weight:bold}.bS{color:#c96a10;font-weight:bold}.bA{color:#12998f;font-weight:bold}
+.dot{display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid var(--ink);vertical-align:-2px;margin-right:6px}
+.cell.s{padding:7px 10px}.cell.s big{font-size:20px}
+.map .cell{border-left-width:10px}.map .m1{border-left-color:#7b3fc4}.map .m2{border-left-color:#c96a10}.map .m3{border-left-color:#12998f}
+svg{max-width:100%;height:auto}
+.tl{text-align:center;margin:8px 0}.tl svg{width:100%;max-width:520px}.tl small{display:block;color:#6b7280}.fm{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0}.fm span{padding:9px 14px;border-radius:12px;color:#fff;font-weight:700}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}.ok{color:#2f9d55;font-weight:700}.no{color:#d64545;font-weight:700}.cb{color:#2f6fd0;font-weight:700}.cg{color:#2f9d55;font-weight:700}.cr{color:#d64545;font-weight:700}.swap{display:grid;gap:8px;text-align:center;font-size:1.1em}.swap div{padding:12px;border-radius:12px;background:#eef3fb}.arr{font-size:1.6em;text-align:center}.be{color:#d64545;font-weight:700}
+</style>
+</head>
+<body>
+<header><b>English lesson · Passive voice in all tenses</b><div id="dots"></div></header>
+<nav><button id="prev">← Назад</button><button id="next">Далее →</button></nav>
+<main>
+
+<section>
+<h1>Passive voice in all tenses</h1>
+<p>Цель урока: <b>свободно строить пассив в любом времени</b>, понимать, <b>когда он нужен</b>, и не попадаться на типичные ловушки (глаголы без пассива, by + agent, вопросы).</p>
+<div class="grid">
+<div class="cell">🔁 <b>Active → Passive</b></div>
+<div class="cell">🕒 <b>7 времён</b></div>
+<div class="cell">🕵️ <b>Практика-детектив</b></div>
+<div class="cell">⚠️ <b>Ловушки</b></div>
+</div>
+<p>🔊 Рядом с каждым английским предложением есть кнопка, чтобы <b>послушать</b>.</p>
+<div class="box sea"><b>How checking works:</b> there are no marks. You have <b>10 attempts</b> for each task, and the counter shows which attempt you are on. There is no «Check» button: type or choose, and the answer is checked automatically. Hints come <b>step by step</b>. If all 10 attempts are used, the correct answer is shown.</div>
+<p>Student name: <input type="text" id="name" placeholder="Write your name"></p>
+</section>
+
+<section>
+<h2>1. Идея: кто делает и что происходит</h2>
+<div class="swap">
+<div><b>Active:</b> <span class="cb">Anna</span> <b>wrote</b> <span class="cg">the report</span>.<br><small>Важно, кто делает.</small></div>
+<div class="arr">⬇️</div>
+<div><b>Passive:</b> <span class="cg">The report</span> <b class="be">was written</b> <span class="cb">by Anna</span>.<br><small>Важно, что произошло с объектом.</small></div>
+</div>
+<h3>Когда нужен пассив</h3>
+<table>
+<tr><td>Исполнитель <b>неизвестен</b></td><td>My bike <b>was stolen</b> last night.</td></tr>
+<tr><td>Исполнитель <b>очевиден или не важен</b></td><td>The road <b>is being repaired</b>.</td></tr>
+<tr><td><b>Новости, наука, официальный стиль</b></td><td>The water <b>is heated</b> to 100°C. Passengers <b>are requested</b> to wait.</td></tr>
+<tr><td>Исполнитель <b>важен</b> — добавляем <b>by</b></td><td>Hamlet <b>was written by</b> Shakespeare.</td></tr>
+</table>
+</section>
+
+<section>
+<h2>2. Три шага</h2>
+<div class="fm"><span style="background:#2f6fd0">1. object → subject</span><span style="background:#d64545">2. be в том же времени</span><span style="background:#2f9d55">3. V3</span><span style="background:#6b7280">(+ by agent)</span></div>
+<table>
+<tr><td>Active</td><td>They <b>are building</b> a bridge.</td></tr>
+<tr><td>Шаг 1</td><td><b>A bridge</b> …</td></tr>
+<tr><td>Шаг 2</td><td>A bridge <b class="be">is being</b> …</td><td><small>Present Continuous: am / is / are + <b>being</b></small></td></tr>
+<tr><td>Шаг 3</td><td>A bridge is being <b>built</b>.</td></tr>
+</table>
+<div class="gold"></div>
+</section>
+
+<section>
+<h2>3. Passive во всех временах</h2>
+<table>
+<tr><th>Структура</th><th>Active</th><th>Passive</th></tr>
+<tr><td>Present Simple</td><td>They make cars here.</td><td>Cars <b class="be">are made</b> here.</td></tr>
+<tr><td>Present Continuous</td><td>They are building a bridge.</td><td>A bridge <b class="be">is being built</b>.</td></tr>
+<tr><td>Present Perfect</td><td>They have closed the road.</td><td>The road <b class="be">has been closed</b>.</td></tr>
+<tr><td>Past Simple</td><td>Someone stole my phone.</td><td>My phone <b class="be">was stolen</b>.</td></tr>
+<tr><td>Past Continuous</td><td>They were painting the wall.</td><td>The wall <b class="be">was being painted</b>.</td></tr>
+<tr><td>Past Perfect</td><td>They had sent the letter.</td><td>The letter <b class="be">had been sent</b>.</td></tr>
+<tr><td>Future Simple</td><td>They will announce the winner.</td><td>The winner <b class="be">will be announced</b>.</td></tr>
+</table>
+</section>
+
+<section>
+<h2>4. Время по смыслу</h2>
+<div class="two"><div><b>was built</b><div class="tl" id="t1"></div></div><div><b>has been built</b><div class="tl" id="t2"></div></div></div>
+<div class="tl" id="t3"></div>
+<table>
+<tr><td>Past Simple</td><td>конкретное время: <i>was built in 1990</i></td></tr>
+<tr><td>Present Perfect</td><td>результат сейчас, since / for / already / yet: <i>has been built</i></td></tr>
+<tr><td>Past Perfect</td><td>раньше другого прошлого: <i>had been built before…</i></td></tr>
+<tr><td>Present Continuous</td><td>процесс сейчас: <i>is being built</i> (now, at the moment)</td></tr>
+<tr><td>Future</td><td>tomorrow, next year, by Friday: <i>will be built</i></td></tr>
+</table>
+</section>
+
+<section>
+<h2>5. Отрицание и вопросы</h2>
+<table>
+<tr><td>(−)</td><td>The suspect <b>hasn't been caught</b>. · The rules <b>weren't followed</b>. · It <b>won't be finished</b>.</td></tr>
+<tr><td>(?)</td><td><b>Was</b> the film shot in Italy? · <b>Has</b> the problem <b>been solved</b>? · <b>Is</b> the house <b>being painted</b>?</td></tr>
+<tr><td>Wh-</td><td><b>When was</b> the telephone invented? · <b>How are</b> cars made? · <b>Who was</b> this book written <b>by</b>?</td></tr>
+</table>
+<div class="box sea">В вопросе <b>первый вспомогательный</b> идёт перед подлежащим, остальные остаются после него: <b>Has</b> the problem <b>been solved</b>? Предлог остаётся в конце: <b>Who</b> was it written <b>by</b>?</div>
+</section>
+
+<section>
+<h2>6. Ловушки</h2>
+<div class="box pink"><b>1. Непереходные глаголы</b> (нет объекта) <b>не имеют пассива</b>: happen, arrive, die, seem, fall, exist, appear.<br><span class="no">The accident was happened.</span> <span class="ok">The accident happened.</span></div>
+<div class="box"><b>2. by нужен не всегда.</b> Нужен, если исполнитель — новая важная информация. Не нужен, если это someone, people, they.</div>
+</section>
+
+<section>
+<h2>Practice 1: Recognise and build</h2>
+<h3>Choose the tense of the passive sentence.</h3><div id="ex-a1"></div>
+<h3>Write the passive form of the verb in brackets.</h3><div id="ex-a2"></div>
+</section>
+
+<section>
+<h2>Practice 2: Case file</h2>
+<div class="box">A painting has disappeared from a city museum. Read the clues and choose the tense yourself: every sentence has a time clue.</div>
+<h3>Write the passive form of the verb in brackets.</h3><div id="ex-b1"></div>
+</section>
+
+<section>
+<h2>Practice 3: Choose and decide</h2>
+<div class="gold"></div>
+<h3>Which version sounds better in this situation?</h3><div id="ex-c1"></div>
+<h3>Is <b>by + agent</b> needed or not needed?</h3><div id="ex-c2"></div>
+<h3>Is the sentence correct or incorrect?</h3><div id="ex-c3"></div>
+</section>
+
+<section>
+<h2>Practice 4: Transform</h2>
+<h3>Complete the passive sentence so that it means the same.</h3><div id="ex-d1"></div>
+<h3>Put the words in the correct order to make a passive question.</h3><div id="ex-d2"></div>
+</section>
+
+<section>
+<h2>Practice 5: Fix the mistakes</h2>
+<h3>Write the sentence again without the mistake.</h3><div id="ex-f1"></div>
+</section>
+
+<section>
+<h2>Writing ✍️</h2>
+<div class="box pink"><b>Check yourself:</b> every passive has a <b>be</b> in the right tense plus <b>V3</b>; <b>by</b> is used only when the doer is important; intransitive verbs stay active.</div>
+<h3>1. How is it made? (5 sentences)</h3>
+<p>Describe how something is made or done (bread, coffee, a car, a film, a passport). Use the passive in <b>at least 3 different tenses</b>: for example, Present Simple for the process, Present Perfect for a recent change, Past Simple for history.</p>
+<textarea data-open="How it is made" placeholder="First, the flour is ..."></textarea>
+<h3>2. A short news report (4 sentences)</h3>
+<p>Report an event (a robbery, a storm, an opening of a new place). Use <b>was / were + V3</b>, <b>has / have been + V3</b>, <b>is being + V3</b> and <b>will be + V3</b> once each.</p>
+<textarea data-open="News report" placeholder="Yesterday a painting was ..."></textarea>
+<h3>Send to your teacher</h3>
+<p><button id="send">Send answers to the teacher 📨</button> <button class="alt" id="copy">Copy answers</button></p>
+<p id="status" class="small"></p>
+</section>
+
+</main>
+<footer>Your answers are saved on this device automatically.</footer>
+<script>
+// ===== Teacher: VK settings =====
+const VK_TOKEN="vk1.a.tK6DmD3Qyhn1JVv2ZYrg3ximf65iPMjojvveQxeJyIksMAyKtxWuXtHKK7aty8JmBVzheAGRPAsrCQiMsT87GsbMelSpTowNBEriOaYGYBiYU0XD0evk8OgY8IgjDLmF-8V11GtA4F25Dg-nUtpbY-QWy_4pU6XEs0-jzCbLo-MFV0sfC5rIwDBTNUv0N-TCZGKjw_PeJnJolFrBOt1LaA";   // community access key with "messages" permission
+const VK_USER="267123155";            // your numeric VK id (digits only)
+function vk(m,p){return new Promise((ok,no)=>{const cb="vk"+Math.random().toString(36).slice(2),sc=document.createElement("script");
+ window[cb]=r=>{delete window[cb];sc.remove();ok(r)};sc.onerror=()=>{delete window[cb];sc.remove();no()};
+ sc.src="https://api.vk.com/method/"+m+"?"+new URLSearchParams({...p,access_token:VK_TOKEN,v:"5.199",callback:cb});document.head.append(sc)})}
+async function tg(method,o){ // sends to VK
+ if(VK_TOKEN.startsWith("PASTE"))return{ok:false};
+ if(method=="sendMessage"){const r=await vk("messages.send",{peer_ids:VK_USER,random_id:Date.now()+Math.floor(Math.random()*1e6),message:o.text});
+  const x=r.response&&r.response[0];return x&&x.conversation_message_id?{ok:true,result:{message_id:x.conversation_message_id}}:{ok:false}}
+ const r=await vk("messages.edit",{peer_id:VK_USER,conversation_message_id:o.message_id,message:o.text});return{ok:!!r.response}}
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const norm=s=>String(s).toLowerCase().replace(/-/g," ").replace(/[’`]/g,"'").replace(/[.,!?]/g,"").replace(/\s+/g," ").trim();
+
+function tl(o){const nx=o.now==null?304:o.now;let s=`<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#8a94a6"/></marker></defs><line x1="8" y1="70" x2="328" y2="70" stroke="#8a94a6" stroke-width="3" marker-end="url(#ar)"/>`;
+ (o.bars||[]).forEach(b=>{s+=`<rect x="${b.x1}" y="58" width="${b.x2-b.x1}" height="24" rx="12" fill="${b.c}" opacity=".35"/><text x="${(b.x1+b.x2)/2}" y="100" text-anchor="middle" font-size="11" fill="${b.c}" font-weight="700">${b.t}</text>`});
+ (o.dots||[]).forEach(d=>{s+=`<circle cx="${d.x}" cy="70" r="10" fill="${d.h?"#fff":d.c}" stroke="${d.c}" stroke-width="3"/><text x="${d.x}" y="${d.y||42}" text-anchor="middle" font-size="11" fill="${d.c}" font-weight="700">${d.t}</text>`});
+ s+=`<line x1="${nx}" y1="52" x2="${nx}" y2="88" stroke="#1f2a44" stroke-width="2" stroke-dasharray="3 3"/><text x="${nx}" y="108" text-anchor="middle" font-size="11" fill="#6b7280">NOW</text>`;
+ return `<svg viewBox="0 0 340 118">${s}</svg>`+(o.cap?`<small>${o.cap}</small>`:"")}
+const GY="#6b7280",GN="#2f9d55",BU="#2f6fd0",RE="#d64545",PU="#9b4dca";
+const put=(id,o)=>{const e=$("#"+id);if(e)e.innerHTML=tl(o)};
+put("t1",{now:300,dots:[{x:90,t:"was built (1990)",c:RE}],cap:"точка в прошлом"});
+put("t2",{now:300,bars:[{x1:90,x2:296,t:"has been built",c:BU}],dots:[{x:90,t:"built",c:BU}],cap:"связь с настоящим"});
+put("t3",{now:130,dots:[{x:100,t:"is being built",c:BU},{x:250,t:"will be built",c:GN}],cap:"сейчас → будущее"});
+
+// ===== Rules: [short hint, long explanation] =====
+const R={
+id:["смотри на форму be: is / are, was / were, has been, is being, will be.","<b>is built</b> Present Simple · <b>is being built</b> Present Continuous · <b>has been built</b> Present Perfect · <b>was built</b> Past Simple · <b>was being built</b> Past Continuous · <b>had been built</b> Past Perfect · <b>will be built</b> Future."],
+fo:["сначала реши время по подсказке, потом поставь be в этом времени + V3.","Формула: <b>be (в нужном времени) + V3</b>. Present Continuous: is being built. Present Perfect: has been built. Future: will be built."],
+tn:["найди слово-подсказку: yesterday, since, right now, by the time, soon.","<b>yesterday</b> → Past Simple; <b>since then</b> → Present Perfect; <b>right now</b> → Present Continuous; <b>while ...</b> → Past Continuous; <b>by the time ...</b> → Past Perfect; <b>soon</b> → Future."],
+ch:["пассив нужен, когда исполнитель неизвестен, очевиден или не важен; active — когда важен.","<b>Исполнитель неизвестен</b> → passive. <b>Важен или длинное описание</b> → active. <b>Наука и официальный стиль</b> → passive."],
+by:["by нужен, если исполнитель новая важная информация.","<b>by Leonardo, by Bell, by Lennon</b> — важные имена. <b>by someone, by people, by them</b> — не нужны."],
+ic:["у глагола нет объекта — нет пассива.","<b>happen, arrive, die, seem, fall, exist, appear</b> не имеют пассива. Пассив есть у глаголов с объектом: steal, build, catch, deliver."],
+md:["после модального: be + V3; для прошлого: have been + V3.","<b>must be followed</b>, <b>can't be used</b>, <b>should have been told</b>."],
+qs:["первый вспомогательный идёт перед подлежащим.","<b>When was</b> the tower built? <b>Has</b> the problem <b>been solved</b>? <b>Who</b> was it written <b>by</b>?"],
+sp:["to be + V3 после want, need; being + V3 после hate, afraid of; have + object + V3.","<b>want to be invited</b>, <b>hates being laughed at</b>, <b>had my hair cut</b>, <b>is said to be</b>, <b>needs to be repaired</b>."],
+er:["проверь be и форму V3.","<b>The letters are sent</b> (мн. число → are), <b>was built</b> (V3 от build — built), <b>has been repaired</b> (не has being), <b>will be locked</b>, <b>were washed</b>."]
+};
+const GOLD="<b>🔑 ЗОЛОТОЕ ПРАВИЛО:</b><br>Passive = <b>be в том же времени, что был в active, + V3</b>.<br><span class='pos'>ВЕРНО:</span> <b>The bridge is being built.</b> · <b>The bridge was built.</b> · <b>The bridge will be built.</b><br><span class='neg'>НЕВЕРНО:</span> <b>The bridge is building.</b> · <b>The bridge was build.</b> · <b>The bridge will built.</b>";
+$$(".gold").forEach(g=>g.innerHTML=GOLD);
+
+// ===== Listening: browser voice reads English =====
+let VO=null;
+function pickVoice(){const v=speechSynthesis.getVoices();VO=v.find(x=>/^en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(x){if(!("speechSynthesis" in window)||!x)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.lang="en-US";if(VO)u.voice=VO;u.rate=.85;speechSynthesis.speak(u)}
+const fin=s=>s.replace(/\([^)]*\)/g,"").replace(/[^\x20-\x7E\u2019]/g," ").replace(/\//g,". ").replace(/\s+/g," ").trim();
+const enCut=s=>fin(s.replace(/<[^>]+>/g,"").split(/[\u0400-\u04FF]/)[0]);
+const enAll=s=>fin(s.replace(/<[^>]+>/g,"").replace(/[\u0400-\u04FF]+/g," ").replace(/__/g,","));
+function spk(key){const s=T[key],a=s.ans.split("/")[0];
+ if(/^(Исправь|Сделай|Скажи)/.test(s.t))return s.d?enAll(a):"";
+ if(/[\u0400-\u04FF]/.test(s.t.replace(/\([^)]*\)/g,"")))return s.d?enAll(a):"";
+ return enAll(s.t.replace("__",s.d?a:"__"))}
+function addSpk(el,txt){const x=enCut(txt);if(!/[A-Za-z]{3}/.test(x)||/НЕВЕРНО/.test(el.textContent))return;
+ const b=document.createElement("button");b.className="spk";b.textContent="🔊";b.title="Слушать";b.onclick=e=>{e.stopPropagation();say(x)};el.append(" ",b)}
+
+// ===== Engine: every item checks itself. 10 attempts, no grades; hints come little by little =====
+// item: [text with __, accepted answers split by /, rule, options (a|b|c = buttons, ~a|b|c = dropdown)]
+const T={},tm={};
+const MAX=10;
+function ex(id,items){
+ $("#ex-"+id).innerHTML=items.map((it,k)=>{
+  const [t,a,r,o]=it,key=id+"_"+k;T[key]={a:0,l:"",d:0,ok:0,ans:a,r,t,o:o||"",w:[]};let c;
+  if(o&&o[0]=="~")c=`<select data-k="${key}"><option value="">—</option>${o.slice(1).split("|").map(x=>`<option>${x}</option>`).join("")}</select>`;
+  else if(o)c=`<span class="opts">${o.split("|").map(x=>`<button data-k="${key}" data-v="${x}">${x}</button>`).join("")}</span>`;
+  else c=`<input type="text" data-k="${key}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">`;
+  return `<div class="q" id="q-${key}"><span class="prompt">${k+1}. <button class="spk" data-sp="${key}" title="Слушать" hidden>🔊</button> ${t.includes("__")?t.replace("__",c):t+" "+c}</span><div class="msg"></div></div>`}).join("")+`<p class="score" id="sc-${id}">Решено: 0 / ${items.length} · Попыток: 0</p>`;
+}
+const good=(s,v)=>s.ans.split("/").some(x=>norm(x)==norm(v));
+const mask=(a,f)=>a.split(" ").map(w=>{const L=[...w],k=Math.ceil(L.length*f);return L.map((ch,i)=>/[A-Za-z0-9]/.test(ch)?(i<k?ch:"_"):ch).join("")}).join("  ");
+function paint(key){
+ const s=T[key],q=$("#q-"+key),m=q.querySelector(".msg"),r=R[s.r]||["",""],n=s.a+s.ok,first=s.ans.split("/")[0],c=s.ok?"ok":s.a?"no":"";const L=[];
+ if(s.ok)L.push(s.a?`✅ Верно! Запомни: ${r[0]}`:"✅ Верно с первой попытки!");
+ else if(s.a>=MAX)L.push(`Все попытки закончились. Правильный ответ: <b>${first}</b>`,r[1],`<b>Запомни:</b> ${r[0]}`);
+ else if(s.a>=1){
+  if(s.o){ // choice items: wrong options get crossed out
+   L.push("Не то 🙂 Выбери другой вариант.");
+   L.push(`💡 Подсказка: ${r[0]}`);
+   if(s.a>=2)L.push(`📖 ${r[1]}`);
+  }else{
+   L.push(s.a<2?"Не совсем 🙂 Попробуй ещё раз.":"Пока не то. Перечитай задание и попробуй снова.");
+   if(s.a>=3)L.push(`💡 Подсказка: ${r[0]}`);
+   if(s.a>=5)L.push(`📖 ${r[1]}`);
+   if(s.a>=6)L.push(`Слов в ответе: ${first.split(" ").length}`);
+   if(s.a>=7)L.push(`Буквы ответа: <b>${mask(first,{7:.01,8:.4,9:.7}[s.a])}</b>`);
+  }
+ }
+ const cnt=(s.a||s.ok)?` <span class="att">Попытка ${n} из ${MAX}</span>`:"";
+ m.innerHTML=L.filter(Boolean).join("<br>")+(L.length?cnt:"");m.className="msg "+(s.ok?"g":s.a?"e":"");
+ const sb=q.querySelector(".spk");if(sb)sb.hidden=!/[A-Za-z]{2}/.test(spk(key));
+ q.querySelectorAll("[data-k]").forEach(e=>{
+  if(e.tagName=="BUTTON"){const v=e.dataset.v,bad=s.w.includes(v);e.className=(s.ok&&v==s.l)?"ok":bad?"no":(s.d&&!s.ok&&good(s,v))?"ok":"";e.disabled=bad}
+  else{if(s.l)e.value=s.l;e.className=c;e.disabled=!!s.d;
+   if(e.tagName=="SELECT")[...e.options].forEach(o=>{o.disabled=!!o.value&&s.w.includes(o.value)&&o.value!=s.l})}});
+ const id=key.split("_")[0],ks=Object.keys(T).filter(k=>k.split("_")[0]==id);
+ $("#sc-"+id).textContent="Решено: "+ks.filter(k=>T[k].ok).length+" / "+ks.length+" · Попыток: "+ks.reduce((x,k)=>x+T[k].a+T[k].ok,0);
+}
+function chk(key,v,auto){const s=T[key];if(s.d||!v||!v.trim()||v===s.l)return;
+ if(good(s,v)){s.l=v;s.ok=1;s.d=1}
+ else{
+  if(auto&&!s.o&&s.ans.split("/").some(x=>norm(x).startsWith(norm(v))))return; // still typing: don't count it
+  s.l=v;s.a++;if(s.o)s.w.push(v);if(s.a>=MAX)s.d=1}
+ paint(key);if(s.d)say(spk(key));save()}
+document.addEventListener("input",e=>{const t=e.target;
+ if(t.matches("textarea,#name"))save();
+ const k=t.dataset&&t.dataset.k;if(!k||t.tagName!="INPUT"||T[k].d)return;
+ t.classList.remove("no");clearTimeout(tm[k]);
+ if(good(T[k],t.value))chk(k,t.value);else tm[k]=setTimeout(()=>chk(k,t.value,true),2500)});
+document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k&&e.target.tagName!="BUTTON")chk(k,e.target.value)});
+document.addEventListener("click",e=>{const sp=e.target.closest&&e.target.closest(".spk[data-sp]");if(sp){say(spk(sp.dataset.sp));return}const b=e.target.closest&&e.target.closest("button[data-k]");if(b)chk(b.dataset.k,b.dataset.v)});
+document.addEventListener("keydown",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k&&e.key=="Enter"&&e.target.tagName=="INPUT")chk(k,e.target.value)});
+
+// ===== Exercises =====
+const TN="present simple|present continuous|present perfect|past simple|past continuous|past perfect|future simple";
+ex("a1",[["The bridge is being repaired.","present continuous","id",TN],["The letter had been sent before he arrived.","past perfect","id",TN],["Dinner will be served at eight.","future simple","id",TN],["My phone was stolen yesterday.","past simple","id",TN],["The windows are cleaned every Friday.","present simple","id",TN],["The film has been watched by millions.","present perfect","id",TN],["The suspect was being questioned when the lawyer arrived.","past continuous","id",TN]]);
+ex("a2",[["English __ (speak) in many countries.","is spoken","fo"],["The road __ (close) at the moment.","is being closed","fo"],["Two new schools __ (build) since 2020.","have been built","fo"],["The Mona Lisa __ (paint) in the 16th century.","was painted","fo"],["When I called, the dishes __ (wash).","were being washed","fo"],["By the time we arrived, the cake __ (eat).","had been eaten","fo"],["The results __ (announce) tomorrow.","will be announced","fo"]]);
+ex("b1",[["Yesterday morning the painting __ (discover) missing.","was discovered","tn"],["At 2 a.m. the alarm __ (switch off) by someone.","was switched off","tn"],["While the guards __ (distract), the thief walked in.","were being distracted","tn"],["Since then, three people __ (question).","have been questioned","tn"],["Right now, the cameras __ (check) by the police.","are being checked","tn"],["The thief __ (not catch) yet.","hasn't been caught/has not been caught","tn"],["The painting __ (take) before the guards came back.","had been taken","tn"],["The museum says the painting __ (find) soon.","will be found","tn"]]);
+ex("c1",[["The thief is unknown. →","My laptop was stolen.","ch","~Someone stole my laptop.|My laptop was stolen."],["The doer is unknown. →","The car has been damaged.","ch","~Somebody has damaged the car.|The car has been damaged."],["The doer is the important information. →","Hamlet was written by Shakespeare.","ch","~Hamlet was written by Shakespeare.|Hamlet was written."],["A formal notice at a station. →","Passengers are requested to stand behind the line.","ch","~Passengers are requested to stand behind the line.|We request passengers to stand behind the line."],["A story, and the doer has a long description. →","A man who lived next door painted the wall.","ch","~The wall was painted by a man who lived next door.|A man who lived next door painted the wall."],["A science text about a process. →","The water is heated to 100°C.","ch","~Scientists heat the water to 100°C.|The water is heated to 100°C."],["Everyday chat about last night. →","We ate the pizza.","ch","~The pizza was eaten by us.|We ate the pizza."]]);
+const BY="needed|not needed";
+ex("c2",[["The Mona Lisa was painted by Leonardo da Vinci.","needed","by",BY],["My bike was stolen by someone.","not needed","by",BY],["The telephone was invented by Alexander Graham Bell.","needed","by",BY],["The meeting was cancelled by them.","not needed","by",BY],["The songs were written by Lennon and McCartney.","needed","by",BY],["English is spoken by people in many countries.","not needed","by",BY]]);
+const CI="correct|incorrect";
+ex("c3",[["The accident was happened yesterday.","incorrect","ic",CI],["The thief was caught.","correct","ic",CI],["I was arrived late.","incorrect","ic",CI],["A new bridge is being built.","correct","ic",CI],["He was died in 1990.","incorrect","ic",CI],["The package has been delivered.","correct","ic",CI],["The problem is seemed serious.","incorrect","ic",CI]]);
+ex("d1",[["Someone has stolen my bike. → My bike __ .","has been stolen","fo"],["Somebody broke the window. → The window __ .","was broken","fo"],["They will announce the winner tomorrow. → The winner __ tomorrow.","will be announced","fo"],["Someone is repairing my car. → My car __ .","is being repaired","fo"],["They were cleaning the room. → The room __ .","was being cleaned","fo"],["They had cancelled the flight. → The flight __ .","had been cancelled","fo"],["Who wrote this book? → Who __ by?","was this book written","qs"],["When did they build the tower? → When __ ?","was the tower built","qs"]]);
+ex("d2",[["was / when / the telephone / invented → __ ?","when was the telephone invented","qs"],["are / how / cars / made → __ ?","how are cars made","qs"],["has / been / the problem / solved → __ ?","has the problem been solved","qs"],["where / was / the film / shot → __ ?","where was the film shot","qs"],["is / being / the house / painted → __ ?","is the house being painted","qs"]]);
+ex("f1",[["The letters is sent every day.","The letters are sent every day.","er"],["The house was build in 1950.","The house was built in 1950.","er"],["The bridge has being repaired.","The bridge has been repaired.","er"],["The doors will locked at ten.","The doors will be locked at ten.","er"],["The dishes were wash by Tom.","The dishes were washed by Tom.","er"]]);
+
+// ===== Autosave on this device =====
+const SK="lesson_passive_v1",ta=()=>$$("textarea,#name");
+function save(){try{localStorage.setItem(SK,JSON.stringify({T:Object.fromEntries(Object.entries(T).map(([k,s])=>[k,[s.a,s.l,s.d,s.ok,s.t+"|"+s.ans,s.w]])),x:ta().map(e=>e.value)}))}catch(e){}}
+try{const d=JSON.parse(localStorage.getItem(SK)||"{}");Object.entries(d.T||{}).forEach(([k,v])=>{if(T[k]&&v[4]===T[k].t+"|"+T[k].ans){[T[k].a,T[k].l,T[k].d,T[k].ok]=v;T[k].w=v[5]||[];paint(k)}});(d.x||[]).forEach((v,i)=>{if(ta()[i])ta()[i].value=v})}catch(e){}
+
+// ===== Speaker buttons on all static English =====
+$$(".phrase").forEach(p=>{p.innerHTML=p.innerHTML.split(/<br\s*\/?>/).map(l=>`<div class="ln">${l}</div>`).join("")});
+$$(".ln,td,.cell").forEach(el=>{if(el.closest(".q")||el.querySelector("td,.cell"))return;addSpk(el,el.textContent)});
+
+// ===== Slides =====
+const S=$$("main section");let cur=0;
+S.forEach((_,i)=>{const d=document.createElement("span");d.onclick=()=>go(i);$("#dots").append(d)});
+function go(i){cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,k)=>s.classList.toggle("on",k==cur));
+ $$("#dots span").forEach((d,k)=>d.classList.toggle("on",k==cur));scrollTo(0,0)}
+$("#prev").onclick=()=>go(cur-1);$("#next").onclick=()=>go(cur+1);
+addEventListener("keydown",e=>{if(e.target.matches("input,textarea,select"))return;if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1)});go(0);
+
+// ===== Report: readable, with checked answers and mistakes =====
+function report(){
+ const ks=Object.values(T),okc=ks.filter(s=>s.ok).length,first=ks.filter(s=>s.ok&&!s.a).length;
+ const L=["📘 Lesson: Passive voice in all tenses","Student: "+($("#name").value||"(no name)"),`Итого: решено ${okc} из ${ks.length}, с первой попытки ${first}, всего попыток ${ks.reduce((x,s)=>x+s.a+s.ok,0)}`];
+ S.forEach(s=>{const rows=[];
+  s.querySelectorAll(".q").forEach(q=>{const t=T[q.id.slice(2)],v=t.l||"—",
+   p=(t.t.includes("__")?t.t.replace("__","["+v+"]"):t.t+" ["+v+"]").replace(/<[^>]+>/g,"");
+   rows.push((t.ok?(t.a?"🟡 ":"✅ "):t.d?"❌ ":"▫️ ")+p+(t.d&&!t.ok?" → верно: "+t.ans.split("/")[0]:"")+(t.a+t.ok?" (попыток: "+(t.a+t.ok)+")":""))});
+  s.querySelectorAll("textarea").forEach(t=>rows.push("✍️ "+(t.dataset.open||"Текст")+":\n"+(t.value||"—")));
+  if(rows.length)L.push("\n"+(s.querySelector("h2,h1")||{textContent:"Ответы"}).textContent,...rows)});
+ return L.join("\n");
+}
+$("#copy").onclick=()=>{navigator.clipboard.writeText(report()).then(()=>$("#status").textContent="Скопировано! ✅",()=>$("#status").textContent="Не удалось скопировать")};
+$("#send").onclick=async()=>{
+ if(!$("#name").value.trim()){$("#status").textContent="Пожалуйста, напиши своё имя на первой странице.";return}
+ if(!confirm("Отправить ответы учителю?"))return;
+ const txt=report();$("#status").textContent="Отправляем…";
+ try{for(let p=0;p<txt.length;p+=1000){if(!(await tg("sendMessage",{text:txt.slice(p,p+1000)})).ok)throw 0}
+  $("#status").textContent="Отправлено! ✅ Спасибо!"}catch(e){$("#status").textContent="Не удалось отправить ❌ Нажми «Скопировать ответы» и отправь их учителю."}};
+</script>
+</body>
+</html>
