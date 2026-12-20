@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Progress Check: Modules 1–6</title>
+<style>
+:root{--ink:#1f2a44;--sun:#ffc93c;--sea:#12998f;--bg:#f6f4ee;--card:#fff;--ok:#1f9d55;--no:#d64545;--mute:#6b7488}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header b{font-size:20px}
+#dots{display:flex;gap:6px;flex-wrap:wrap}
+#dots span{width:12px;height:12px;border-radius:50%;background:#56628a;cursor:pointer}
+#dots span.on{background:var(--sun)}
+main{max-width:900px;margin:18px auto;padding:0 14px 40px}
+section{display:none;background:var(--card);border-radius:14px;padding:22px 24px;border:3px solid var(--ink)}
+section.on{display:block}
+h1,h2{margin:.1em 0 .4em;line-height:1.2}
+h2{font-size:28px}
+h3{margin:1em 0 .3em;color:var(--sea)}
+p{margin:.65em 0}
+.hint,i{color:var(--mute);font-size:15px}
+.box{background:#fff6d6;border-left:8px solid var(--sun);padding:11px 14px;border-radius:8px;margin:12px 0}
+.box.sea{background:#e2f5f3;border-color:var(--sea)}
+.box.pink{background:#fff0f0;border-color:#d77b7b}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.cell{border:2px solid var(--ink);border-radius:10px;padding:10px 12px;background:#fff}
+.cell big{font-size:25px;display:block}
+.pos{color:var(--ok);font-weight:bold}.neg{color:var(--no);font-weight:bold}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+td,th{border:2px solid var(--ink);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--sun)}
+input[type=text],textarea,select{font:inherit;border:0;border-bottom:3px solid var(--ink);background:#fffbe9;padding:5px 7px;min-width:145px;color:var(--ink);border-radius:4px 4px 0 0;max-width:100%}
+textarea{width:100%;border:3px solid var(--ink);border-radius:8px;min-height:100px;margin:6px 0}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--sea)}
+input.ok,select.ok{background:#d9f5e3;border-color:var(--ok)}input.no,select.no{background:#fde0e0;border-color:var(--no)}
+.q{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 0;border-bottom:1px dashed #cfd3df}
+.q .prompt{flex:1;min-width:230px}
+.fix{color:var(--no);font-size:15px}
+button{font:inherit;font-weight:bold;background:var(--sun);color:var(--ink);border:3px solid var(--ink);border-radius:10px;padding:8px 18px;cursor:pointer}
+button.alt{background:var(--sea);color:#fff}
+button.listen{background:#fff;border-color:var(--sea);color:var(--sea)}
+button:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.score{font-weight:bold;margin-left:10px}
+nav{position:sticky;top:0;z-index:5;background:var(--ink);padding:8px 10px 10px;display:flex;justify-content:center;gap:14px}
+.tag{display:inline-block;background:#e2f5f3;border-radius:8px;padding:3px 8px;margin:2px;font-weight:bold}
+.small{font-size:15px;color:var(--mute)}
+.phrase{background:#f1f3fa;border-radius:8px;padding:8px 10px;margin:5px 0}
+.transcript{display:none;background:#f1f3fa;border-radius:8px;padding:10px 12px;margin:8px 0;font-style:italic}
+.transcript.show{display:block}
+footer{color:var(--mute);font-size:13px;text-align:center;margin:14px}
+@media(max-width:600px){section{padding:17px 14px}body{font-size:16px}h2{font-size:24px}}
+</style>
+</head>
+<body>
+<header><b>📝 Progress Check · Modules 1–6</b><div id="dots"></div></header>
+<nav><button id="prev">← Назад</button><button id="next">Далее →</button></nav>
+<main>
+
+<section>
+<h1>📝 Progress Check: Modules 1–6</h1>
+<p>Привет! Это небольшая проверочная работа. Ты уже прошёл модули 1–6, и сейчас мы повторим самое важное: <b>Present Simple</b> и <b>Present Continuous</b>, а также слова из разных модулей.</p>
+<div class="box sea">В работе: 2 задания на аудирование, грамматика, слова, задание «собери предложение» и письмо другу. Если что-то забыл — не страшно, попробуй вспомнить!</div>
+<p>Имя ученика: <input type="text" id="name" placeholder="Напиши своё имя" data-label="Имя"></p>
+</section>
+
+<section>
+<h2>1. 🎧 Listening: Jake's Day</h2>
+<p>Нажми «Слушать» и послушай текст про Джейка. Можно слушать несколько раз. Потом ответь на вопросы.</p>
+<p><button class="listen" data-speak="L1" onclick="speak(txtL1)">🔊 Слушать</button> <button class="listen" onclick="speechSynthesis.cancel()">⏹ Стоп</button> <button id="show1" onclick="toggleT('tr1','show1')">Показать текст</button></p>
+<div class="transcript" id="tr1"></div>
+<div id="ex-ln1"></div>
+</section>
+
+<section>
+<h2>2. 🎧 Listening: A Phone Call from the Party</h2>
+<p>Девочка звонит маме с вечеринки. Послушай и ответь на вопросы.</p>
+<p><button class="listen" onclick="speak(txtL2)">🔊 Слушать</button> <button class="listen" onclick="speechSynthesis.cancel()">⏹ Стоп</button> <button id="show2" onclick="toggleT('tr2','show2')">Показать текст</button></p>
+<div class="transcript" id="tr2"></div>
+<div id="ex-ln2"></div>
+</section>
+
+<section>
+<h2>3. Grammar: Present Simple vs Present Continuous</h2>
+<div class="box"><b>Present Simple</b> — обычные, регулярные действия (every day, usually, on Saturdays).<br><b>Present Continuous</b> (am/is/are + V-ing) — действие <b>прямо сейчас</b> (now, right now, look!) или временная ситуация.</div>
+<div id="ex-gram"></div>
+</section>
+
+<section>
+<h2>4. Vocabulary</h2>
+<p>Слова из разных модулей: семья, дом, магазины, транспорт, режим дня, ТВ, праздники, кружки.</p>
+<div id="ex-vocab"></div>
+</section>
+
+<section>
+<h2>5. Собери предложение</h2>
+<p>Слова перепутаны. Напиши правильное предложение целиком.</p>
+<div id="ex-order"></div>
+</section>
+
+<section>
+<h2>6. ✍️ Write a letter to a friend</h2>
+<p>Напиши короткое письмо другу (5–7 предложений). Расскажи:</p>
+<div class="box sea">1) что ты обычно делаешь в школьный день (Present Simple)<br>2) что ты (или твоя семья) делаете прямо сейчас / чем сейчас занимаетесь (Present Continuous)</div>
+<div class="box">Слова-помощники: <b>usually, every day, after school</b> — для Present Simple; <b>now, right now, at the moment</b> — для Present Continuous.</div>
+<p class="small">Пример начала: <i>Dear Alex, How are you? I usually get up at... Right now I am...</i></p>
+<textarea data-open="Letter to a friend" placeholder="Dear ..., How are you? I usually... Right now I am..."></textarea>
+</section>
+
+<section>
+<h2>🎉 Well done!</h2>
+<p>Нажми кнопку, чтобы отправить ответы учителю.</p>
+<div class="box sea">Если какое-то задание осталось пустым — ничего страшного. Можно отправить то, что уже получилось.</div>
+<h3>Как ты оцениваешь свою работу?</h3>
+<select data-open="Самооценка">
+<option value="">Выбери ответ</option>
+<option>Всё получилось!</option>
+<option>Было немного сложно, но я справился(лась).</option>
+<option>Мне нужно ещё потренироваться.</option>
+</select>
+<button class="alt" id="send">Отправить ответы учителю</button>
+<button id="copy">Скопировать ответы</button>
+<p id="status"></p>
+</section>
+
+</main>
+<footer>Good luck! 🍀</footer>
+<script>
+// ===== Teacher: VK settings =====
+const VK_TOKEN="vk1.a.tK6DmD3Qyhn1JVv2ZYrg3ximf65iPMjojvveQxeJyIksMAyKtxWuXtHKK7aty8JmBVzheAGRPAsrCQiMsT87GsbMelSpTowNBEriOaYGYBiYU0XD0evk8OgY8IgjDLmF-8V11GtA4F25Dg-nUtpbY-QWy_4pU6XEs0-jzCbLo-MFV0sfC5rIwDBTNUv0N-TCZGKjw_PeJnJolFrBOt1LaA";   // community access key with "messages" permission
+const VK_USER="267123155";            // your numeric VK id (digits only)
+function vk(m,p){return new Promise((ok,no)=>{const cb="vk"+Math.random().toString(36).slice(2),sc=document.createElement("script");
+ window[cb]=r=>{delete window[cb];sc.remove();ok(r)};sc.onerror=()=>{delete window[cb];sc.remove();no()};
+ sc.src="https://api.vk.com/method/"+m+"?"+new URLSearchParams({...p,access_token:VK_TOKEN,v:"5.199",callback:cb});document.head.append(sc)})}
+async function tg(method,o){ // sends to VK
+ if(VK_TOKEN.startsWith("PASTE"))return{ok:false};
+ if(method=="sendMessage"){const r=await vk("messages.send",{peer_ids:VK_USER,random_id:Date.now()+Math.floor(Math.random()*1e6),message:o.text});
+  const x=r.response&&r.response[0];return x&&x.conversation_message_id?{ok:true,result:{message_id:x.conversation_message_id}}:{ok:false}}
+ const r=await vk("messages.edit",{peer_id:VK_USER,conversation_message_id:o.message_id,message:o.text});return{ok:!!r.response}}
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const norm=s=>String(s).toLowerCase().replace(/-/g," ").replace(/[’`]/g,"'").replace(/[.,!?]/g,"").replace(/\s+/g," ").trim();
+
+// ===== Exercises: text with __ blank|accepted answer(s), OR a full prompt with no __ (full-sentence answer) =====
+function ex(id,items){
+ $("#ex-"+id).innerHTML=items.map((it,k)=>{
+  const p=it.lastIndexOf("|"),t=it.slice(0,p),a=it.slice(p+1);
+  if(t.includes("__")){
+   return `<div class="q"><span class="prompt">${k+1}. ${t.replace("__",`<input type="text" data-a="${a}" autocomplete="off" autocapitalize="off" spellcheck="false">`)}</span></div>`;
+  }
+  return `<div class="q" style="flex-direction:column;align-items:stretch"><span class="prompt">${k+1}. ${t}</span><input type="text" data-a="${a}" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%;margin-top:6px"></div>`;
+ }).join("")+`<p><button data-chk="${id}">Проверить ✔</button><span class="score" id="sc-${id}"></span></p>`;
+}
+document.addEventListener("click",e=>{
+ const id=e.target.dataset&&e.target.dataset.chk;if(!id)return;
+ let ok=0;const ins=$$("#ex-"+id+" input");
+ ins.forEach(i=>{i.parentElement.querySelector(".fix")?.remove();const good=i.dataset.a.split("/").some(x=>norm(x)==norm(i.value));
+  i.className=good?"ok":"no";if(good)ok++;else{const s=document.createElement("span");s.className="fix";s.textContent=" Попробуй ещё раз";i.after(s)}});
+ $("#sc-"+id).textContent=ok+" / "+ins.length+(ok==ins.length?" 🌟 Отлично!":"");
+});
+
+// ===== Listening texts =====
+const txtL1="Hi, I'm Jake. I get up at seven o'clock every day. I have breakfast with my family in the kitchen. After breakfast, I go to school by bus. School starts at half past eight. In the afternoon, I do my homework and then I watch TV. On Saturdays, I don't go to school. I play football with my friends in the park. I never do homework on Saturday!";
+const txtL2="Hi Mum, it's me! I'm calling from Emma's birthday party. Right now, everyone is having a great time. Emma is opening her presents in the living room. Her brother is taking photos of the cake. Two girls are dancing to music in the garden, and some boys are playing video games upstairs. I'm eating pizza right now, it's delicious! Can you pick me up at eight o'clock, please?";
+$("#tr1").textContent=txtL1;
+$("#tr2").textContent=txtL2;
+function toggleT(trId,btnId){const t=$("#"+trId);t.classList.toggle("show");$("#"+btnId).textContent=t.classList.contains("show")?"Скрыть текст":"Показать текст"}
+
+// ===== Text-to-speech (British voice if available) =====
+let voices=[];
+function loadVoices(){voices=speechSynthesis.getVoices()}
+loadVoices();
+if(typeof speechSynthesis!=="undefined")speechSynthesis.onvoiceschanged=loadVoices;
+function pickVoice(){return voices.find(v=>/en-GB|en_GB/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang))||null}
+function speak(text){
+ if(!("speechSynthesis" in window)){alert("Этот браузер не умеет озвучивать текст. Нажми «Показать текст».");return}
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(text);const v=pickVoice();if(v)u.voice=v;u.lang="en-GB";u.rate=0.9;
+ speechSynthesis.speak(u);
+}
+
+ex("ln1",[
+ "What time does Jake get up? (six / seven)|seven",
+ "Jake has breakfast in the __. (kitchen / garden)|kitchen",
+ "Jake goes to school by __. (bus / bike)|bus",
+ "School starts at __. (half past seven / half past eight)|half past eight",
+ "What does Jake do on Saturdays? He plays __ with his friends.|football"
+]);
+ex("ln2",[
+ "The girl is calling from __. (a party / school)|a party/the party",
+ "Emma is opening her __.|presents",
+ "Her brother is taking __ of the cake.|photos/pictures",
+ "The two girls are __ in the garden.|dancing",
+ "The girl wants her mum to pick her up at __ o'clock.|eight"
+]);
+ex("gram",[
+ "Look! The children __ (play) in the garden now.|are playing",
+ "Jake usually __ (get) up at seven.|gets",
+ "My dad __ (not/like) tea.|doesn't like/does not like",
+ "__ you __ (do) your homework right now? (one word for the gap)|are",
+ "We __ (go) to the cinema every weekend.|go",
+ "Sshh! I __ (watch) my favourite programme at the moment.|am watching/'m watching"
+]);
+ex("vocab",[
+ "Mother's sister is your __.|aunt",
+ "A room where you cook food is the __.|kitchen",
+ "A shop where you buy bread is a __.|bakery",
+ "Bus, train and underground are all kinds of __.|transport",
+ "Getting up, having breakfast, going to school — this is your daily __.|routine",
+ "A TV programme with questions and prizes is a __ show.|quiz",
+ "To put on a costume for a party is to wear fancy __.|dress",
+ "A club where you paint pictures is the __ Club.|art"
+]);
+ex("order",[
+ "school / every day / at eight / starts|School starts at eight every day.",
+ "now / his homework / Tom / is doing|Tom is doing his homework now.",
+ "the shops / on Saturdays / go to / my parents|My parents go to the shops on Saturdays.",
+ "I / a party / organising / am / for my friend|I am organising a party for my friend.",
+ "by bike / to school / never / goes / she|She never goes to school by bike."
+]);
+
+// ===== Slides =====
+const S=$$("main section");let cur=0;
+S.forEach((_,i)=>{const d=document.createElement("span");d.onclick=()=>go(i);$("#dots").append(d)});
+function go(i){cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,k)=>s.classList.toggle("on",k==cur));
+ $$("#dots span").forEach((d,k)=>d.classList.toggle("on",k==cur));scrollTo(0,0)}
+$("#prev").onclick=()=>go(cur-1);$("#next").onclick=()=>go(cur+1);
+addEventListener("keydown",e=>{if(e.target.matches("input,textarea,select"))return;if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1)});go(0);
+
+// ===== Collect every answer, including typed text and selected options =====
+function report(){
+ const L=["📝 Progress Check: Modules 1–6","Student: "+($("#name").value||"(no name)")];
+ $$("main section").forEach(s=>{
+  const h=s.querySelector("h2")||s.querySelector("h1");const rows=[];
+  s.querySelectorAll(".q").forEach(q=>{
+   const i=q.querySelector("input");
+   if(i)rows.push((i.className=="ok"?"✅ ":i.className=="no"?"❌ ":"▫️ ")+q.textContent.replace(/\s+/g," ").replace("Попробуй ещё раз","").trim()+" → "+(i.value||"—"));
+  });
+  s.querySelectorAll("textarea").forEach(t=>rows.push("✍️ "+(t.dataset.open||"Текст")+": "+(t.value||"—")));
+  s.querySelectorAll("select").forEach(t=>{if(t.dataset.open)rows.push("🔘 "+t.dataset.open+": "+(t.value||"—"))});
+  if(rows.length)L.push("\n"+(h?h.textContent:"Ответы"),...rows);
+ });
+ return L.join("\n");
+}
+
+// ===== Live mirror: one VK message is edited while the student types or selects =====
+let liveId=null,liveT=null,liveBusy=false,liveLast="";
+const liveText=()=>"🔴 LIVE\n"+report().split("\n").filter(l=>!(l.endsWith("→ —")||/: —$/.test(l))).join("\n");
+async function live(){
+ if(liveBusy){liveT=setTimeout(live,1500);return}
+ const text=liveText().slice(-1000);if(text===liveLast)return;liveBusy=true;
+ try{if(!liveId){const r=await tg("sendMessage",{text});if(r.ok)liveId=r.result.message_id}
+  else await tg("editMessageText",{message_id:liveId,text});
+  liveLast=text}catch(e){}
+ liveBusy=false
+}
+document.addEventListener("input",e=>{if(!e.target.matches("input[type=text],textarea")||VK_TOKEN.startsWith("PASTE"))return;clearTimeout(liveT);liveT=setTimeout(live,1500)});
+document.addEventListener("change",e=>{if(!e.target.matches("select")||VK_TOKEN.startsWith("PASTE"))return;clearTimeout(liveT);liveT=setTimeout(live,300)});
+$("#copy").onclick=()=>{navigator.clipboard.writeText(report()).then(()=>$("#status").textContent="Скопировано! ✅",()=>$("#status").textContent="Не удалось скопировать")};
+$("#send").onclick=async()=>{
+ if(!$("#name").value.trim()){$("#status").textContent="Пожалуйста, напиши своё имя на первой странице.";return}
+ if(!confirm("Отправить ответы учителю?"))return;
+ const txt=report();$("#status").textContent="Отправляем…";
+ try{for(let p=0;p<txt.length;p+=1000){
+   if(!(await tg("sendMessage",{text:txt.slice(p,p+1000)})).ok)throw 0}
+  $("#status").textContent="Отправлено! ✅ Спасибо!"}catch(e){$("#status").textContent="Не удалось отправить ❌ Нажми «Скопировать ответы» и отправь их учителю."}};
+</script>
+</body>
+</html>
