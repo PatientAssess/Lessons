@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7-Day English Homework</title>
+<style>
+:root{--ink:#1f2a44;--sun:#ffc93c;--sea:#12998f;--bg:#f6f4ee;--card:#fff;--ok:#1f9d55;--no:#d64545;--mute:#6b7488}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header b{font-size:20px}
+#dots{display:flex;gap:6px;flex-wrap:wrap}
+#dots span{width:12px;height:12px;border-radius:50%;background:#56628a;cursor:pointer}
+#dots span.on{background:var(--sun)}
+main{max-width:900px;margin:18px auto;padding:0 14px 40px}
+section{display:none;background:var(--card);border-radius:14px;padding:22px 24px;border:3px solid var(--ink)}
+section.on{display:block}
+h1,h2{margin:.1em 0 .4em;line-height:1.2}
+h2{font-size:28px}
+h3{margin:1em 0 .3em;color:var(--sea)}
+h4{margin:1em 0 .2em;color:var(--ink)}
+p{margin:.65em 0}
+.hint,i{color:var(--mute);font-size:15px}
+.box{background:#fff6d6;border-left:8px solid var(--sun);padding:11px 14px;border-radius:8px;margin:12px 0}
+.box.sea{background:#e2f5f3;border-color:var(--sea)}
+.box.pink{background:#fff0f0;border-color:#d77b7b}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.cell{border:2px solid var(--ink);border-radius:10px;padding:10px 12px;background:#fff}
+.cell big{font-size:25px;display:block}
+.pos{color:var(--ok);font-weight:bold}.neg{color:var(--no);font-weight:bold}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+td,th{border:2px solid var(--ink);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--sun)}
+input[type=text],textarea,select{font:inherit;border:0;border-bottom:3px solid var(--ink);background:#fffbe9;padding:5px 7px;min-width:145px;color:var(--ink);border-radius:4px 4px 0 0;max-width:100%}
+textarea{width:100%;border:3px solid var(--ink);border-radius:8px;min-height:100px;margin:6px 0}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--sea)}
+input.ok,select.ok{background:#d9f5e3;border-color:var(--ok)}input.no,select.no{background:#fde0e0;border-color:var(--no)}
+.q{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 0;border-bottom:1px dashed #cfd3df}
+.q .prompt{flex:1;min-width:230px}
+.fix{color:var(--no);font-size:15px}
+button{font:inherit;font-weight:bold;background:var(--sun);color:var(--ink);border:3px solid var(--ink);border-radius:10px;padding:8px 18px;cursor:pointer;margin:3px 4px 3px 0}
+button.alt{background:var(--sea);color:#fff}
+button.listen{background:#fff;border-color:var(--sea);color:var(--sea)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.score{font-weight:bold;margin-left:10px}
+nav{position:sticky;top:0;z-index:5;background:var(--ink);padding:8px 10px 10px;display:flex;justify-content:center;gap:14px}
+.tag{display:inline-block;background:#e2f5f3;border-radius:8px;padding:3px 8px;margin:2px;font-weight:bold}
+.small{font-size:15px;color:var(--mute)}
+.phrase{background:#f1f3fa;border-radius:8px;padding:8px 10px;margin:5px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.transcript{display:none;background:#f1f3fa;border-radius:8px;padding:10px 12px;margin:8px 0;font-style:italic}
+.transcript.show{display:block}
+.reading-text{display:block;background:#f1f3fa;border:2px solid #d9deeb;border-radius:10px;padding:15px 17px;margin:10px 0;font-size:20px;line-height:1.75;white-space:normal}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:12px 0 18px}
+.vocab-card{border:2px solid #d9deeb;border-radius:12px;padding:10px;text-align:center;background:#fff}
+.vocab-picture{font-size:42px;line-height:1.35;min-height:58px}
+.vocab-word{font-size:20px;font-weight:bold}
+.vocab-translation{color:var(--mute);min-height:26px}
+.daytag{display:inline-block;background:var(--sun);color:var(--ink);border-radius:20px;padding:4px 14px;font-weight:bold;margin-bottom:8px}
+footer{color:var(--mute);font-size:13px;text-align:center;margin:14px}
+@media(max-width:600px){section{padding:17px 14px}body{font-size:16px}h2{font-size:24px}}
+</style>
+</head>
+<body>
+<header><b>📅 7-Day English Homework</b><div id="dots"></div></header>
+<nav><button id="prev">← Назад</button><button id="next">Далее →</button></nav>
+<main>
+
+<section>
+<h1>📅 Week of English</h1>
+<p>Привет! На этой неделе у тебя 7 маленьких заданий — по одному на каждый день. В каждом дне 4 части: <b>аудирование или чтение, грамматика, слова и письмо</b>. Не бойся ошибаться — можно пробовать сколько угодно раз!</p>
+<div class="box sea">Дни недели: <b>Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday</b>. В понедельник, среду, пятницу и воскресенье — аудирование (слушаем). Во вторник, четверг и субботу — чтение (читаем и записываем свой голос).</div>
+<p>Имя ученика: <input type="text" id="name" placeholder="Напиши своё имя"></p>
+</section>
+
+<!-- DAY SECTIONS: filled in by JavaScript from the DAYS array below -->
+<section id="day0"></section>
+<section id="day1"></section>
+<section id="day2"></section>
+<section id="day3"></section>
+<section id="day4"></section>
+<section id="day5"></section>
+<section id="day6"></section>
+
+<section>
+<h2>🎉 Well done!</h2>
+<p>Ты прошёл(ла) всю неделю! Нажми кнопку, чтобы отправить все ответы учителю.</p>
+<div class="box sea">Если что-то осталось пустым — ничего страшного.</div>
+<h3>Как тебе эта неделя?</h3>
+<select data-open="Самооценка за неделю">
+<option value="">Выбери ответ</option>
+<option>Было интересно и не очень сложно!</option>
+<option>Было нормально, но что-то было сложно.</option>
+<option>Было трудно, мне нужна помощь.</option>
+</select>
+<button class="alt" id="send">Отправить ответы учителю</button>
+<button id="copy">Скопировать ответы</button>
+<p id="status"></p>
+</section>
+
+</main>
+<footer>Have a great week! 🍀</footer>
+<script>
+// ===== Teacher: VK settings (same as other lesson pages) =====
+const VK_TOKEN="vk1.a.tK6DmD3Qyhn1JVv2ZYrg3ximf65iPMjojvveQxeJyIksMAyKtxWuXtHKK7aty8JmBVzheAGRPAsrCQiMsT87GsbMelSpTowNBEriOaYGYBiYU0XD0evk8OgY8IgjDLmF-8V11GtA4F25Dg-nUtpbY-QWy_4pU6XEs0-jzCbLo-MFV0sfC5rIwDBTNUv0N-TCZGKjw_PeJnJolFrBOt1LaA";   // community access key with "messages" permission
+const VK_USER="267123155";            // your numeric VK id (digits only)
+function vk(m,p){return new Promise((ok,no)=>{const cb="vk"+Math.random().toString(36).slice(2),sc=document.createElement("script");
+ window[cb]=r=>{delete window[cb];sc.remove();ok(r)};sc.onerror=()=>{delete window[cb];sc.remove();no()};
+ sc.src="https://api.vk.com/method/"+m+"?"+new URLSearchParams({...p,access_token:VK_TOKEN,v:"5.199",callback:cb});document.head.append(sc)})}
+async function tg(method,o){ // sends to VK
+ if(VK_TOKEN.startsWith("PASTE"))return{ok:false};
+ if(method=="sendMessage"){const r=await vk("messages.send",{peer_ids:VK_USER,random_id:Date.now()+Math.floor(Math.random()*1e6),message:o.text});
+  const x=r.response&&r.response[0];return x&&x.conversation_message_id?{ok:true,result:{message_id:x.conversation_message_id}}:{ok:false}}
+ const r=await vk("messages.edit",{peer_id:VK_USER,conversation_message_id:o.message_id,message:o.text});return{ok:!!r.response}}
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+// ===== Smart answer checking: accept full forms and contractions equally =====
+function expand(s){
+ s=" "+s.toLowerCase()+" ";
+ const map=[[/\bi'm\b/g,"i am"],[/\byou're\b/g,"you are"],[/\bwe're\b/g,"we are"],[/\bthey're\b/g,"they are"],
+  [/\bhe's\b/g,"he is"],[/\bshe's\b/g,"she is"],[/\bit's\b/g,"it is"],[/\bthat's\b/g,"that is"],
+  [/\bisn't\b/g,"is not"],[/\baren't\b/g,"are not"],[/\bwasn't\b/g,"was not"],[/\bweren't\b/g,"were not"],
+  [/\bdon't\b/g,"do not"],[/\bdoesn't\b/g,"does not"],[/\bdidn't\b/g,"did not"],
+  [/\bcan't\b/g,"cannot"],[/\bcan not\b/g,"cannot"]];
+ map.forEach(([re,rep])=>s=s.replace(re,rep));
+ return s.trim();
+}
+const norm=s=>expand(String(s).toLowerCase().replace(/-/g," ").replace(/[’`]/g,"'").replace(/[.,!?]/g,"").replace(/\s+/g," ").trim());
+
+// ===== Exercise renderer: unlimited attempts, "__" = inline gap, no "__" = full-sentence answer =====
+function ex(id,items){
+ $("#ex-"+id).innerHTML=items.map((it,k)=>{
+  const p=it.lastIndexOf("|"),t=it.slice(0,p),a=it.slice(p+1);
+  if(t.includes("__")){
+   return `<div class="q"><span class="prompt">${k+1}. ${t.replace("__",`<input type="text" data-a="${a}" autocomplete="off" autocapitalize="off" spellcheck="false">`)}</span></div>`;
+  }
+  return `<div class="q" style="flex-direction:column;align-items:stretch"><span class="prompt">${k+1}. ${t}</span><input type="text" data-a="${a}" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%;margin-top:6px"></div>`;
+ }).join("")+`<p><button data-chk="${id}">Проверить ✔</button><span class="score" id="sc-${id}"></span></p>`;
+}
+document.addEventListener("click",e=>{
+ const id=e.target.dataset&&e.target.dataset.chk;if(!id)return;
+ let ok=0;const ins=$$("#ex-"+id+" input");
+ ins.forEach(i=>{i.parentElement.querySelector(".fix")?.remove();const good=i.dataset.a.split("/").some(x=>norm(x)==norm(i.value));
+  i.className=good?"ok":"no";if(good)ok++;else{const s=document.createElement("span");s.className="fix";s.textContent=" Почти! Попробуй ещё раз, можно сколько угодно раз 🙂";i.after(s)}});
+ $("#sc-"+id).textContent=ok+" / "+ins.length+(ok==ins.length?" 🌟 Отлично!":"");
+ saveCheckState(id);
+});
+
+// ===== Text-to-speech (British voice if available) =====
+let voices=[];
+function loadVoices(){
+ if("speechSynthesis" in window) voices=window.speechSynthesis.getVoices();
+}
+loadVoices();
+if("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged=loadVoices;
+function pickVoice(){return voices.find(v=>/en-GB|en_GB/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang))||null}
+function speak(text){
+ if(!("speechSynthesis" in window)){alert("Этот браузер не умеет озвучивать текст. Текст можно прочитать на экране.");return}
+ window.speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(text);const v=pickVoice();if(v)u.voice=v;u.lang="en-GB";u.rate=0.9;
+ window.speechSynthesis.speak(u);
+}
+function toggleT(trId,btnId){const t=$("#"+trId);t.classList.toggle("show");$("#"+btnId).textContent=t.classList.contains("show")?"Скрыть текст":"Показать текст"}
+
+// ===== Audio recorder (reading days): records, then sends a link to the teacher's VK =====
+function makeRecorder(id,taskText){
+ const box=document.getElementById(id);
+ box.innerHTML=`<div class="box">
+  <button class="listen" id="${id}-rec">🎙 Записать</button>
+  <button class="listen" id="${id}-stop" disabled>⏹ Стоп</button>
+  <button class="listen" id="${id}-del" disabled>🗑 Удалить и записать заново</button>
+  <button class="listen" id="${id}-save" disabled>💾 Скачать</button>
+  <span id="${id}-time" class="small"></span>
+  <audio id="${id}-audio" controls style="display:none;width:100%;margin-top:8px"></audio>
+  <p><button class="alt" id="${id}-send" disabled>📤 Отправить учителю</button></p>
+  <p id="${id}-status" class="small"></p></div>`;
+ let mediaRecorder,chunks=[],blob=null,stream=null,timerInt=null,seconds=0;
+ const recBtn=document.getElementById(id+"-rec"),stopBtn=document.getElementById(id+"-stop"),
+  delBtn=document.getElementById(id+"-del"),saveBtn=document.getElementById(id+"-save"),
+  sendBtn=document.getElementById(id+"-send"),audioEl=document.getElementById(id+"-audio"),
+  timeEl=document.getElementById(id+"-time"),statusEl=document.getElementById(id+"-status");
+ recBtn.onclick=async()=>{
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){statusEl.textContent="Не удалось получить доступ к микрофону.";return}
+  chunks=[];seconds=0;
+  let mime="";for(const m of ["audio/mp4","audio/webm","audio/ogg"])if(window.MediaRecorder&&MediaRecorder.isTypeSupported(m)){mime=m;break}
+  mediaRecorder=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);
+  mediaRecorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  mediaRecorder.onstop=()=>{blob=new Blob(chunks,{type:mediaRecorder.mimeType||"audio/webm"});
+   audioEl.src=URL.createObjectURL(blob);audioEl.style.display="block";
+   sendBtn.disabled=false;delBtn.disabled=false;saveBtn.disabled=false;
+   stream.getTracks().forEach(t=>t.stop());clearInterval(timerInt)};
+  mediaRecorder.start();recBtn.disabled=true;stopBtn.disabled=false;
+  timerInt=setInterval(()=>{seconds++;timeEl.textContent=Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");
+   if(seconds>=300)stopBtn.onclick()},1000);
+ };
+ stopBtn.onclick=()=>{if(mediaRecorder&&mediaRecorder.state!="inactive")mediaRecorder.stop();recBtn.disabled=false;stopBtn.disabled=true};
+ delBtn.onclick=()=>{blob=null;audioEl.src="";audioEl.style.display="none";sendBtn.disabled=true;delBtn.disabled=true;saveBtn.disabled=true;timeEl.textContent="";statusEl.textContent=""};
+ saveBtn.onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="recording.webm";a.click()};
+ sendBtn.onclick=async()=>{
+  const name=$("#name").value.trim();
+  if(!name){statusEl.textContent="Сначала напиши своё имя на первой странице.";return}
+  if(!blob){statusEl.textContent="Сначала запиши аудио.";return}
+  if(!confirm("Отправить запись учителю?"))return;
+  statusEl.textContent="Загружаем запись…";sendBtn.disabled=true;
+  try{const fd=new FormData();fd.append("file",blob,"recording.webm");
+   const r=await fetch("https://tmpfiles.org/api/v1/upload",{method:"POST",body:fd});
+   const j=await r.json();const link=(j.data&&j.data.url)?j.data.url.replace("tmpfiles.org/","tmpfiles.org/dl/"):null;
+   if(!link)throw 0;
+   const msg="🎙 Аудио от "+name+"\nЗадание: "+taskText.slice(0,200)+(taskText.length>200?"…":"")+"\nСсылка (активна около часа): "+link;
+   const res=await tg("sendMessage",{text:msg});
+   statusEl.textContent=res.ok?"Отправлено учителю! ✅":"Не удалось отправить в VK — сохрани файл (💾) и пришли сам.";
+  }catch(e){statusEl.textContent="Не удалось загрузить запись. Проверь интернет и попробуй ещё раз, или сохрани файл (💾) и пришли сам."}
+  sendBtn.disabled=false;
+ };
+}
+
+// ===== Pre-teach vocabulary box (not graded, just a reference before the task) =====
+function preteach(id,words){
+ document.getElementById(id).innerHTML="<h4>🔑 Слова перед заданием</h4>"+words.map(([w,tr])=>
+  `<div class="phrase"><button class="listen" style="padding:4px 10px" onclick="speak('${w.replace(/'/g,"\\'")}')">🔊</button><b>${w}</b> — ${tr}</div>`).join("");
+}
+
+
+// ===== Vocabulary: picture, English word, translation, listening and two exercises =====
+function renderVocabulary(id,words){
+ const host=document.getElementById(id);
+ if(!host){console.error("Vocabulary container not found:",id);return;}
+ const choices=words.map(w=>w[1]);
+ host.innerHTML=`
+  <div class="box sea">Сначала посмотри на картинки, прочитай слова и перевод. Нажми 🔊, чтобы услышать каждое слово.</div>
+  <div class="vocab-grid">${words.map(([pic,en,ru])=>`
+   <div class="vocab-card">
+    <div class="vocab-picture" aria-hidden="true">${pic}</div>
+    <div class="vocab-word">${en}</div>
+    <div class="vocab-translation">${ru}</div>
+    <button class="listen" type="button" onclick="speak('${en.replace(/'/g,"\\'")}')">🔊 Слушать</button>
+   </div>`).join("")}</div>
+  <h4>Упражнение 1. Соедини слово и перевод</h4>
+  <p class="small">Выбери английское слово, которое подходит к русскому переводу.</p>
+  <div id="match-${id}">${words.map(([pic,en,ru],i)=>`
+   <div class="q"><span class="prompt">${i+1}. ${ru}</span>
+    <select data-vocab-answer="${en}"><option value="">Выбери слово</option>${choices.map(x=>`<option>${x}</option>`).join("")}</select>
+   </div>`).join("")}</div>
+  <p><button type="button" data-vocab-check="match-${id}">Проверить ✔</button><span class="score" id="score-match-${id}"></span></p>
+  <h4>Упражнение 2. Напиши слово</h4>
+  <p class="small">Посмотри на перевод и напиши английское слово.</p>
+  <div id="write-vocab-${id}">${words.map(([pic,en,ru],i)=>`
+   <div class="q"><span class="prompt">${i+1}. ${ru}</span>
+    <input type="text" data-vocab-answer="${en}" autocomplete="off" autocapitalize="off" spellcheck="false">
+   </div>`).join("")}</div>
+  <p><button type="button" data-vocab-check="write-vocab-${id}">Проверить ✔</button><span class="score" id="score-write-vocab-${id}"></span></p>`;
+}
+document.addEventListener("click",e=>{
+ const button=e.target.closest("[data-vocab-check]");
+ if(!button)return;
+ const id=button.dataset.vocabCheck;
+ const fields=[...document.querySelectorAll("#"+id+" [data-vocab-answer]")];
+ let correct=0;
+ fields.forEach(el=>{
+  const good=norm(el.value)===norm(el.dataset.vocabAnswer);
+  el.classList.toggle("ok",good);el.classList.toggle("no",!good);
+  if(good)correct++;
+ });
+ const score=document.getElementById("score-"+id);
+ if(score)score.textContent=`${correct} / ${fields.length}`+(correct===fields.length?" 🌟 Отлично!":" — попробуй ещё раз");
+ // сохранить результат vocab-проверки
+ const st = fields.map(f=>f.className);
+ storeSet("vchk_"+id, JSON.stringify(st));
+ if(score) storeSet("vscore_"+id, score.textContent);
+});
+
+// ===== DAY DATA =====
+const DAYS=[
+{en:"Monday",ru:"понедельник",type:"listen",title:"My Family",
+ pre:[["grandparents","бабушка и дедушка"],["twins","близнецы"],["pet","домашнее животное"],["neighbour","сосед"]],
+ text:"Hi, I'm Lily. I have got a big family. My mother is a teacher. My father is a taxi driver. I have got one brother and one sister. My brother is ten years old. My sister is six. We have got a dog. His name is Max. Every day, we have breakfast together at seven o'clock.",
+ comp:["What is Lily's mother? (a job)|teacher","How old is Lily's brother?|ten/10","What is the dog's name?|max","What time do they have breakfast?|seven o'clock/7/seven"],
+ gramTheory:`<h3>👑 Король и 🤝 Помощник</h3>
+ <div class="box">В английском предложении всегда должен быть <b>Король</b> — главный глагол, который показывает действие: <i>play, live, go, have, like</i>...</div>
+ <div class="box sea"><b>to be</b> (am/is/are) — обычно это <b>Помощник</b>. Он помогает Королю, когда действие происходит <b>прямо сейчас</b>: Король (глагол+ing) и Помощник (am/is/are) работают <b>вместе</b>: <i>I am playing, She is reading.</i></div>
+ <div class="box pink">Но если в предложении <b>нет</b> слова-действия — ты просто описываешь, какой кто-то: цвет, профессию, возраст, чувство — Короля-действия нет! Тогда <b>to be сам становится Королём</b> и должен стоять в предложении один: <i>My cat is black.</i> (другого глагола нет!) <i>I am ten. They are happy.</i></div>
+ <table><tr><th>Ситуация</th><th>Пример</th></tr>
+ <tr><td>Король один (обычное действие)</td><td>I play, She plays, We go</td></tr>
+ <tr><td>Нет Короля-действия → Помощник сам Король</td><td>I am, She is, They are + (какой? кто? где?)</td></tr>
+ <tr><td>Король и Помощник вместе (сейчас)</td><td>I am playing, She is going</td></tr></table>
+ <div class="box">❌ Ошибка 1 (забыли Короля to be): <s>My cat black.</s> → ✅ <b>My cat is black.</b><br>❌ Ошибка 2 (позвали Помощника, когда он не нужен): <s>She is like football.</s> → ✅ <b>She likes football.</b></div>`,
+ gram:["My cat __ black.|is","She __ (play) tennis every day.|plays","They __ happy today.|are","We __ (live) in Moscow.|live","He __ ten years old.|is","I __ (not/like) spiders.|don't like/do not like"],
+ vocab:[["🐶","puppy","щенок"],["🙁","sad","грустный"],["🧑‍🏫","teacher","учитель"],["🏪","shop","магазин"],["📅","weekend","выходные"],["🐱","cat","кошка"]],
+ write:"Напиши 3–4 предложения о своей семье. Используй to be (is/are) и глагол действия (have got / live / like)."},
+
+{en:"Tuesday",ru:"вторник",type:"read",title:"A Normal Day",
+ pre:[["wake up","просыпаться"],["brush teeth","чистить зубы"],["lunch","обед"],["evening","вечер"]],
+ text:"Every day, I wake up at seven o'clock. I brush my teeth and have breakfast. Then I go to school by bus. School starts at eight thirty. I have lunch at school with my friends. In the evening, I do my homework and watch TV. I go to bed at nine o'clock.",
+ comp:["What time do you wake up?|seven o'clock/7/seven","How do you go to school?|bus/by bus","Where do you have lunch?|school/at school","What time do you go to bed?|nine o'clock/9/nine"],
+ gramTheory:`<div class="box sea">Помнишь? 👑 Король (обычный глагол) — не нужен Помощник в Present Simple: <i>She likes football.</i> Если Короля-действия нет — <b>to be сам Король</b>: <i>My room is small.</i></div>
+ <div class="box">Сегодня — <b>отрицания</b> (negatives) в Present Simple: <b>don't / doesn't</b> + глагол (без -s!). Для to be: <b>am/is/are + not</b>.</div>`,
+ gram:["I __ (not/like) carrots.|don't like/do not like","She __ (not/play) football, she plays tennis.|doesn't play/does not play","We __ (not/be) tired. We are happy!|are not/aren't","He __ (not/go) to school on Sunday.|doesn't go/does not go","My room __ (not/be) big. It's small.|is not/isn't","They __ (not/live) in London.|don't live/do not live"],
+ vocab:[["🍲","lunch","обед"],["🌆","evening","вечер"],["🐜","small","маленький"],["🚌","bus","автобус"],["🛏️","bedroom","спальня"],["🪥","brush","чистить (зубы)"]],
+ write:"Напиши 3–4 предложения о своём обычном дне. Используй Present Simple: I wake up, I go, I have..."},
+
+{en:"Wednesday",ru:"среда",type:"listen",title:"At the Park",
+ pre:[["playground","детская площадка"],["bench","скамейка"],["ice cream","мороженое"],["kite","воздушный змей"]],
+ text:"Look! It's Sunday afternoon at the park. Tom is riding his bike. His sister is flying a kite. Their mum is sitting on a bench. She is reading a book. Two dogs are running near the playground. A boy is eating an ice cream. Everybody is having a great time!",
+ comp:["What is Tom doing?|riding his bike/riding a bike","What is his sister doing?|flying a kite","Where is their mum sitting?|on a bench/bench","What is the boy eating?|an ice cream/ice cream"],
+ gramTheory:`<h3>👑🤝 Present Continuous: Король и Помощник вместе!</h3>
+ <div class="box sea">Формула: <b>am / is / are + глагол-ing</b>. Используем, когда действие происходит <b>прямо сейчас</b> (now, right now, Look!).</div>
+ <div class="box">Написание -ing: play → play<b>ing</b>; run → run<b>ning</b> (удвоили согласную); make → mak<b>ing</b> (убрали e).</div>`,
+ gram:["Look! The dog __ (run) in the park.|is running","I __ (read) a book right now.|am reading","__ you __ (watch) TV now? (am/is/are)|are","She __ (not/sleep) now, she is awake.|is not sleeping/isn't sleeping","We __ (make) a cake at the moment.|are making","They __ (play) in the garden right now.|are playing"],
+ vocab:[["🛝","playground","детская площадка"],["🪑","bench","скамейка"],["🍦","ice cream","мороженое"],["🪁","kite","воздушный змей"],["⚽","play","играть"],["⏰","now","сейчас"]],
+ write:"Представь картинку: что сейчас делают 2–3 человека в парке? Опиши (Present Continuous: He/She is ...ing)."},
+
+{en:"Thursday",ru:"четверг",type:"read",title:"My Favourite Animal",
+ pre:[["wild","дикий"],["jungle","джунгли"],["trunk","хобот"],["leaves","листья"]],
+ text:"My favourite animal is the elephant. Elephants live in Africa and Asia. They are very big and grey. An elephant eats leaves and grass. It drinks a lot of water every day. Look at this photo: the elephant is drinking water from the river. It is also spraying water with its trunk. I think elephants are amazing!",
+ comp:["Where do elephants live?|africa and asia/africa/asia","What colour are elephants?|grey","What is the elephant doing in the photo?|drinking water","What is the elephant doing with its trunk?|spraying water"],
+ gramTheory:`<div class="box sea"><b>Present Simple</b> = always / usually / every day (факты и привычки). <b>Present Continuous</b> = right now / in the picture / at the moment (что происходит сейчас).</div>`,
+ gram:["Elephants __ (live) in Africa. (это всегда так)|live","Look! The elephant __ (drink) water now.|is drinking","My cat __ (sleep) a lot every day.|sleeps","Right now, my cat __ (sleep) on my bed.|is sleeping","Birds __ (fly) in the sky every day.|fly","In this photo, the birds __ (fly) over the sea.|are flying"],
+ vocab:[["🦁","wild","дикий"],["🌴","jungle","джунгли"],["🐘","trunk","хобот"],["🍃","leaves","листья"],["🖼️","picture","картинка, изображение"],["🐘","big","большой"]],
+ write:"Напиши 3–4 предложения о своём любимом животном: 1–2 факта (Present Simple) и 1 предложение о том, что оно делает на картинке (Present Continuous)."},
+
+{en:"Friday",ru:"пятница",type:"listen",title:"A Phone Call",
+ pre:[["busy","занят(а)"],["guess","угадать"],["outside","на улице, снаружи"]],
+ text:"Hi Ben, it's Kate! What are you doing right now? Oh, I'm not watching TV, I'm doing my homework. Guess what — my brother is cooking dinner! He never cooks! My mum is working, and my dad is washing the car outside. It's a busy evening at home!",
+ comp:["What is Kate doing right now?|homework/doing homework","Who is cooking dinner?|brother/her brother","What is dad doing?|washing the car","Where is dad washing the car?|outside"],
+ gramTheory:`<div class="box">Present Continuous — <b>отрицание</b>: am/is/are + not + V-ing. <b>Вопрос</b>: Am/Is/Are + подлежащее + V-ing?</div>`,
+ gram:["I __ (not/watch) TV now, I am doing my homework.|am not watching/'m not watching","__ she __ (cook) dinner right now? (am/is/are)|is","They __ (not/play) football today, it's raining.|are not playing/aren't playing","__ you __ (do) your homework now? (am/is/are)|are","He __ (not/sleep), he is reading.|is not sleeping/isn't sleeping","__ we __ (go) to the park now? (am/is/are)|are"],
+ vocab:[["📚","busy","занятой"],["🤔","guess","угадывать"],["🌳","outside","на улице, снаружи"],["🍽️","dinner","ужин"],["🧺","machine","машина, аппарат"],["🔁","always","всегда"]],
+ write:"Напиши короткий диалог (4–6 реплик) — телефонный звонок другу: спроси, что он сейчас делает, и ответь, что делаешь ты."},
+
+{en:"Saturday",ru:"суббота",type:"read",title:"My Town",
+ pre:[["quiet","тихий"],["crowded","многолюдный"],["market","рынок"]],
+ text:"My town is not very big, but it is nice. There is a park, a market and a small cinema. The streets are quiet in the morning, but they are crowded in the evening. People usually go shopping on Saturdays. There isn't a big shopping centre here, but there is a nice old church in the centre of the town.",
+ comp:["Is the town big or small?|small","What are the streets like in the evening?|crowded","When do people usually go shopping?|saturdays/on saturdays","What is in the centre of the town?|a church/church"],
+ gramTheory:`<h3>Повторение недели</h3>
+ <div class="box pink">❌ Забыли Короля to be: <s>My dog black.</s> → ✅ <b>My dog is black.</b></div>
+ <div class="box pink">❌ Позвали Помощника лишний раз: <s>She is like cats.</s> → ✅ <b>She likes cats.</b></div>
+ <p>Сегодня — найди и исправь ошибку в предложении (напиши его правильно целиком).</p>`,
+ gram:["My dog black.|My dog is black.","She is like cats.|She likes cats.","I ten years old.|I am ten years old.","He is live in London.|He lives in London.","They happy today.|They are happy today.","We is playing football now.|We are playing football now."],
+ vocab:[["🤫","quiet","тихий"],["👥","crowded","многолюдный"],["🥕","market","рынок"],["⛪","church","церковь"],["🎬","cinema","кинотеатр"],["🏛️","old","старый"]],
+ write:"Напиши 3–4 предложения о своём городе/посёлке: где он, какой он, что там есть."},
+
+{en:"Sunday",ru:"воскресенье",type:"listen",title:"A Letter to a Friend",
+ pre:[["holiday","каникулы"],["weather","погода"],["excited","взволнован(а), предвкушение"]],
+ text:"Hi! It's Sunday, and I'm writing to you from my holiday! The weather is sunny today. Right now, I'm sitting on the beach and eating ice cream. I usually go swimming every morning here. My little brother is building a sandcastle next to me. I'm really excited — tomorrow we are going to a water park!",
+ comp:["What is the weather like today?|sunny","What is the speaker doing right now?|sitting on the beach and eating ice cream/eating ice cream","What does the speaker usually do every morning?|go swimming/swimming","What is the brother building?|a sandcastle/sandcastle"],
+ gramTheory:`<div class="box sea">Финальное повторение: везде ищи — это <b>всегда/обычно</b> (Present Simple) или <b>прямо сейчас</b> (Present Continuous)? И не забывай Короля to be, если другого глагола нет!</div>`,
+ gram:["The weather __ (be) sunny today.|is","I __ (sit) on the beach right now.|am sitting","We __ (go) swimming every morning here.|go","My brother __ (build) a sandcastle at the moment.|is building","He __ (not/like) rain.|doesn't like/does not like","__ you __ (have) a good holiday? (am/is/are)|are"],
+ vocab:[["🏖️","holiday","каникулы, отпуск"],["🌦️","weather","погода"],["🤩","excited","взволнованный, в предвкушении"],["🏰","castle","замок"],["🌊","water park","аквапарк"],["➡️","tomorrow","завтра"]],
+ write:"Напиши письмо другу (5–6 предложений): расскажи, что ты обычно делаешь летом (Present Simple), и что ты делаешь прямо сейчас, если представить, что ты на каникулах (Present Continuous)."}
+];
+
+// ===== Build each day's section from the data above =====
+DAYS.forEach((d,i)=>{
+ const icon=d.type=="listen"?"🎧 Listening":"📖 Reading";
+ const audioBlock=d.type=="listen"
+  ?`<div class="box sea"><b>Текст для чтения и аудирования</b><br>Сначала прочитай текст. Затем нажми «Слушать текст» и следи за словами.</div>
+    <p><button class="listen" onclick="speak(DAYS[${i}].text)">🔊 Слушать текст</button> <button class="listen" onclick="speechSynthesis.cancel()">⏹ Стоп</button></p>
+    <div class="reading-text" id="tr${i}"></div>`
+  :`<div class="box sea"><b>Текст для чтения</b><br>Прочитай текст вслух 2 раза. Затем можешь послушать его и записать своё чтение для учителя.</div>
+    <div class="reading-text" id="tr${i}"></div>
+    <p><button class="listen" onclick="speak(DAYS[${i}].text)">🔊 Послушать текст</button></p><div id="rec${i}"></div>`;
+ document.getElementById("day"+i).innerHTML=`
+  <span class="daytag">${d.en} · ${d.ru}</span>
+  <h2>${icon}: ${d.title}</h2>
+  <div id="pre${i}"></div>
+  ${audioBlock}
+  <h3>Вопросы к тексту</h3>
+  <div id="ex-c${i}"></div>
+  <h3>📘 Grammar</h3>
+  ${d.gramTheory}
+  <div id="ex-g${i}"></div>
+  <h3>🗂 Vocabulary</h3>
+  <div id="ex-v${i}"></div>
+  <h3>✍️ Writing</h3>
+  <p>${d.write}</p>
+  <textarea id="write${i}" data-open="${d.en} writing"></textarea>`;
+ preteach("pre"+i,d.pre);
+ document.getElementById("tr"+i).textContent=d.text;
+ if(d.type=="read")makeRecorder("rec"+i,d.text);
+ ex("c"+i,d.comp);
+ ex("g"+i,d.gram);
+ renderVocabulary("ex-v"+i,d.vocab);
+});
+
+// ===== Autosave: ALL inputs, selects, textareas + check results =====
+const STORE_PREFIX = "hwk_";
+function storeSet(k,v){try{localStorage.setItem(STORE_PREFIX+k, v)}catch(e){}}
+function storeGet(k){try{return localStorage.getItem(STORE_PREFIX+k)}catch(e){return null}}
+
+// Универсальный ключ для поля (используем id, иначе data-атрибуты + индекс)
+function fieldKey(el){
+  if(el.id) return "f_"+el.id;
+  if(el.dataset.vocabAnswer) return "v_"+el.dataset.vocabAnswer+"_"+el.tagName+"_"+el.closest(".q")?.textContent.trim().slice(0,40);
+  if(el.dataset.a) return "a_"+el.dataset.a+"_"+el.closest(".q")?.textContent.trim().slice(0,40);
+  if(el.dataset.open) return "o_"+el.dataset.open;
+  return null;
+}
+
+function saveField(el){
+  const k = fieldKey(el); if(!k) return;
+  storeSet(k, el.value);
+}
+
+function restoreField(el){
+  const k = fieldKey(el); if(!k) return;
+  const v = storeGet(k);
+  if(v !== null) el.value = v;
+}
+
+// Вешаем автосохранение на ВСЕ поля внутри main
+function wireAllFields(){
+  $$("main input[type=text], main select, main textarea").forEach(el=>{
+    restoreField(el);
+    el.addEventListener("input", ()=>saveField(el));
+    el.addEventListener("change", ()=>saveField(el));
+  });
+}
+
+// Сохранение/восстановление результатов проверки (классы ok/no + счётчики)
+function saveCheckState(id){
+  const ins = $$("#ex-"+id+" input");
+  const state = ins.map(i=>i.className);
+  storeSet("chk_"+id, JSON.stringify(state));
+  const sc = $("#sc-"+id); if(sc) storeSet("sc_"+id, sc.textContent);
+}
+function restoreCheckState(id){
+  const raw = storeGet("chk_"+id); if(!raw) return;
+  try{
+    const state = JSON.parse(raw);
+    $$("#ex-"+id+" input").forEach((i,k)=>{ if(state[k]) i.className = state[k]; });
+    const sc = $("#sc-"+id); const t = storeGet("sc_"+id);
+    if(sc && t) sc.textContent = t;
+  }catch(e){}
+}
+
+// ===== Restore everything after build =====
+wireAllFields();
+DAYS.forEach((d,i)=>{
+  restoreCheckState("c"+i);
+  restoreCheckState("g"+i);
+});
+["match-ex-v0","match-ex-v1","match-ex-v2","match-ex-v3","match-ex-v4","match-ex-v5","match-ex-v6",
+ "write-vocab-ex-v0","write-vocab-ex-v1","write-vocab-ex-v2","write-vocab-ex-v3","write-vocab-ex-v4","write-vocab-ex-v5","write-vocab-ex-v6"]
+.forEach(id=>{
+  const raw = storeGet("vchk_"+id); if(!raw) return;
+  try{
+    const st = JSON.parse(raw);
+    document.querySelectorAll("#"+id+" [data-vocab-answer]").forEach((el,k)=>{ if(st[k]) el.className=st[k]; });
+    const sc = document.getElementById("score-"+id); const t = storeGet("vscore_"+id);
+    if(sc && t) sc.textContent = t;
+  }catch(e){}
+});
+
+// ===== Slides =====
+const S=$$("main section");let cur=0;
+S.forEach((_,i)=>{const dd=document.createElement("span");dd.onclick=()=>go(i);$("#dots").append(dd)});
+function go(i){cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,k)=>s.classList.toggle("on",k==cur));
+ $$("#dots span").forEach((dd,k)=>dd.classList.toggle("on",k==cur));
+ // Keep the selected page visible on mobile browsers too.
+ S[cur].classList.add("on");
+ window.scrollTo(0,0)}
+$("#prev").onclick=()=>go(cur-1);$("#next").onclick=()=>go(cur+1);
+addEventListener("keydown",e=>{if(e.target.matches("input,textarea,select"))return;if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1)});go(0);
+
+// ===== Collect every answer, including typed text and selected options =====
+function report(){
+ const L=["📅 7-Day English Homework","Student: "+($("#name").value||"(no name)")];
+ $$("main section").forEach(s=>{
+  const h=s.querySelector("h2")||s.querySelector("h1");const tag=s.querySelector(".daytag");const rows=[];
+  s.querySelectorAll(".q").forEach(q=>{
+   const i=q.querySelector("input,select");
+   if(i)rows.push((i.classList.contains("ok")?"✅ ":i.classList.contains("no")?"❌ ":"▫️ ")+q.textContent.replace(/\s+/g," ").replace("Почти! Попробуй ещё раз, можно сколько угодно раз 🙂","").trim()+" → "+(i.value||"—"));
+  });
+  s.querySelectorAll("textarea").forEach(t=>rows.push("✍️ "+(t.dataset.open||"Текст")+": "+(t.value||"—")));
+  s.querySelectorAll("select").forEach(t=>{if(t.dataset.open)rows.push("🔘 "+t.dataset.open+": "+(t.value||"—"))});
+  if(rows.length)L.push("\n"+(tag?tag.textContent+" — ":"")+(h?h.textContent:"Ответы"),...rows);
+ });
+ return L.join("\n");
+}
+
+// ===== Live mirror: one VK message is edited while the student types or selects =====
+let liveId=null,liveT=null,liveBusy=false,liveLast="";
+const liveText=()=>"🔴 LIVE\n"+report().split("\n").filter(l=>!(l.endsWith("→ —")||/: —$/.test(l))).join("\n");
+async function live(){
+ if(liveBusy){liveT=setTimeout(live,1500);return}
+ const text=liveText().slice(-1000);if(text===liveLast)return;liveBusy=true;
+ try{if(!liveId){const r=await tg("sendMessage",{text});if(r.ok)liveId=r.result.message_id}
+  else await tg("editMessageText",{message_id:liveId,text});
+  liveLast=text}catch(e){}
+ liveBusy=false
+}
+document.addEventListener("input",e=>{if(!e.target.matches("input[type=text],textarea")||VK_TOKEN.startsWith("PASTE"))return;clearTimeout(liveT);liveT=setTimeout(live,1500)});
+document.addEventListener("change",e=>{if(!e.target.matches("select")||VK_TOKEN.startsWith("PASTE"))return;clearTimeout(liveT);liveT=setTimeout(live,300)});
+$("#copy").onclick=()=>{navigator.clipboard.writeText(report()).then(()=>$("#status").textContent="Скопировано! ✅",()=>$("#status").textContent="Не удалось скопировать")};
+$("#send").onclick=async()=>{
+ if(!$("#name").value.trim()){$("#status").textContent="Пожалуйста, напиши своё имя на первой странице.";return}
+ if(!confirm("Отправить все ответы учителю?"))return;
+ const txt=report();$("#status").textContent="Отправляем…";
+ try{for(let p=0;p<txt.length;p+=1000){
+   if(!(await tg("sendMessage",{text:txt.slice(p,p+1000)})).ok)throw 0}
+  $("#status").textContent="Отправлено! ✅ Спасибо!"}catch(e){$("#status").textContent="Не удалось отправить ❌ Нажми «Скопировать ответы» и отправь их учителю."}};
+</script>
+</body>
+</html>
