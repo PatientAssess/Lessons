@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English lesson: Reported speech &amp; gossip vocabulary</title>
+<style>
+:root{--ink:#1f2a44;--sun:#ffc93c;--sea:#12998f;--bg:#f6f4ee;--card:#fff;--ok:#1f9d55;--no:#d64545;--mute:#6b7488}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header b{font-size:20px}
+#dots{display:flex;gap:6px;flex-wrap:wrap}
+#dots span{width:12px;height:12px;border-radius:50%;background:#56628a;cursor:pointer}
+#dots span.on{background:var(--sun)}
+main{max-width:900px;margin:18px auto;padding:0 14px 40px}
+section{display:none;background:var(--card);border-radius:14px;padding:22px 24px;border:3px solid var(--ink)}
+section.on{display:block}
+h1,h2{margin:.1em 0 .4em;line-height:1.2}
+h2{font-size:28px}
+h3{margin:1em 0 .3em;color:var(--sea)}
+p{margin:.65em 0}
+.hint,i{color:var(--mute);font-size:15px}
+.box{background:#fff6d6;border-left:8px solid var(--sun);padding:11px 14px;border-radius:8px;margin:12px 0}
+.box.sea{background:#e2f5f3;border-color:var(--sea)}
+.box.pink{background:#fff0f0;border-color:#d77b7b}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.cell{border:2px solid var(--ink);border-radius:10px;padding:10px 12px;background:#fff}
+.cell big{font-size:25px;display:block}
+.pos{color:var(--ok);font-weight:bold}.neg{color:var(--no);font-weight:bold}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+td,th{border:2px solid var(--ink);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--sun)}
+input[type=text],textarea,select{font:inherit;border:0;border-bottom:3px solid var(--ink);background:#fffbe9;padding:5px 7px;min-width:145px;color:var(--ink);border-radius:4px 4px 0 0;max-width:100%}
+textarea{width:100%;border:3px solid var(--ink);border-radius:8px;min-height:100px;margin:6px 0}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--sea)}
+input.ok,select.ok{background:#d9f5e3;border-color:var(--ok)}input.no,select.no{background:#fde0e0;border-color:var(--no)}
+.q{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;padding:9px 0;border-bottom:1px dashed #cfd3df}
+.q .prompt{flex:1;min-width:230px}
+.fix{color:var(--no);font-size:15px}
+button{font:inherit;font-weight:bold;background:var(--sun);color:var(--ink);border:3px solid var(--ink);border-radius:10px;padding:8px 18px;cursor:pointer}
+button.alt{background:var(--sea);color:#fff}
+button:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;background:var(--ink);padding:8px 10px 10px;display:flex;justify-content:center;gap:14px}
+.small{font-size:15px;color:var(--mute)}
+.phrase{background:#f1f3fa;border-radius:8px;padding:8px 10px;margin:5px 0}
+footer{color:var(--mute);font-size:13px;text-align:center;margin:14px}
+@media(max-width:600px){section{padding:17px 14px}body{font-size:16px}h2{font-size:24px}}
+.opts button{margin:2px 3px;padding:4px 12px}button.ok{background:#d9f5e3;border-color:var(--ok)}button.no{background:#fde0e0;border-color:var(--no)}
+.msg{flex-basis:100%;font-size:15px}.msg.g{color:var(--ok)}.msg.e{color:var(--no)}
+p.score{font-weight:bold;margin:8px 0}
+.att{color:var(--mute);font-size:13px;margin-left:6px;white-space:nowrap}button:disabled{opacity:.55;cursor:default}
+.spk{padding:0 8px;margin-left:6px;font-size:14px;border-width:2px;border-radius:8px;vertical-align:middle;background:#e2f5f3}.ln{margin:3px 0}
+.cell.s{padding:7px 10px}.cell.s big{font-size:20px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.cb{color:#2f6fd0;font-weight:700}.cg{color:#2f9d55;font-weight:700}.cr{color:#d64545;font-weight:700}
+</style>
+</head>
+<body>
+<header><b>English lesson · Reported speech &amp; gossip</b><div id="dots"></div></header>
+<nav><button id="prev">← Назад</button><button id="next">Далее →</button></nav>
+<main>
+
+<section>
+<h1>Reported speech: backshift, passive reporting verbs &amp; gossip vocabulary</h1>
+<p>Цель урока: уверенно использовать <b>backshift</b> (когда сдвигать время назад, а когда нет), <b>passive reporting verbs</b> (it is said / he is said to...) и 6 выражений про сплетни и слухи.</p>
+<div class="grid">
+<div class="cell">🔄 <b>Backshift: когда нужен, когда нет</b></div>
+<div class="cell">🗞️ <b>Passive reporting verbs: present/past, с it и без it</b></div>
+<div class="cell">🤫 <b>Gossip vocabulary</b></div>
+<div class="cell">🧩 <b>Задания на совмещение двух грамматик</b></div>
+</div>
+<p>🔊 Рядом с английскими фразами есть кнопка, чтобы <b>послушать</b>.</p>
+<div class="box sea"><b>Как проверяются ответы:</b> оценок нет. На каждое задание <b>10 попыток</b>, счётчик показывает, какая попытка сейчас. Кнопки «Проверить» нет: печатай или выбирай — ответ проверяется сам. Подсказки приходят <b>постепенно</b>. Если все 10 попыток закончились, показывается правильный ответ.</p>
+<p>Имя ученика: <input type="text" id="name" placeholder="Напиши своё имя"></p>
+</section>
+
+<section>
+<h2>1. Backshift: когда время сдвигается назад</h2>
+<p>Когда мы пересказываем чужие слова (reported speech) глаголом в прошедшем времени — <b>said, told, mentioned, explained, admitted, pointed out, claimed, added</b> — время в придаточном предложении обычно «сдвигается на один шаг назад». Это и называется <b>backshift</b>: настоящее становится прошедшим, прошедшее — предпрошедшим (Past Perfect), а модальные глаголы меняются на свои «прошедшие пары».</p>
+<table>
+<tr><th>Прямая речь</th><th>Reported speech</th><th>Пример</th></tr>
+<tr><td>Present Simple</td><td>Past Simple</td><td>"I live here." → He said he <b>lived</b> there.</td></tr>
+<tr><td>Present Continuous</td><td>Past Continuous</td><td>"I'm working on it." → She said she <b>was working</b> on it.</td></tr>
+<tr><td>Present Perfect</td><td>Past Perfect</td><td>"I've finished." → He said he <b>had finished</b>.</td></tr>
+<tr><td>Present Perfect Continuous</td><td>Past Perfect Continuous</td><td>"I've been waiting." → She said she <b>had been waiting</b>.</td></tr>
+<tr><td>Past Simple</td><td>Past Perfect</td><td>"I saw him." → He said he <b>had seen</b> him.</td></tr>
+<tr><td>Past Continuous</td><td>Past Perfect Continuous</td><td>"I was driving." → She said she <b>had been driving</b>.</td></tr>
+<tr><td>will</td><td>would</td><td>"I'll call you." → He said he <b>would call</b> me.</td></tr>
+<tr><td>can</td><td>could</td><td>"I can swim." → She said she <b>could swim</b>.</td></tr>
+<tr><td>may</td><td>might</td><td>"I may be late." → He said he <b>might be</b> late.</td></tr>
+<tr><td>must (обязанность)</td><td>had to</td><td>"I must go." → She said she <b>had to go</b>.</td></tr>
+<tr><td>shall (предложение/будущее)</td><td>should / would</td><td>"I shall return." → He said he <b>would return</b>.</td></tr>
+</table>
+<div class="box">Заметь: некоторые глаголы (<b>say, mention, point out, admit</b>) почти всегда вызывают backshift, когда сами стоят в прошедшем. А вот глаголы восприятия и мнения в настоящем (<b>think, believe, hear, know</b>) backshift не вызывают вообще — смотри пункт 2 ниже.</div>
+</section>
+
+<section>
+<h2>2. Когда backshift НЕ нужен</h2>
+<p>Есть три случая, когда время в придаточном <b>не меняется</b>, даже если reporting verb (said, told...) стоит в прошедшем:</p>
+<h3>Случай 1: форма уже Past Perfect или прошедший модальный глагол</h3>
+<p>Если в прямой речи уже стоит Past Perfect, или модальный глагол уже в «прошедшей» форме (would, could, might, should, ought to, used to) — сдвигать дальше некуда.</p>
+<div class="phrase">"I'd be happy if I hadn't promised." → He said he <b>would be</b> happy if he <b>hadn't promised</b>. (без изменений)</div>
+<h3>Случай 2: reporting verb стоит в настоящем времени (включая Present Perfect)</h3>
+<p>Если сам глагол, которым мы пересказываем, стоит в настоящем (says, tells, has told, mentions), backshift не нужен — время придаточного остаётся таким же, как в прямой речи.</p>
+<div class="phrase">He's told me many times that he's not a gossip. (есть told, но настоящее perfect → "is" не меняется)</div>
+<h3>Случай 3: мы хотим подчеркнуть, что согласны со сказанным, или что это всё ещё правда</h3>
+<p>Если говорящий хочет показать, что слова до сих пор актуальны, правдивы или что он с ними согласен (часто — общие истины и факты), время можно оставить без изменений, даже если reporting verb в прошедшем.</p>
+<div class="phrase">He told me he's not a gossip, and I believe him. (хотя told — прошедшее, is оставлено для акцента)</div>
+<div class="phrase">The guide said the museum is open every day. (общий факт, который всё ещё верен)</div>
+</section>
+
+<section>
+<h2>Practice 1: Backshift нужен или нет?</h2>
+<h3>Прочитай reported speech и определи, применился ли там backshift правильно.</h3><div id="ex-bs1"></div>
+</section>
+
+<section>
+<h2>Practice 2: Fill the gap — backshift</h2>
+<h3>Впиши нужную форму глагола (в скобках — подсказка, что сказали в прямой речи).</h3><div id="ex-bs2"></div>
+</section>
+
+<section>
+<h2>Practice 3: Choose the correct form</h2>
+<h3>Выбери правильный вариант — учитывай случаи, когда backshift не нужен.</h3><div id="ex-bs3"></div>
+</section>
+
+<section>
+<h2>3. Passive reporting verbs: настоящее время</h2>
+<p>Когда мы не хотим называть, кто именно говорит/думает/считает (people say, people think...), можно использовать пассивный reporting verb. Два варианта:</p>
+<div class="box sea"><b>А) С "It":</b> It + is/are + said/thought/believed/reported + that + придаточное.<br>
+<div class="phrase">People say (that) he is very rich. → <b>It is said that</b> he is very rich.</div></div>
+<div class="box"><b>Б) Без "it" (подлежащее поднимается вперёд):</b> подлежащее + is/are + said/thought/believed + to + инфинитив.
+<div class="phrase">Одновременное действие: He <b>is said to be</b> very rich.</div>
+<div class="phrase">Действие раньше, чем момент разговора: He <b>is said to have left</b> the company last year. (= People say he left...)</div></div>
+<p>Разница между формами "to + V" и "to have + V3": если действие происходит <b>сейчас/обычно</b> — используем "to + базовая форма"; если оно случилось <b>раньше</b> — "to have + 3-я форма".</p>
+</section>
+
+<section>
+<h2>4. Passive reporting verbs: прошедшее время</h2>
+<p>Если сам факт «люди говорили/считали» относится к прошлому (people said, people believed — в прошедшем), меняется только вспомогательный глагол: <b>is/are → was/were</b>.</p>
+<div class="box sea"><b>А) С "It":</b> It + was/were + said/thought/believed + that + придаточное.
+<div class="phrase">People said (that) she was the best candidate. → <b>It was said that</b> she was the best candidate.</div></div>
+<div class="box"><b>Б) Без "it":</b> подлежащее + was/were + said/thought/believed + to + инфинитив.
+<div class="phrase">Одновременное действие: She <b>was said to be</b> the best candidate.</div>
+<div class="phrase">Действие раньше: He <b>was said to have stolen</b> the money. (= People said he had stolen the money.)</div></div>
+<div class="box pink">Важно: внутри придаточного после "it is/was said that" тоже может понадобиться backshift — применяй правила из пунктов 1–2! Если reporting-часть в прошедшем (it was said that...), время внутри that-clause обычно сдвигается назад, как в обычном reported speech.</div>
+</section>
+
+<section>
+<h2>Practice 4: "It is/was said that..."</h2>
+<h3>Перепиши предложение с "It", используя нужный пассивный reporting verb.</h3><div id="ex-ps1"></div>
+</section>
+
+<section>
+<h2>Practice 5: Без "it" — подлежащее выходит вперёд</h2>
+<h3>Впиши полную пассивную форму (is/are/was/were + reporting verb + to / to have).</h3><div id="ex-ps2"></div>
+</section>
+
+<section>
+<h2>Practice 6: Passive reporting — прошедшее время</h2>
+<h3>Смешанная практика: с "it" и без "it", настоящее и прошедшее действие.</h3><div id="ex-ps3"></div>
+</section>
+
+<section>
+<h2>Practice 7: Backshift + passive вместе</h2>
+<h3>Выбери вариант, где и backshift, и пассивная форма использованы правильно.</h3><div id="ex-ps4"></div>
+</section>
+
+<section>
+<h2>5. Gossip vocabulary</h2>
+<p>Полезные выражения, чтобы говорить о слухах и сплетнях по-английски:</p>
+<table>
+<tr><th>выражение</th><th>значение</th><th>пример</th></tr>
+<tr><td><b>Rumour has it (that)...</b></td><td>ходят слухи, что...</td><td><b>Rumour has it that</b> they're going to get married.</td></tr>
+<tr><td><b>read between the lines</b></td><td>читать между строк, понимать скрытый смысл</td><td>He didn't say it explicitly, but <b>reading between the lines</b>, I think they're having problems.</td></tr>
+<tr><td><b>hear something through the grapevine</b></td><td>услышать слух от кого-то (неофициально, по цепочке)</td><td>I <b>heard it through the grapevine</b> that she's leaving the company.</td></tr>
+<tr><td><b>get the wrong end of the stick</b></td><td>неправильно понять, перепутать смысл</td><td>I think you've <b>got the wrong end of the stick</b> — I never said that.</td></tr>
+<tr><td><b>put two and two together</b></td><td>сложить два и два, логически догадаться самому</td><td>Nobody told her, but she <b>put two and two together</b> and worked it out.</td></tr>
+<tr><td><b>drop a hint / drop hints</b></td><td>дать (кому-то) подсказку, намекнуть</td><td>I didn't tell them, but I may have <b>dropped a few hints</b>.</td></tr>
+<tr><td><b>spill the beans / spill the tea</b></td><td>выдать секрет, проболтаться ("tea" — более неформальный, модный вариант)</td><td>Come on, <b>spill the beans</b> — what happened?</td></tr>
+</table>
+<div class="box">Эти выражения отлично сочетаются с reported speech и passive reporting verbs: <i>Rumour has it that he's said to have left his job.</i></div>
+</section>
+
+<section>
+<h2>Practice 8: Match the meaning</h2>
+<h3>Выбери правильное значение выражения.</h3><div id="ex-voc1"></div>
+</section>
+
+<section>
+<h2>Practice 9: Fill the gap — vocabulary</h2>
+<h3>Впиши пропущенное слово.</h3><div id="ex-voc2"></div>
+</section>
+
+<section>
+<h2>Writing &amp; speaking ✍️</h2>
+<div class="box pink"><b>Проверь себя:</b> постарайся использовать и backshift/passive reporting, и хотя бы 2 выражения про сплетни (rumour has it, read between the lines, heard it through the grapevine, got the wrong end of the stick, put two and two together, drop a hint, spill the beans/tea).</div>
+<h3>1. A rumour you've heard</h3>
+<p>Tell me about a rumour you once heard through the grapevine. Was it true, or did someone get the wrong end of the stick?</p>
+<textarea data-open="A rumour you've heard" placeholder="Rumour had it that ..."></textarea>
+<h3>2. Someone who's said to be...</h3>
+<p>Think of a famous person who is said to have done something unusual, or who is said to be a certain way. What's the rumour, and do you believe it?</p>
+<textarea data-open="Someone who's said to be..." placeholder="He/She is said to ..."></textarea>
+<h3>Send to your teacher</h3>
+<p><button id="send">Send answers to the teacher 📨</button> <button class="alt" id="copy">Copy answers</button></p>
+<p id="status" class="small"></p>
+</section>
+
+</main>
+<footer>Your answers are saved on this device automatically.</footer>
+<script>
+// ===== Teacher: VK settings =====
+const VK_TOKEN="vk1.a.tK6DmD3Qyhn1JVv2ZYrg3ximf65iPMjojvveQxeJyIksMAyKtxWuXtHKK7aty8JmBVzheAGRPAsrCQiMsT87GsbMelSpTowNBEriOaYGYBiYU0XD0evk8OgY8IgjDLmF-8V11GtA4F25Dg-nUtpbY-QWy_4pU6XEs0-jzCbLo-MFV0sfC5rIwDBTNUv0N-TCZGKjw_PeJnJolFrBOt1LaA";   // community access key with "messages" permission
+const VK_USER="267123155";            // your numeric VK id (digits only)
+function vk(m,p){return new Promise((ok,no)=>{const cb="vk"+Math.random().toString(36).slice(2),sc=document.createElement("script");
+ window[cb]=r=>{delete window[cb];sc.remove();ok(r)};sc.onerror=()=>{delete window[cb];sc.remove();no()};
+ sc.src="https://api.vk.com/method/"+m+"?"+new URLSearchParams({...p,access_token:VK_TOKEN,v:"5.199",callback:cb});document.head.append(sc)})}
+async function tg(method,o){ // sends to VK
+ if(VK_TOKEN.startsWith("PASTE"))return{ok:false};
+ if(method=="sendMessage"){const r=await vk("messages.send",{peer_ids:VK_USER,random_id:Date.now()+Math.floor(Math.random()*1e6),message:o.text});
+  const x=r.response&&r.response[0];return x&&x.conversation_message_id?{ok:true,result:{message_id:x.conversation_message_id}}:{ok:false}}
+ const r=await vk("messages.edit",{peer_id:VK_USER,conversation_message_id:o.message_id,message:o.text});return{ok:!!r.response}}
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const norm=s=>String(s).toLowerCase().replace(/-/g," ").replace(/[’`]/g,"'").replace(/[.,!?]/g,"").replace(/\s+/g," ").trim();
+
+// ===== Rules: [short hint, long explanation] =====
+const R={
+bs1:["Смотри: уже Past Perfect/модальный? reporting verb в настоящем? хотим подчеркнуть, что это всё ещё правда?","Backshift не нужен в трёх случаях: форма уже Past Perfect/прошедший модальный, reporting verb в настоящем (says/has told), или мы подчёркиваем, что согласны/это всё ещё верно."],
+bs2:["Посмотри на таблицу сдвигов времени из пункта 1.","Present→Past, Present Perfect→Past Perfect, Past Simple→Past Perfect; will→would, can→could, may→might, must→had to."],
+bs3:["Проверь: это уже Past Perfect/прошедший модальный? Или reporting verb в настоящем (has told)? Тогда сдвиг не нужен.","would/could/might/should/had + уже стоят в «прошедшей» форме — дальше не сдвигаются. has told/says — настоящее время reporting verb, тоже без сдвига."],
+ps1:["Начни с It + is/was + reporting verb (said/thought/believed/reported) + that.","It is said that... / It was said that... — пассивная форма reporting verb стоит сразу после it."],
+ps2:["Одновременное действие → to + базовая форма. Действие раньше → to have + 3-я форма.","is/are said to + V = сейчас/обычно; is/are said to have + V3 = действие было раньше. В прошедшем: was/were said to / was/were said to have + V3."],
+ps3:["Сначала определи: нужно ли «it», и было ли действие раньше момента разговора.","С it: It was said/thought/believed/reported that... Без it: was/were + reporting verb + to (сейчас) или to have + V3 (раньше)."],
+ps4:["Проверь оба: правильный ли вспомогательный глагол (is/was) и правильная ли форма инфинитива (to / to have).","Present reporting (is said to...) даёт настоящее/обычное; past reporting (was said to...) требует backshift внутри и часто to have + V3 для более раннего действия."],
+voc1:["Rumour has it = говорят, что; read between the lines = понимать скрытый смысл; grapevine = слух по цепочке; wrong end of the stick = непонимание; two and two together = логическая догадка; spill the beans/tea = выдать секрет.","Rumour has it that... — ходят слухи. Read between the lines — понять скрытый смысл. Hear through the grapevine — узнать слух неофициально. Get the wrong end of the stick — неправильно понять. Put two and two together — догадаться по косвенным признакам. Drop a hint — намекнуть. Spill the beans/tea — выдать секрет."],
+voc2:["Вспомни таблицу выражений про сплетни со слайда.","Rumour has it / read between the lines / heard it through the grapevine / got the wrong end of the stick / dropped a few hints / put two and two together / spill the beans."]
+};
+
+// ===== Listening: browser voice reads English =====
+let VO=null;
+function pickVoice(){const v=speechSynthesis.getVoices();VO=v.find(x=>/^en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(x){if(!("speechSynthesis" in window)||!x)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.lang="en-US";if(VO)u.voice=VO;u.rate=.85;speechSynthesis.speak(u)}
+const fin=s=>s.replace(/\([^)]*\)/g,"").replace(/[^\x20-\x7E\u2019]/g," ").replace(/\//g,". ").replace(/\s+/g," ").trim();
+const enCut=s=>fin(s.replace(/<[^>]+>/g,"").split(/[\u0400-\u04FF]/)[0]);
+const enAll=s=>fin(s.replace(/<[^>]+>/g,"").replace(/[\u0400-\u04FF]+/g," ").replace(/__/g,","));
+function spk(key){const s=T[key],a=s.ans.split("/")[0];
+ if(/[\u0400-\u04FF]/.test(s.t.replace(/\([^)]*\)/g,"")))return s.d?enAll(a):"";
+ return enAll(s.t.replace("__",s.d?a:"__"))}
+function addSpk(el,txt){const x=enCut(txt);if(!/[A-Za-z]{3}/.test(x))return;
+ const b=document.createElement("button");b.className="spk";b.textContent="🔊";b.title="Слушать";b.onclick=e=>{e.stopPropagation();say(x)};el.append(" ",b)}
+$$(".phrase").forEach(p=>{p.innerHTML=p.innerHTML.split(/<br\s*\/?>/).map(l=>`<div class="ln">${l}</div>`).join("")});
+$$(".ln,td,.cell").forEach(el=>{if(el.closest(".q")||el.querySelector("td,.cell"))return;addSpk(el,el.textContent)});
+
+// ===== Slides =====
+const S=$$("main section");let cur=0;
+S.forEach((_,i)=>{const d=document.createElement("span");d.onclick=()=>go(i);$("#dots").append(d)});
+function go(i){cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,k)=>s.classList.toggle("on",k==cur));
+ $$("#dots span").forEach((d,k)=>d.classList.toggle("on",k==cur));scrollTo(0,0)}
+$("#prev").onclick=()=>go(cur-1);$("#next").onclick=()=>go(cur+1);
+addEventListener("keydown",e=>{if(e.target.matches("input,textarea,select"))return;if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1)});go(0);
+
+// ===== Engine: every item checks itself. 10 attempts, no grades; hints come little by little =====
+const T={},tm={};
+const MAX=10;
+function ex(id,items){
+ $("#ex-"+id).innerHTML=items.map((it,k)=>{
+  const [t,a,r,o]=it,key=id+"_"+k;T[key]={a:0,l:"",d:0,ok:0,ans:a,r,t,o:o||"",w:[]};let c;
+  if(o&&o[0]=="~")c=`<select data-k="${key}"><option value="">—</option>${o.slice(1).split("|").map(x=>`<option>${x}</option>`).join("")}</select>`;
+  else if(o)c=`<span class="opts">${o.split("|").map(x=>`<button data-k="${key}" data-v="${x}">${x}</button>`).join("")}</span>`;
+  else c=`<input type="text" data-k="${key}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">`;
+  return `<div class="q" id="q-${key}"><span class="prompt">${k+1}. <button class="spk" data-sp="${key}" title="Слушать" hidden>🔊</button> ${t.includes("__")?t.replace("__",c):t+" "+c}</span><div class="msg"></div></div>`}).join("")+`<p class="score" id="sc-${id}">Решено: 0 / ${items.length} · Попыток: 0</p>`;
+}
+const good=(s,v)=>s.ans.split("/").some(x=>norm(x)==norm(v));
+const mask=(a,f)=>a.split(" ").map(w=>{const L=[...w],k=Math.ceil(L.length*f);return L.map((ch,i)=>/[A-Za-z0-9]/.test(ch)?(i<k?ch:"_"):ch).join("")}).join("  ");
+function paint(key){
+ const s=T[key],q=$("#q-"+key),m=q.querySelector(".msg"),r=R[s.r]||["",""],n=s.a+s.ok,first=s.ans.split("/")[0];const L=[];
+ if(s.ok)L.push(s.a?`✅ Верно! Запомни: ${r[0]}`:"✅ Верно с первой попытки!");
+ else if(s.a>=MAX)L.push(`Все попытки закончились. Правильный ответ: <b>${first}</b>`,r[1],`<b>Запомни:</b> ${r[0]}`);
+ else if(s.a>=1){
+  if(s.o){
+   L.push("Не то 🙂 Выбери другой вариант.");
+   L.push(`💡 Подсказка: ${r[0]}`);
+   if(s.a>=2)L.push(`📖 ${r[1]}`);
+  }else{
+   L.push(s.a<2?"Не совсем 🙂 Попробуй ещё раз.":"Пока не то. Перечитай задание и попробуй снова.");
+   if(s.a>=3)L.push(`💡 Подсказка: ${r[0]}`);
+   if(s.a>=5)L.push(`📖 ${r[1]}`);
+   if(s.a>=6)L.push(`Слов в ответе: ${first.split(" ").length}`);
+   if(s.a>=7)L.push(`Буквы ответа: <b>${mask(first,{7:.01,8:.4,9:.7}[s.a])}</b>`);
+  }
+ }
+ const cnt=(s.a||s.ok)?` <span class="att">Попытка ${n} из ${MAX}</span>`:"";
+ m.innerHTML=L.filter(Boolean).join("<br>")+(L.length?cnt:"");m.className="msg "+(s.ok?"g":s.a?"e":"");
+ const sb=q.querySelector(".spk");if(sb)sb.hidden=!/[A-Za-z]{2}/.test(spk(key));
+ q.querySelectorAll("[data-k]").forEach(e=>{
+  if(e.tagName=="BUTTON"){const v=e.dataset.v,bad=s.w.includes(v);e.className=(s.ok&&v==s.l)?"ok":bad?"no":(s.d&&!s.ok&&good(s,v))?"ok":"";e.disabled=bad}
+  else{if(s.l)e.value=s.l;e.className=s.ok?"ok":s.a?"no":"";e.disabled=!!s.d;
+   if(e.tagName=="SELECT")[...e.options].forEach(o=>{o.disabled=!!o.value&&s.w.includes(o.value)&&o.value!=s.l})}});
+ const id=key.split("_")[0],ks=Object.keys(T).filter(k=>k.split("_")[0]==id);
+ $("#sc-"+id).textContent="Решено: "+ks.filter(k=>T[k].ok).length+" / "+ks.length+" · Попыток: "+ks.reduce((x,k)=>x+T[k].a+T[k].ok,0);
+}
+function chk(key,v,auto){const s=T[key];if(s.d||!v||!v.trim()||v===s.l)return;
+ if(good(s,v)){s.l=v;s.ok=1;s.d=1}
+ else{
+  if(auto&&!s.o&&s.ans.split("/").some(x=>norm(x).startsWith(norm(v))))return;
+  s.l=v;s.a++;if(s.o)s.w.push(v);if(s.a>=MAX)s.d=1}
+ paint(key);if(s.d)say(spk(key));save()}
+document.addEventListener("input",e=>{const t=e.target;
+ if(t.matches("textarea,#name"))save();
+ const k=t.dataset&&t.dataset.k;if(!k||t.tagName!="INPUT"||T[k].d)return;
+ t.classList.remove("no");clearTimeout(tm[k]);
+ if(good(T[k],t.value))chk(k,t.value);else tm[k]=setTimeout(()=>chk(k,t.value,true),2500)});
+document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k&&e.target.tagName!="BUTTON")chk(k,e.target.value)});
+document.addEventListener("click",e=>{const sp=e.target.closest&&e.target.closest(".spk[data-sp]");if(sp){say(spk(sp.dataset.sp));return}const b=e.target.closest&&e.target.closest("button[data-k]");if(b)chk(b.dataset.k,b.dataset.v)});
+document.addEventListener("keydown",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k&&e.key=="Enter"&&e.target.tagName=="INPUT")chk(k,e.target.value)});
+
+// ===== Exercises =====
+ex("bs1",[
+ ["He says, \"I'm busy.\" → He says he's busy. (нет изменений)","нужен","bs1","нужен|не нужен"],
+ ["She said, \"I live in Moscow.\" → She said she lived in Moscow.","нужен","bs1","нужен|не нужен"],
+ ["He said, \"I'd already left when she arrived.\" → He said he'd already left when she arrived. (нет изменений)","не нужен","bs1","нужен|не нужен"],
+ ["They told me, \"We might come later.\" → They told me they might come later. (нет изменений)","не нужен","bs1","нужен|не нужен"],
+ ["The teacher said, \"Water boils at 100°C.\" → The teacher said water boils at 100°C. (нет изменений)","не нужен","bs1","нужен|не нужен"],
+ ["He's told me many times, \"I'm not lying.\" → He's told me many times he's not lying. (нет изменений)","не нужен","bs1","нужен|не нужен"],
+ ["She said, \"I'll call you tomorrow.\" → She said she would call me the next day.","нужен","bs1","нужен|не нужен"],
+ ["He said, \"I can't remember her name.\" → He said he couldn't remember her name.","нужен","bs1","нужен|не нужен"]
+]);
+ex("bs2",[
+ ["\"I live in Berlin.\" He said he __ in Berlin. (live)","lived","bs2"],
+ ["\"I'm working on a new project.\" She said she __ on a new project. (work)","was working","bs2"],
+ ["\"I've finished the report.\" He said he __ the report. (finish)","had finished","bs2"],
+ ["\"I was sleeping when you called.\" She said she __ when I'd called. (sleep)","had been sleeping","bs2"],
+ ["\"I saw him yesterday.\" He said he __ him the day before. (see)","had seen","bs2"],
+ ["\"I'll help you.\" She said she __ me. (help)","would help","bs2"],
+ ["\"I can swim.\" He said he __ swim.","could","bs2"],
+ ["\"I must finish this today.\" She said she __ finish it that day. (must)","had to","bs2"],
+ ["\"I may be late.\" He said he __ be late.","might","bs2"],
+ ["\"I'm going to call her.\" She said she __ call her. (be going to)","was going to","bs2"]
+]);
+ex("bs3",[
+ ["He said, \"I would help if I had time.\" → He said he __ help if he had time.","would help","bs3","would help|would have helped"],
+ ["She has told me, \"I'm leaving.\" → She has told me she __ leaving.","is","bs3","is|was"],
+ ["The guide said, \"The museum is open every day.\" (ещё правда) → The guide said the museum __ open every day.","is","bs3","is|was"],
+ ["He said, \"I'd finished before you arrived.\" → He said he __ finished before I arrived.","had","bs3","had|has"],
+ ["They said, \"We must leave now.\" → They said they __ leave immediately.","had to","bs3","had to|must"],
+ ["She told me, \"I'm not a gossip,\" and I believe her. → She told me she __ a gossip, and I believe her.","isn't","bs3","isn't|wasn't"]
+]);
+ex("ps1",[
+ ["People say (that) he works very hard. → It __ that he works very hard.","is said","ps1"],
+ ["People believe (that) the rumours are true. → It __ that the rumours are true.","is believed","ps1"],
+ ["People think (that) she is innocent. → It __ that she is innocent.","is thought","ps1"],
+ ["People report (that) prices are rising. → It __ that prices are rising.","is reported","ps1"],
+ ["People claim (that) the company is losing money. → It __ that the company is losing money.","is claimed","ps1"],
+ ["People say (that) they know each other well. → It __ that they know each other well.","is said","ps1"]
+]);
+ex("ps2",[
+ ["People say he works very hard. → He __ very hard. (say)","is said to work","ps2"],
+ ["People believe she is the best teacher in school. → She __ the best teacher in school. (believe)","is believed to be","ps2"],
+ ["People think they live abroad. → They __ abroad. (think)","are thought to live","ps2"],
+ ["People say the company is doing well. → The company __ well. (say)","is said to be doing","ps2"],
+ ["People report that prices are increasing. → Prices __. (report)","are reported to be increasing","ps2"],
+ ["People say he left the company last year. → He __ the company last year. (say)","is said to have left","ps2"],
+ ["People believe she stole the documents. → She __ the documents. (believe)","is believed to have stolen","ps2"],
+ ["People think they moved abroad years ago. → They __ abroad years ago. (think)","are thought to have moved","ps2"]
+]);
+ex("ps3",[
+ ["People said (that) she was the best candidate. → It __ that she was the best candidate.","was said","ps3"],
+ ["People said he had stolen the money. → He __ the money. (say)","was said to have stolen","ps3"],
+ ["People believed the building was haunted. → The building __ haunted. (believe)","was believed to be","ps3"],
+ ["People reported (that) the roads were blocked. → It __ that the roads were blocked.","was reported","ps3"],
+ ["People thought he had left the country years earlier. → He __ the country years earlier. (think)","was thought to have left","ps3"],
+ ["People said they were twins. → They __ twins. (say)","were said to be","ps3"]
+]);
+ex("ps4",[
+ ["\"People say he's the richest man in town.\"","He is said to be the richest man in town.","ps4","He is said to be the richest man in town.|He is said to being the richest man in town.|He said to be the richest man in town."],
+ ["\"People believed she had left early.\"","She was believed to have left early.","ps4","She is believed to have left early.|She was believed to have left early.|She was believed to leave early."],
+ ["\"People think they moved last year.\"","They are thought to have moved last year.","ps4","They are thought to move last year.|They are thought to have moved last year.|They were thought to moving last year."],
+ ["\"People say the bridge is dangerous.\"","It is said that the bridge is dangerous.","ps4","It says that the bridge is dangerous.|It is said that the bridge is dangerous.|It is said the bridge be dangerous."],
+ ["\"People reported that the thief had escaped.\"","It was reported that the thief had escaped.","ps4","It was reported that the thief escaped.|It was reported that the thief had escaped.|It is reported that the thief had escaped."],
+ ["\"People say he's been living abroad for years.\"","He is said to have been living abroad for years.","ps4","He is said to have been living abroad for years.|He is said to living abroad for years.|He was said to have been living abroad for years."]
+]);
+ex("voc1",[
+ ["Rumour has it that...","there's a rumour that...","voc1","there's a rumour that...|I misunderstood|I revealed a secret"],
+ ["Read between the lines","think about the hidden meaning","voc1","think about the hidden meaning|say something directly|forget something"],
+ ["Hear it through the grapevine","be told something informally, by someone","voc1","be told something informally, by someone|say something officially|refuse to listen"],
+ ["Get the wrong end of the stick","misunderstand something","voc1","misunderstand something|explain something clearly|agree completely"],
+ ["Put two and two together","work something out logically, from clues","voc1","work something out logically, from clues|ask someone directly|forget the details"],
+ ["Drop a hint","give someone a clue indirectly","voc1","give someone a clue indirectly|keep a total secret|shout the news"],
+ ["Spill the beans / spill the tea","reveal a secret","voc1","reveal a secret|keep quiet|misunderstand"]
+]);
+ex("voc2",[
+ ["I can't remember who told me, but I __ it through the grapevine.","heard","voc2"],
+ ["__ has it that they're going to get married.","Rumour","voc2"],
+ ["He didn't explicitly say it, but __ between the lines, I think they're having problems.","reading","voc2"],
+ ["I think I've __ the wrong end of the stick — can you explain again?","got","voc2"],
+ ["I didn't tell them directly, but I may have __ a few hints.","dropped","voc2"],
+ ["Nobody told her the truth, but she __ two and two together and worked it out.","put","voc2"],
+ ["Come on, __ the beans — what really happened at the party?","spill","voc2"]
+]);
+
+// ===== Autosave on this device =====
+const SK="lesson_reported_speech_v1",ta=()=>$$("textarea,#name");
+function save(){try{localStorage.setItem(SK,JSON.stringify({T:Object.fromEntries(Object.entries(T).map(([k,s])=>[k,[s.a,s.l,s.d,s.ok,s.t+"|"+s.ans,s.w]])),x:ta().map(e=>e.value)}))}catch(e){}}
+try{const d=JSON.parse(localStorage.getItem(SK)||"{}");Object.entries(d.T||{}).forEach(([k,v])=>{if(T[k]&&v[4]===T[k].t+"|"+T[k].ans){[T[k].a,T[k].l,T[k].d,T[k].ok]=v;T[k].w=v[5]||[];paint(k)}});(d.x||[]).forEach((v,i)=>{if(ta()[i])ta()[i].value=v})}catch(e){}
+
+// ===== Report: readable, with checked answers and mistakes =====
+function report(){
+ const ks=Object.values(T),okc=ks.filter(s=>s.ok).length,first=ks.filter(s=>s.ok&&!s.a).length;
+ const L=["📘 Lesson: Reported speech (backshift, passive reporting verbs) & gossip vocabulary","Student: "+($("#name").value||"(no name)"),`Итого: решено ${okc} из ${ks.length}, с первой попытки ${first}, всего попыток ${ks.reduce((x,s)=>x+s.a+s.ok,0)}`];
+ S.forEach(s=>{const rows=[];
+  s.querySelectorAll(".q").forEach(q=>{const t=T[q.id.slice(2)],v=t.l||"—",
+   p=(t.t.includes("__")?t.t.replace("__","["+v+"]"):t.t+" ["+v+"]").replace(/<[^>]+>/g,"");
+   rows.push((t.ok?(t.a?"🟡 ":"✅ "):t.d?"❌ ":"▫️ ")+p+(t.d&&!t.ok?" → верно: "+t.ans.split("/")[0]:"")+(t.a+t.ok?" (попыток: "+(t.a+t.ok)+")":""))});
+  s.querySelectorAll("textarea").forEach(t=>rows.push("✍️ "+(t.dataset.open||"Текст")+":\n"+(t.value||"—")));
+  if(rows.length)L.push("\n"+(s.querySelector("h2,h1")||{textContent:"Ответы"}).textContent,...rows)});
+ return L.join("\n");
+}
+$("#copy").onclick=()=>{navigator.clipboard.writeText(report()).then(()=>$("#status").textContent="Скопировано! ✅",()=>$("#status").textContent="Не удалось скопировать")};
+$("#send").onclick=async()=>{
+ if(!$("#name").value.trim()){$("#status").textContent="Пожалуйста, напиши своё имя на первой странице.";return}
+ if(!confirm("Отправить ответы учителю?"))return;
+ const txt=report();$("#status").textContent="Отправляем…";
+ try{for(let p=0;p<txt.length;p+=1000){if(!(await tg("sendMessage",{text:txt.slice(p,p+1000)})).ok)throw 0}
+  $("#status").textContent="Отправлено! ✅ Спасибо!"}catch(e){$("#status").textContent="Не удалось отправить ❌ Нажми «Скопировать ответы» и отправь их учителю."}};
+</script>
+</body>
+</html>
