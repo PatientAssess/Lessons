@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English lesson: Present Continuous, stative verbs and gerund</title>
+<style>
+:root{--ink:#1f2a44;--sun:#ffc93c;--sea:#12998f;--bg:#f6f4ee;--card:#fff;--ok:#1f9d55;--no:#d64545;--mute:#6b7488}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header b{font-size:20px}
+#dots{display:flex;gap:6px;flex-wrap:wrap}
+#dots span{width:12px;height:12px;border-radius:50%;background:#56628a;cursor:pointer}
+#dots span.on{background:var(--sun)}
+main{max-width:900px;margin:18px auto;padding:0 14px 40px}
+section{display:none;background:var(--card);border-radius:14px;padding:22px 24px;border:3px solid var(--ink)}
+section.on{display:block}
+h1,h2{margin:.1em 0 .4em;line-height:1.2}
+h2{font-size:28px}
+h3{margin:1em 0 .3em;color:var(--sea)}
+p{margin:.65em 0}
+.hint,i{color:var(--mute);font-size:15px}
+.box{background:#fff6d6;border-left:8px solid var(--sun);padding:11px 14px;border-radius:8px;margin:12px 0}
+.box.sea{background:#e2f5f3;border-color:var(--sea)}
+.box.pink{background:#fff0f0;border-color:#d77b7b}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.cell{border:2px solid var(--ink);border-radius:10px;padding:10px 12px;background:#fff}
+.cell big{font-size:25px;display:block}
+.pos{color:var(--ok);font-weight:bold}.neg{color:var(--no);font-weight:bold}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+td,th{border:2px solid var(--ink);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--sun)}
+input[type=text],textarea,select{font:inherit;border:0;border-bottom:3px solid var(--ink);background:#fffbe9;padding:5px 7px;min-width:145px;color:var(--ink);border-radius:4px 4px 0 0;max-width:100%}
+textarea{width:100%;border:3px solid var(--ink);border-radius:8px;min-height:100px;margin:6px 0}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--sea)}
+input.ok,select.ok{background:#d9f5e3;border-color:var(--ok)}input.no,select.no{background:#fde0e0;border-color:var(--no)}
+.q{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;padding:9px 0;border-bottom:1px dashed #cfd3df}
+.q .prompt{flex:1;min-width:230px}
+.fix{color:var(--no);font-size:15px}
+button{font:inherit;font-weight:bold;background:var(--sun);color:var(--ink);border:3px solid var(--ink);border-radius:10px;padding:8px 18px;cursor:pointer}
+button.alt{background:var(--sea);color:#fff}
+button:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;background:var(--ink);padding:8px 10px 10px;display:flex;justify-content:center;gap:14px}
+.small{font-size:15px;color:var(--mute)}
+.phrase{background:#f1f3fa;border-radius:8px;padding:8px 10px;margin:5px 0}
+footer{color:var(--mute);font-size:13px;text-align:center;margin:14px}
+@media(max-width:600px){section{padding:17px 14px}body{font-size:16px}h2{font-size:24px}}
+.opts button{margin:2px 3px;padding:4px 12px}button.ok{background:#d9f5e3;border-color:var(--ok)}button.no{background:#fde0e0;border-color:var(--no)}
+.msg{flex-basis:100%;font-size:15px}.msg.g{color:var(--ok)}.msg.e{color:var(--no)}
+p.score{font-weight:bold;margin:8px 0}
+.att{color:var(--mute);font-size:13px;margin-left:6px;white-space:nowrap}button:disabled{opacity:.55;cursor:default}
+.spk{padding:0 8px;margin-left:6px;font-size:14px;border-width:2px;border-radius:8px;vertical-align:middle;background:#e2f5f3}.ln{margin:3px 0}
+.cell.s{padding:7px 10px}.cell.s big{font-size:20px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.cb{color:#2f6fd0;font-weight:700}.cg{color:#2f9d55;font-weight:700}.cr{color:#d64545;font-weight:700}
+.ex-en{font-weight:600}
+.trbtn{font:600 13px/1.2 inherit;background:#e2f5f3;color:var(--ink);border:2px solid var(--sea);border-radius:8px;padding:2px 9px;margin-left:7px;cursor:pointer;vertical-align:middle}
+.tr{display:none;color:var(--mute);margin-left:7px}
+.tr.show{display:inline}
+.word{font-weight:700;color:var(--sea)}
+.ing{font-weight:700;color:#d77b00}
+</style>
+</head>
+<body>
+<header><b>English lesson · Present Continuous, stative verbs and gerund</b><div id="dots"></div></header>
+<nav><button id="prev">← Назад</button><button id="next">Далее →</button></nav>
+<main>
+
+<section>
+<h1>Present Continuous, stative verbs and -ing after verbs</h1>
+<p>Цель урока: понять разницу между <b>Present Continuous</b> (am/is/are + V-ing — настоящее время) и <b>герундием</b> (V-ing после таких глаголов, как like/love/hate/enjoy — это не время, а форма слова-объекта).</p>
+<div class="grid">
+<div class="cell">⏱️ <b>Present Continuous</b></div>
+<div class="cell">🧠 <b>Stative verbs (глаголы-состояния)</b></div>
+<div class="cell">➕ <b>Глагол + V-ing (герундий)</b></div>
+<div class="cell">❓ <b>He usually loves playing — почему так?</b></div>
+</div>
+<p>🔊 Рядом с английскими примерами есть кнопка, чтобы <b>послушать</b>, и кнопка «<b>Раскрыть перевод</b>», если нужно посмотреть перевод на русский.</p>
+<div class="box sea"><b>Как проверяются ответы:</b> оценок нет. На каждое задание <b>10 попыток</b>, счётчик показывает, какая попытка сейчас. Кнопки «Проверить» нет: печатай или выбирай — ответ проверяется сам. Подсказки приходят <b>постепенно</b>. Если все 10 попыток закончились, показывается правильный ответ.</div>
+<p>Имя ученика: <input type="text" id="name" placeholder="Напиши своё имя"></p>
+</section>
+
+<section>
+<h2>1. Present Continuous — повторение</h2>
+<p><b>Present Continuous</b> = am / is / are + глагол + <b>-ing</b>. Это время показывает действие, которое происходит <b>прямо сейчас</b>, в этот самый момент.</p>
+<table>
+<tr><th>кто</th><th>форма</th><th>пример</th></tr>
+<tr><td>I</td><td>am + V-ing</td><td><span class="ex-en">I am reading a book now.</span><button class="trbtn">Раскрыть перевод</button><span class="tr">Я читаю книгу прямо сейчас.</span></td></tr>
+<tr><td>he / she / it</td><td>is + V-ing</td><td><span class="ex-en">She is cooking dinner at the moment.</span><button class="trbtn">Раскрыть перевод</button><span class="tr">Она готовит ужин сейчас.</span></td></tr>
+<tr><td>you / we / they</td><td>are + V-ing</td><td><span class="ex-en">They are playing in the park right now.</span><button class="trbtn">Раскрыть перевод</button><span class="tr">Они играют в парке прямо сейчас.</span></td></tr>
+</table>
+<div class="box"><b>Слова-сигналы Present Continuous:</b> <span class="ex-en">now, right now, at the moment, Look!, Listen!</span><button class="trbtn">Раскрыть перевод</button><span class="tr">сейчас, прямо сейчас, в данный момент, Смотри!, Слушай!</span> — они показывают, что действие происходит именно сейчас, и тогда нужен Continuous.</div>
+</section>
+
+<section>
+<h2>Practice: Present Continuous</h2>
+<h3>Впиши правильную форму (am/is/are + V-ing)</h3><div id="ex-pc"></div>
+</section>
+
+<section>
+<h2>2. Stative verbs — глаголы состояния</h2>
+<p>Некоторые глаголы описывают не действие, а <b>состояние</b> — чувство, мысль, владение чем-то. Такие глаголы (почти) <b>никогда не используются в Continuous</b>, даже если действие происходит прямо сейчас.</p>
+<table>
+<tr><th>группа</th><th>глаголы</th></tr>
+<tr><td>чувства / мнение</td><td>like, love, hate, want, need, prefer</td></tr>
+<tr><td>мысли / знания</td><td>know, think (= считать), believe, understand, remember, forget, mean</td></tr>
+<tr><td>чувства органами</td><td>see, hear, smell, taste (= иметь вкус)</td></tr>
+<tr><td>владение</td><td>have (= владеть), own, belong</td></tr>
+</table>
+<div class="box pink"><b>Запомни:</b> мы говорим <span class="ex-en">I understand now.</span><button class="trbtn">Раскрыть перевод</button><span class="tr">Я понимаю сейчас.</span> — а не "I am understanding now". Даже слово <b>now</b> рядом не превращает stative-глагол в Continuous!</div>
+<p><span class="ex-en">I love pizza.</span><button class="trbtn">Раскрыть перевод</button><span class="tr">Я люблю пиццу.</span><br>
+<span class="ex-en">She doesn't believe you.</span><button class="trbtn">Раскрыть перевод</button><span class="tr">Она тебе не верит.</span><br>
+<span class="ex-en">This soup tastes great.</span><button class="trbtn">Раскрыть перевод</button><span class="tr">Этот суп вкусный (на вкус).</span></p>
+</section>
+
+<section>
+<h2>Practice: Stative verbs — выбери правильную форму</h2>
+<h3>Даже если рядом есть "now" или похожее слово — эти глаголы остаются в простой форме</h3><div id="ex-stat"></div>
+</section>
+
+<section>
+<h2>3. Глагол + V-ing (герундий)</h2>
+<p>После некоторых глаголов следующий глагол ставится в форме <b>-ing</b> (это называется <b>gerund</b>, герундий). Герундий — это <b>не время</b>, а просто форма слова: «что именно» нравится / нужно / получилось.</p>
+<table>
+<tr><th>глагол 1</th><th>+ глагол 2 (-ing)</th><th>пример</th></tr>
+<tr><td>like / love / hate / enjoy</td><td>+ V-ing</td><td><span class="ex-en">I enjoy reading books.</span><button class="trbtn">Раскрыть перевод</button><span class="tr">Мне нравится читать книги.</span></td></tr>
+<tr><td>stop / finish</td><td>+ V-ing</td><td><span class="ex-en">He finished cleaning his room.</span><button class="trbtn">Раскрыть перевод</button><span class="tr">Он закончил убирать свою комнату.</span></td></tr>
+<tr><td>avoid / mind / keep / practise</td><td>+ V-ing</td><td><span class="ex-en">I don't mind waiting for you.</span><button class="trbtn">Раскрыть перевод</button><span class="tr">Я не против подождать тебя.</span></td></tr>
+</table>
+<div class="box sea">Глагол 1 меняется по лицу и времени как обычно (<b>loves</b>, <b>hated</b>, <b>will enjoy</b>...), а глагол 2 после него <b>всегда</b> стоит в форме -ing и никогда не меняется.</div>
+</section>
+
+<section>
+<h2>4. Главный вопрос: "He usually loves playing" — почему тут -ing?!</h2>
+<div class="box pink"><b>Самая частая путаница:</b> в предложении есть слово <b>usually</b> (сигнал Present Simple), но глагол на <b>-ing</b> всё равно есть. Значит ли это, что тут Present Continuous? <b>Нет!</b> Тут сразу два разных правила работают вместе.</div>
+<p class="box"><span class="word">He</span> <span class="word">usually</span> <span class="word">loves</span> <span class="ing">playing</span> football.</p>
+<table>
+<tr><th>слово</th><th>что это</th></tr>
+<tr><td><b>usually</b></td><td>сигнал <b>Present Simple</b> (обычно, регулярно)</td></tr>
+<tr><td><b>loves</b></td><td><b>Present Simple</b>, 3-е лицо (he → + s). <b>love</b> — stative-глагол, он <b>никогда</b> не бывает "is loving"</td></tr>
+<tr><td><b>playing</b></td><td><b>герундий</b> — это объект глагола loves: он любит <i>что?</i> — playing (играть). Это НЕ Present Continuous!</td></tr>
+</table>
+<div class="box sea">Сравни два предложения — они выглядят похоже, но это разная грамматика:</div>
+<table>
+<tr><th></th><th>пример</th><th>разбор</th></tr>
+<tr><td>Present Simple + герундий</td><td><span class="ex-en">He usually loves playing football.</span><button class="trbtn">Раскрыть перевод</button><span class="tr">Он обычно любит играть в футбол.</span></td><td>loves = Present Simple (stative); playing = герундий, объект</td></tr>
+<tr><td>Present Continuous</td><td><span class="ex-en">Look! He is playing football right now.</span><button class="trbtn">Раскрыть перевод</button><span class="tr">Смотри! Он играет в футбол прямо сейчас.</span></td><td>is playing = to be + V-ing, это и есть Continuous</td></tr>
+</table>
+<p>Ещё примеры той же пары "Present Simple + герундий":</p>
+<p><span class="ex-en">I always enjoy swimming in summer.</span><button class="trbtn">Раскрыть перевод</button><span class="tr">Мне всегда нравится плавать летом.</span><br>
+<span class="ex-en">My brother never stops talking!</span><button class="trbtn">Раскрыть перевод</button><span class="tr">Мой брат никогда не перестаёт говорить!</span><br>
+<span class="ex-en">She hates waiting for the bus.</span><button class="trbtn">Раскрыть перевод</button><span class="tr">Она ненавидит ждать автобус.</span></p>
+<div class="box">Короткое правило: если перед -ing стоит <b>am/is/are</b> — это Continuous (время). Если перед -ing стоит глагол вроде <b>like/love/hate/enjoy/stop/finish/avoid/mind</b> — это герундий (форма слова, не время).</div>
+</section>
+
+<section>
+<h2>Practice: Continuous или герундий?</h2>
+<h3>Найди -ing в предложении. Это Present Continuous или герундий после глагола?</h3><div id="ex-idg"></div>
+</section>
+
+<section>
+<h2>Practice: собери предложение</h2>
+<h3>Впиши нужные два слова: глагол в Present Simple + герундий</h3><div id="ex-comb"></div>
+</section>
+
+<section>
+<h2>Сводная таблица</h2>
+<table>
+<tr><th>что видим</th><th>что это значит</th><th>пример</th></tr>
+<tr><td>am/is/are + V-ing</td><td>Present Continuous — действие сейчас</td><td>She is cooking now.</td></tr>
+<tr><td>usually/often/always/sometimes/never + глагол</td><td>Present Simple — сигнал регулярности</td><td>She usually cooks dinner.</td></tr>
+<tr><td>like/love/hate/enjoy/stop/finish/avoid/mind/keep/practise + V-ing</td><td>герундий — объект глагола, не время</td><td>She loves cooking.</td></tr>
+<tr><td>stative-глаголы (like, love, know, want, believe...)</td><td>почти никогда не бывают в Continuous, даже с "now"</td><td>I understand now. (не am understanding)</td></tr>
+<tr><td>"He usually loves playing"</td><td>Present Simple (loves) + герундий (playing) — это не Continuous</td><td>He usually loves playing football.</td></tr>
+</table>
+</section>
+
+<section>
+<h2>Free practice ✍️ 🗣️</h2>
+<div class="box pink"><b>Проверь себя:</b> используй хотя бы один stative-глагол (like/love/hate/know/want) и хотя бы один герундий после него, а также одно настоящее предложение в Present Continuous.</div>
+<h3>1. What do you usually love doing?</h3>
+<p>What do you usually love / like / hate doing in your free time? Use "usually" + a stative verb + V-ing.</p>
+<textarea data-open="What do you usually love doing" placeholder="I usually love ..."></textarea>
+<h3>2. Right now</h3>
+<p>Look around you. What is happening right now? Use Present Continuous (am/is/are + V-ing).</p>
+<textarea data-open="Right now" placeholder="Right now, I am ..."></textarea>
+<h3>3. Things you avoid or don't mind doing</h3>
+<p>Name one thing you avoid doing and one thing you don't mind doing.</p>
+<textarea data-open="Things you avoid or don't mind doing" placeholder="I avoid ... but I don't mind ..."></textarea>
+<h3>Send to your teacher</h3>
+<p><button id="send">Send answers to the teacher 📨</button> <button class="alt" id="copy">Copy answers</button></p>
+<p id="status" class="small"></p>
+</section>
+
+</main>
+<footer>Your answers are saved on this device automatically.</footer>
+<script>
+// ===== Teacher: VK settings =====
+const VK_TOKEN="vk1.a.tK6DmD3Qyhn1JVv2ZYrg3ximf65iPMjojvveQxeJyIksMAyKtxWuXtHKK7aty8JmBVzheAGRPAsrCQiMsT87GsbMelSpTowNBEriOaYGYBiYU0XD0evk8OgY8IgjDLmF-8V11GtA4F25Dg-nUtpbY-QWy_4pU6XEs0-jzCbLo-MFV0sfC5rIwDBTNUv0N-TCZGKjw_PeJnJolFrBOt1LaA";   // community access key with "messages" permission
+const VK_USER="267123155";            // your numeric VK id (digits only)
+function vk(m,p){return new Promise((ok,no)=>{const cb="vk"+Math.random().toString(36).slice(2),sc=document.createElement("script");
+ window[cb]=r=>{delete window[cb];sc.remove();ok(r)};sc.onerror=()=>{delete window[cb];sc.remove();no()};
+ sc.src="https://api.vk.com/method/"+m+"?"+new URLSearchParams({...p,access_token:VK_TOKEN,v:"5.199",callback:cb});document.head.append(sc)})}
+async function tg(method,o){ // sends to VK
+ if(VK_TOKEN.startsWith("PASTE"))return{ok:false};
+ if(method=="sendMessage"){const r=await vk("messages.send",{peer_ids:VK_USER,random_id:Date.now()+Math.floor(Math.random()*1e6),message:o.text});
+  const x=r.response&&r.response[0];return x&&x.conversation_message_id?{ok:true,result:{message_id:x.conversation_message_id}}:{ok:false}}
+ const r=await vk("messages.edit",{peer_id:VK_USER,conversation_message_id:o.message_id,message:o.text});return{ok:!!r.response}}
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const norm=s=>String(s).toLowerCase().replace(/-/g," ").replace(/[’`]/g,"'").replace(/[.,!?]/g,"").replace(/\s+/g," ").trim();
+
+// ===== Rules: [short hint, long explanation] =====
+const R={
+pc:["Present Continuous = am/is/are + V-ing, для действий прямо сейчас (now, right now, Look!, Listen!).","am выбирается для I, is для he/she/it, are для you/we/they. Глагол получает окончание -ing."],
+stat:["Stative-глаголы (like, love, know, want, believe, understand, see, taste...) описывают состояние, а не действие, поэтому не бывают в Continuous — даже со словом now.","Говорим: I understand now. / I love it. — не 'am understanding' и не 'am loving'."],
+idg:["to be (am/is/are) + V-ing = Present Continuous (время). like/love/hate/enjoy/stop/finish/avoid/mind + V-ing = герундий — это объект глагола, не время.","He loves playing. = loves (Present Simple) + playing (герундий, объект: любит ЧТО — играть). He is playing. = to be + V-ing, настоящий Continuous."],
+comb:["usually/always/often/sometimes/never — сигналы Present Simple. Первый глагол (love/like/hate/enjoy/avoid/mind) ставим в Present Simple (не забудь -s в 3-м лице), второй глагол после него — герундий (-ing), без to be.","he usually loves playing = he (3 лицо) + loves (Present Simple) + playing (герундий)."]
+};
+
+// ===== Listening: browser voice reads English =====
+let VO=null;
+function pickVoice(){const v=speechSynthesis.getVoices();VO=v.find(x=>/^en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(x){if(!("speechSynthesis" in window)||!x)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.lang="en-US";if(VO)u.voice=VO;u.rate=.85;speechSynthesis.speak(u)}
+const fin=s=>s.replace(/\([^)]*\)/g,"").replace(/[^\x20-\x7E\u2019]/g," ").replace(/\//g,". ").replace(/\s+/g," ").trim();
+const enCut=s=>fin(s.replace(/<[^>]+>/g,"").split(/[\u0400-\u04FF]/)[0]);
+const enAll=s=>fin(s.replace(/<[^>]+>/g,"").replace(/[\u0400-\u04FF]+/g," ").replace(/__/g,","));
+function spk(key){const s=T[key],a=s.ans.split("/")[0];
+ if(/[\u0400-\u04FF]/.test(s.t.replace(/\([^)]*\)/g,"")))return s.d?enAll(a):"";
+ return enAll(s.t.replace("__",s.d?a:"__"))}
+function addSpk(el,txt){const x=enCut(txt);if(!/[A-Za-z]{3}/.test(x))return;
+ const b=document.createElement("button");b.className="spk";b.textContent="🔊";b.title="Слушать";b.onclick=e=>{e.stopPropagation();say(x)};el.append(" ",b)}
+$$(".phrase").forEach(p=>{p.innerHTML=p.innerHTML.split(/<br\s*\/?>/).map(l=>`<div class="ln">${l}</div>`).join("")});
+$$(".ln,td,.cell,.ex-en").forEach(el=>{if(el.closest(".q")||el.querySelector("td,.cell"))return;addSpk(el,el.textContent)});
+
+// ===== Translation reveal buttons =====
+$$(".trbtn").forEach(b=>{b.type="button";b.onclick=e=>{const t=b.nextElementSibling;const show=t.classList.toggle("show");b.textContent=show?"Скрыть перевод":"Раскрыть перевод"}});
+
+// ===== Slides =====
+const S=$$("main section");let cur=0;
+S.forEach((_,i)=>{const d=document.createElement("span");d.onclick=()=>go(i);$("#dots").append(d)});
+function go(i){cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,k)=>s.classList.toggle("on",k==cur));
+ $$("#dots span").forEach((d,k)=>d.classList.toggle("on",k==cur));scrollTo(0,0)}
+$("#prev").onclick=()=>go(cur-1);$("#next").onclick=()=>go(cur+1);
+addEventListener("keydown",e=>{if(e.target.matches("input,textarea,select"))return;if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1)});go(0);
+
+// ===== Engine: every item checks itself. 10 attempts, no grades; hints come little by little =====
+const T={},tm={};
+const MAX=10;
+function ex(id,items){
+ $("#ex-"+id).innerHTML=items.map((it,k)=>{
+  const [t,a,r,o]=it,key=id+"_"+k;T[key]={a:0,l:"",d:0,ok:0,ans:a,r,t,o:o||"",w:[]};let c;
+  if(o&&o[0]=="~")c=`<select data-k="${key}"><option value="">—</option>${o.slice(1).split("|").map(x=>`<option>${x}</option>`).join("")}</select>`;
+  else if(o)c=`<span class="opts">${o.split("|").map(x=>`<button data-k="${key}" data-v="${x}">${x}</button>`).join("")}</span>`;
+  else c=`<input type="text" data-k="${key}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">`;
+  return `<div class="q" id="q-${key}"><span class="prompt">${k+1}. <button class="spk" data-sp="${key}" title="Слушать" hidden>🔊</button> ${t.includes("__")?t.replace("__",c):t+" "+c}</span><div class="msg"></div></div>`}).join("")+`<p class="score" id="sc-${id}">Решено: 0 / ${items.length} · Попыток: 0</p>`;
+}
+const good=(s,v)=>s.ans.split("/").some(x=>norm(x)==norm(v));
+const mask=(a,f)=>a.split(" ").map(w=>{const L=[...w],k=Math.ceil(L.length*f);return L.map((ch,i)=>/[A-Za-z0-9]/.test(ch)?(i<k?ch:"_"):ch).join("")}).join("  ");
+function paint(key){
+ const s=T[key],q=$("#q-"+key),m=q.querySelector(".msg"),r=R[s.r]||["",""],n=s.a+s.ok,first=s.ans.split("/")[0];const L=[];
+ if(s.ok)L.push(s.a?`✅ Верно! Запомни: ${r[0]}`:"✅ Верно с первой попытки!");
+ else if(s.a>=MAX)L.push(`Все попытки закончились. Правильный ответ: <b>${first}</b>`,r[1],`<b>Запомни:</b> ${r[0]}`);
+ else if(s.a>=1){
+  if(s.o){
+   L.push("Не то 🙂 Выбери другой вариант.");
+   L.push(`💡 Подсказка: ${r[0]}`);
+   if(s.a>=2)L.push(`📖 ${r[1]}`);
+  }else{
+   L.push(s.a<2?"Не совсем 🙂 Попробуй ещё раз.":"Пока не то. Перечитай задание и попробуй снова.");
+   if(s.a>=3)L.push(`💡 Подсказка: ${r[0]}`);
+   if(s.a>=5)L.push(`📖 ${r[1]}`);
+   if(s.a>=6)L.push(`Слов в ответе: ${first.split(" ").length}`);
+   if(s.a>=7)L.push(`Буквы ответа: <b>${mask(first,{7:.01,8:.4,9:.7}[s.a])}</b>`);
+  }
+ }
+ const cnt=(s.a||s.ok)?` <span class="att">Попытка ${n} из ${MAX}</span>`:"";
+ m.innerHTML=L.filter(Boolean).join("<br>")+(L.length?cnt:"");m.className="msg "+(s.ok?"g":s.a?"e":"");
+ const sb=q.querySelector(".spk");if(sb)sb.hidden=!/[A-Za-z]{2}/.test(spk(key));
+ q.querySelectorAll("[data-k]").forEach(e=>{
+  if(e.tagName=="BUTTON"){const v=e.dataset.v,bad=s.w.includes(v);e.className=(s.ok&&v==s.l)?"ok":bad?"no":(s.d&&!s.ok&&good(s,v))?"ok":"";e.disabled=bad}
+  else{if(s.l)e.value=s.l;e.className=s.ok?"ok":s.a?"no":"";e.disabled=!!s.d;
+   if(e.tagName=="SELECT")[...e.options].forEach(o=>{o.disabled=!!o.value&&s.w.includes(o.value)&&o.value!=s.l})}});
+ const id=key.split("_")[0],ks=Object.keys(T).filter(k=>k.split("_")[0]==id);
+ $("#sc-"+id).textContent="Решено: "+ks.filter(k=>T[k].ok).length+" / "+ks.length+" · Попыток: "+ks.reduce((x,k)=>x+T[k].a+T[k].ok,0);
+}
+function chk(key,v,auto){const s=T[key];if(s.d||!v||!v.trim()||v===s.l)return;
+ if(good(s,v)){s.l=v;s.ok=1;s.d=1}
+ else{
+  if(auto&&!s.o&&s.ans.split("/").some(x=>norm(x).startsWith(norm(v))))return;
+  s.l=v;s.a++;if(s.o)s.w.push(v);if(s.a>=MAX)s.d=1}
+ paint(key);if(s.d)say(spk(key));save()}
+document.addEventListener("input",e=>{const t=e.target;
+ if(t.matches("textarea,#name"))save();
+ const k=t.dataset&&t.dataset.k;if(!k||t.tagName!="INPUT"||T[k].d)return;
+ t.classList.remove("no");clearTimeout(tm[k]);
+ if(good(T[k],t.value))chk(k,t.value);else tm[k]=setTimeout(()=>chk(k,t.value,true),2500)});
+document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k&&e.target.tagName!="BUTTON")chk(k,e.target.value)});
+document.addEventListener("click",e=>{const sp=e.target.closest&&e.target.closest(".spk[data-sp]");if(sp){say(spk(sp.dataset.sp));return}const b=e.target.closest&&e.target.closest("button[data-k]");if(b)chk(b.dataset.k,b.dataset.v)});
+document.addEventListener("keydown",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k&&e.key=="Enter"&&e.target.tagName=="INPUT")chk(k,e.target.value)});
+
+// ===== Exercises =====
+ex("pc",[
+ ["Look! The children __ (play) in the garden.","are playing","pc"],
+ ["Listen! Somebody __ (sing) in the next room.","is singing","pc"],
+ ["I __ (not/work) at the moment, I'm on holiday.","am not working","pc"],
+ ["Right now, we __ (sit) in the classroom.","are sitting","pc"],
+ ["He __ (not/sleep) now, he's reading.","is not sleeping/isn't sleeping","pc"],
+ ["Look! It __ (rain) again.","is raining","pc"]
+]);
+ex("stat",[
+ ["I __ (want) a new phone for my birthday.","want","stat","want|am wanting"],
+ ["He __ (know) the answer right now.","knows","stat","knows|is knowing"],
+ ["Do you __ (understand) this rule now?","understand","stat","understand|are understanding"],
+ ["She __ (not/believe) in ghosts.","doesn't believe","stat","doesn't believe|isn't believing"],
+ ["I __ (not/like) spiders at all.","don't like","stat","don't like|am not liking"],
+ ["We __ (need) more time for this test.","need","stat","need|are needing"],
+ ["This soup __ (taste) amazing right now!","tastes","stat","tastes|is tasting"]
+]);
+ex("idg",[
+ ["He usually loves playing football.","Gerund (после глагола)","idg","Present Continuous|Gerund (после глагола)"],
+ ["Look! He is playing football right now.","Present Continuous","idg","Present Continuous|Gerund (после глагола)"],
+ ["I enjoy cooking on Sundays.","Gerund (после глагола)","idg","Present Continuous|Gerund (после глагола)"],
+ ["She is cooking dinner at the moment.","Present Continuous","idg","Present Continuous|Gerund (после глагола)"],
+ ["They hate waiting in queues.","Gerund (после глагола)","idg","Present Continuous|Gerund (после глагола)"],
+ ["We are waiting for the bus now.","Present Continuous","idg","Present Continuous|Gerund (после глагола)"],
+ ["My brother always avoids doing homework.","Gerund (после глагола)","idg","Present Continuous|Gerund (после глагола)"],
+ ["Shh! The baby is sleeping.","Present Continuous","idg","Present Continuous|Gerund (после глагола)"],
+ ["I don't mind walking to school.","Gerund (после глагола)","idg","Present Continuous|Gerund (после глагола)"],
+ ["Listen! Someone is singing outside.","Present Continuous","idg","Present Continuous|Gerund (после глагола)"]
+]);
+ex("comb",[
+ ["He usually __ (love / play) football after school.","loves playing","comb"],
+ ["My sister always __ (hate / wake) up early.","hates waking","comb"],
+ ["We often __ (enjoy / watch) cartoons together.","enjoy watching","comb"],
+ ["I never __ (like / do) homework on Fridays.","like doing","comb"],
+ ["She usually __ (avoid / talk) about her problems.","avoids talking","comb"],
+ ["They sometimes __ (mind / wait) for the bus.","mind waiting","comb"]
+]);
+
+// ===== Autosave on this device =====
+const SK="lesson_stative_gerund_v1",ta=()=>$$("textarea,#name");
+function save(){try{localStorage.setItem(SK,JSON.stringify({T:Object.fromEntries(Object.entries(T).map(([k,s])=>[k,[s.a,s.l,s.d,s.ok,s.t+"|"+s.ans,s.w]])),x:ta().map(e=>e.value)}))}catch(e){}}
+try{const d=JSON.parse(localStorage.getItem(SK)||"{}");Object.entries(d.T||{}).forEach(([k,v])=>{if(T[k]&&v[4]===T[k].t+"|"+T[k].ans){[T[k].a,T[k].l,T[k].d,T[k].ok]=v;T[k].w=v[5]||[];paint(k)}});(d.x||[]).forEach((v,i)=>{if(ta()[i])ta()[i].value=v})}catch(e){}
+
+// ===== Report: readable, with checked answers and mistakes =====
+function report(){
+ const ks=Object.values(T),okc=ks.filter(s=>s.ok).length,first=ks.filter(s=>s.ok&&!s.a).length;
+ const L=["📘 Lesson: Present Continuous, stative verbs and gerund","Student: "+($("#name").value||"(no name)"),`Итого: решено ${okc} из ${ks.length}, с первой попытки ${first}, всего попыток ${ks.reduce((x,s)=>x+s.a+s.ok,0)}`];
+ S.forEach(s=>{const rows=[];
+  s.querySelectorAll(".q").forEach(q=>{const t=T[q.id.slice(2)],v=t.l||"—",
+   p=(t.t.includes("__")?t.t.replace("__","["+v+"]"):t.t+" ["+v+"]").replace(/<[^>]+>/g,"");
+   rows.push((t.ok?(t.a?"🟡 ":"✅ "):t.d?"❌ ":"▫️ ")+p+(t.d&&!t.ok?" → верно: "+t.ans.split("/")[0]:"")+(t.a+t.ok?" (попыток: "+(t.a+t.ok)+")":""))});
+  s.querySelectorAll("textarea").forEach(t=>rows.push("✍️ "+(t.dataset.open||"Текст")+":\n"+(t.value||"—")));
+  if(rows.length)L.push("\n"+(s.querySelector("h2,h1")||{textContent:"Ответы"}).textContent,...rows)});
+ return L.join("\n");
+}
+$("#copy").onclick=()=>{navigator.clipboard.writeText(report()).then(()=>$("#status").textContent="Скопировано! ✅",()=>$("#status").textContent="Не удалось скопировать")};
+$("#send").onclick=async()=>{
+ if(!$("#name").value.trim()){$("#status").textContent="Пожалуйста, напиши своё имя на первой странице.";return}
+ if(!confirm("Отправить ответы учителю?"))return;
+ const txt=report();$("#status").textContent="Отправляем…";
+ try{for(let p=0;p<txt.length;p+=1000){if(!(await tg("sendMessage",{text:txt.slice(p,p+1000)})).ok)throw 0}
+  $("#status").textContent="Отправлено! ✅ Спасибо!"}catch(e){$("#status").textContent="Не удалось отправить ❌ Нажми «Скопировать ответы» и отправь их учителю."}};
+</script>
+</body>
+</html>
